@@ -213,7 +213,7 @@ const SchedulePage = () => {
         </div>
       )}
 
-      <div className="grid w-full min-w-0 grid-cols-1 gap-5 2xl:grid-cols-2">
+      <div className="grid w-full min-w-0 grid-cols-1 gap-5 2xl:grid-cols-3">
         <div className="min-w-0">
           {selectedClinic && schedule && selectedClinicId && (
             <WeeklySchedule
@@ -267,7 +267,10 @@ const SchedulePage = () => {
               isDark={isDark}
               onChange={(value) => {
                 setExceptions(value);
-                setValue("exceptions", value);
+                setValue("exceptions", value, {
+                  shouldDirty: true,
+                  shouldValidate: true
+                });
               }}
               isPending={isPending}
               isDirty={isDirty}

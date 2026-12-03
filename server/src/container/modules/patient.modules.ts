@@ -18,10 +18,28 @@ import {
   mongooseDepartmentRepository,
   mongooseWalletRepository,
   walletTransactionsDetailsService,
+  doctorBasicBookingInfoService,
+  mongooseDoctorClinicRepository,
+  mongooseClinicRepository,
+  mongooseDoctorClinicTokenRepository,
+  mongooseDoctorClinicTokenSlotRepository,
+  mongooseAppointmentRepository,
+  razorpayService,
 } from "../index.ts";
 import { GetDoctorWalletBalanceUseCase } from "../../application/use-cases/doctor/wallet-management/get-wallet-balance.usecase.ts";
+import { GetDoctorBasicBookingInfoUseCase } from "../../application/use-cases/patient/doctors/get-doctor-basic-booking-info.usecase.ts";
+import { GetDoctorClinicBookingOptionsUseCase } from "../../application/use-cases/patient/doctor-clinic/get-doctor-clinic-booking-options.usecase.ts";
+import { GetDoctorClinicAvailabilityUseCase } from "../../application/use-cases/patient/doctor-clinic/get-doctor-clinic-availability.usecase.ts";
+import { GetDoctorClinicAvailabilityByDateUseCase } from "../../application/use-cases/patient/doctor-clinic/get-doctor-clinic-availability-by-date.usecase.ts";
+import { HoldAppointmentUseCase } from "../../application/use-cases/patient/appointment/hold-appointment.usecase.ts";
+import { CreateAppointmentOrderUseCase } from "../../application/use-cases/patient/appointment/create-appointment-order.usecase.ts";
+import { VerifyAppointmentPaymentUseCase } from "../../application/use-cases/patient/appointment/verify-appointment-payment.usecase.ts";
+import { DoctorClinicController } from "../../presentation/controllers/patient/doctor-clinic.controller.ts";
+import { AppointmentController } from "../../presentation/controllers/patient/appointment.controller.ts";
+import { GetDoctorClinicAvailabilityService } from "../../application/services/doctor-clinic/get-doctor-clinic-availability.service.ts";
 
 // Service-Usecase
+const getDoctorClinicAvailabilityService = new GetDoctorClinicAvailabilityService() 
 
 // Use-cases
 const patientProfilesUseCase = new PatientProfilesUseCase(
@@ -58,6 +76,11 @@ const getAllDoctorsUseCase = new GetAllDoctorsUsecase(
   mongooseDepartmentRepository,
 );
 
+const getDoctorBasicBookingInfoUseCase = new GetDoctorBasicBookingInfoUseCase(
+  mongooseDoctorRepository,
+  doctorBasicBookingInfoService
+);
+
 export const getPatientWalletUseCase = new GetPatientWalletUseCase(
   mongooseWalletRepository,
   mongooseUserRepository,
@@ -83,4 +106,68 @@ export const patientController = new PatientController(
 
 export const patientDoctorController = new DoctorController(
   getAllDoctorsUseCase,
+  getDoctorBasicBookingInfoUseCase,
 );
+
+const getDoctorClinicBookingOptionsUseCase =
+  new GetDoctorClinicBookingOptionsUseCase(
+    mongooseDoctorRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicRepository
+  );
+
+const getDoctorClinicAvailabilityUseCase =
+  new GetDoctorClinicAvailabilityUseCase(
+    mongooseDoctorClinicRepository,
+    getDoctorClinicAvailabilityService
+  );
+
+const getDoctorClinicAvailabilityByDateUseCase =
+  new GetDoctorClinicAvailabilityByDateUseCase(
+    mongooseDoctorRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicRepository,
+    mongooseDoctorClinicTokenRepository
+  );
+  
+  const holdAppointmentUseCase = new HoldAppointmentUseCase(
+    mongoosePatientRepository,
+    mongooseDoctorRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicRepository,
+    mongooseDoctorClinicTokenRepository,
+    mongooseDoctorClinicTokenSlotRepository
+);
+
+
+const createAppointmentOrderUseCase = new CreateAppointmentOrderUseCase(
+  mongooseUserRepository,
+  mongooseDoctorRepository,
+  mongooseDoctorClinicRepository,
+  mongooseDoctorClinicTokenRepository,
+  mongooseDoctorClinicTokenSlotRepository,
+  mongooseAppointmentRepository,
+  razorpayService,
+);
+
+const verifyAppointmentPaymentUseCase = new VerifyAppointmentPaymentUseCase(
+  mongooseUserRepository,
+  mongooseAppointmentRepository,
+  mongooseDoctorClinicRepository,
+  mongooseDoctorClinicTokenRepository,
+  mongooseDoctorClinicTokenSlotRepository,
+  razorpayService,
+);
+
+export const patientDoctorClinicController = new DoctorClinicController(
+  getDoctorClinicBookingOptionsUseCase,
+  getDoctorClinicAvailabilityUseCase,
+  getDoctorClinicAvailabilityByDateUseCase,
+);
+
+export const patientAppointmentController = new AppointmentController(
+  holdAppointmentUseCase,
+  createAppointmentOrderUseCase,
+  verifyAppointmentPaymentUseCase,
+);
+

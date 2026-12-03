@@ -127,7 +127,7 @@ export type DoctorProfileData = {
   doctorClinic: Pick<
     DoctorClinic,
     | "id"
-    | "type"
+    | "mode"
     | "consultationFee"
     | "weeklySchedule"
     | "exceptions"
@@ -152,7 +152,7 @@ export type BasicDoctorInfo = {
   doctorClinic: Pick<
     DoctorClinic,
     | "id"
-    | "type"
+    | "mode"
     | "consultationFee"
     | "weeklySchedule"
     | "slotRules"
@@ -209,7 +209,7 @@ export type DoctorDetailsCardInfo = {
     | "clinicAddress"
     | "consultationFee"
     | "timeZone"
-    | "type"
+    | "mode"
   >[];
   address: AdminDoctorInfo["address"] | null;
 };
@@ -318,7 +318,7 @@ type ClinicCard = Pick<
 
 type DoctorClinicCard = Pick<
   DoctorClinic,
-  "consultationFee" | "type" | "isActive"
+  "consultationFee" | "mode" | "isActive"
 >;
 
 export interface DocumentDto {
@@ -379,7 +379,7 @@ export type DoctorConsultationDetails = Pick<
   | "clinicId"
   | "id"
   | "doctorId"
-  | "type"
+  | "mode"
   | "timeZone"
 > & { userId: string };
 

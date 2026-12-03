@@ -1,7 +1,6 @@
 import type { ServiceMode } from "../types/shared.types.ts";
 import type {
   AddDoctorClinicProps,
-  Break,
   Exceptions,
   SlotRules,
   WeeklySchedule,
@@ -13,7 +12,7 @@ export class DoctorClinic {
     public id: string | null,
     public doctorId: string | null,
     public clinicId: string | null,
-    public type: ServiceMode,
+    public mode: ServiceMode,
     public consultationFee: number,
     public weeklySchedule: WeeklySchedule[],
     public slotRules: SlotRules,
@@ -29,7 +28,7 @@ export class DoctorClinic {
       data.id ?? null,
       data.doctorId ?? null,
       data.clinicId ?? null,
-      data.type ?? "BOTH",
+      data.mode ?? "BOTH",
       data.consultationFee ?? 0,
       data.weeklySchedule ?? INITIAL_SCHEDULE,
       data.slotRules ?? INITIAL_SLOT_RULES,
@@ -88,10 +87,10 @@ export class DoctorClinic {
   updateConsultationDetails(
     data: Pick<
       DoctorClinic,
-      "consultationFee" | "type" | "timeZone"
+      "consultationFee" | "mode" | "timeZone"
     >,
   ) {
     this.consultationFee = Number(data.consultationFee);
-    ((this.type = data.type), (this.timeZone = data.timeZone));
+    ((this.mode = data.mode), (this.timeZone = data.timeZone));
   }
 }

@@ -16,7 +16,9 @@ import { validateFile } from "../middlewares/validate-file.middleware.ts";
 import { updatePatientEmergencyContactSchema } from "../schemas/patient/profile.schema.ts";
 import {
   patientController,
-  patientDoctorController
+  patientDoctorController,
+  patientDoctorClinicController,
+  patientAppointmentController,
 } from "../../container/modules/patient.modules.ts";
 
 const router = Router();
@@ -88,6 +90,70 @@ router.get(
   authorizeUser,
   async (req, res, next) => {
     await patientDoctorController.getAll(req, res, next);
+  },
+);
+
+router.get(
+  PATIENT_ENDPOINTS["DOCTORS"]["BOOKING_INFO"]["FETCH_ONE"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientDoctorController.getBookingInfo(req, res, next);
+  },
+);
+
+router.get(
+  PATIENT_ENDPOINTS["DOCTOR_CLINICS"]["BOOKING_OPTIONS"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientDoctorClinicController.getBookingOptions(req, res, next);
+  },
+);
+
+router.get(
+  PATIENT_ENDPOINTS["DOCTOR_CLINICS"]["AVAILABILITY"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientDoctorClinicController.getAvailability(req, res, next);
+  },
+);
+
+router.get(
+  PATIENT_ENDPOINTS["DOCTOR_CLINICS"]["AVAILABILITY_BY_DATE"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientDoctorClinicController.getAvailabilityByDate(req, res, next);
+  },
+);
+
+router.post(
+  PATIENT_ENDPOINTS["APPOINTMENTS"]["RESERVE_TOKEN"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    console.log(`Reserve Token Reaching...`)
+    await patientAppointmentController.hold(req, res, next);
+  },
+);
+
+router.post(
+  PATIENT_ENDPOINTS["APPOINTMENTS"]["CREATE_ORDER"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientAppointmentController.createOrder(req, res, next);
+  },
+);
+
+router.post(
+  PATIENT_ENDPOINTS["APPOINTMENTS"]["VERIFY_ORDER"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientAppointmentController.verifyOrder(req, res, next);
   },
 );
 

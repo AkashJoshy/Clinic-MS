@@ -4,6 +4,7 @@ import type { IRefreshSessionRepository } from "../../domain/repositories/i-refr
 import { RefreshSessionModel } from "../models/refresh-session/refresh-session.model.ts";
 import { BaseRepository } from "./base/base.repository.ts";
 import type { IRefreshSessionDocument } from "../models/refresh-session/refresh-session.types.ts";
+import { RefreshSessionPersistenceMapper } from "../mappers/refresh-session.persistence-mapper.ts";
 
 export class RefreshSessionRepository
   extends BaseRepository<RefreshSession, IRefreshSessionDocument>
@@ -14,28 +15,13 @@ export class RefreshSessionRepository
   }
 
   protected toDomain(doc: IRefreshSessionDocument): RefreshSession {
-    return RefreshSession.create({
-      id: doc._id.toString(),
-      userId: doc.userId.toString(),
-      tokenId: doc.tokenId,
-      expiresAt: doc.expiresAt,
-      revoked: doc.revoked,
-      createdAt: doc.createdAt,
-      updatedAt: doc.updatedAt,
-    });
+    return RefreshSessionPersistenceMapper.toDomain(doc);
   }
 
   protected toPersistence(
-    session: RefreshSession,
+    entity: RefreshSession,
   ): Partial<IRefreshSessionDocument> {
-    return {
-      userId: new Types.ObjectId(session.userId),
-      tokenId: session.tokenId,
-      expiresAt: session.expiresAt,
-      revoked: session.revoked,
-      createdAt: session.createdAt ?? null,
-      updatedAt: session.updatedAt ?? null,
-    };
+    return RefreshSessionPersistenceMapper.toPersistence(entity);
   }
 
   async findByTokenId(tokenId: string): Promise<RefreshSession | null> {

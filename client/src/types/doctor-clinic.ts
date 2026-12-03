@@ -1,4 +1,13 @@
-import type { FieldError, FieldErrors, UseFormHandleSubmit, UseFormRegister, UseFormReset, UseFormSetValue, UseFormTrigger, UseFormWatch } from "react-hook-form";
+import type {
+  FieldError,
+  FieldErrors,
+  UseFormHandleSubmit,
+  UseFormRegister,
+  UseFormReset,
+  UseFormSetValue,
+  UseFormTrigger,
+  UseFormWatch,
+} from "react-hook-form";
 import type {
   ApprovalStatus,
   DayOfWeek,
@@ -13,17 +22,16 @@ export interface DoctorClinic {
   id: string | null;
   doctorId: string | null;
   clinicId: string | null;
-  type: ServiceMode;
+  mode: ServiceMode;
   consultationFee: number;
   weeklySchedule: WeeklySchedule[];
   slotRules: SlotRules;
-  exceptions: ExceptionsData,
+  exceptions: ExceptionsData;
   timeZone: string;
   isActive: boolean;
   createdAt: Date | null;
   updatedAt: Date | null;
 }
-
 
 export interface Break {
   id: string;
@@ -47,7 +55,7 @@ export interface OneTimeAvailability {
 }
 
 export interface ExceptionsData {
-  breaks: Break[]
+  breaks: Break[];
   // vacations: ScheduleException[];
   blackouts: ScheduleException[];
   holidays: ScheduleException[];
@@ -75,7 +83,6 @@ export interface Session {
 }
 
 export interface Shift {
-  id: string;
   startTime: string;
   endTime: string;
   mode: ServiceMode;
@@ -98,11 +105,10 @@ export interface Leave {
   createdAt: Date | null;
 }
 
-
 export interface Shift {
   id: string;
   startTime: string;
-  endTime: string; 
+  endTime: string;
   mode: ServiceMode;
 }
 
@@ -114,31 +120,31 @@ export interface SlotRules {
   allowReschedule: boolean;
 }
 
-
 export interface WeeklyScheduleProps {
-  schedule: WeeklySchedule[],
+  schedule: WeeklySchedule[];
   onChange: (updatedSchedule: WeeklySchedule) => void;
-  scheduleLength: number
-  selectedClinicId: string
-  error?: FieldErrors<ScheduleFormSchemaFormData>["weeklySchedule"]
-  isDark: boolean
+  scheduleLength: number;
+  selectedClinicId: string;
+  error?: FieldErrors<ScheduleFormSchemaFormData>["weeklySchedule"];
+  isDark: boolean;
 }
 
 export interface SlotRulesPreferencesProps {
   rules: SlotRules;
   onChange: (updatedRules: SlotRules) => void;
   disabled: boolean;
-  error?: FieldErrors<ScheduleFormSchemaFormData>["slotRules"]
-  isDark: boolean
+  error?: FieldErrors<ScheduleFormSchemaFormData>["slotRules"];
+  isDark: boolean;
 }
 
 export interface ExceptionsProps {
   exceptions: ExceptionsData;
+  // initialExceptions: ExceptionsData;
   onChange: (updatedExceptions: ExceptionsData) => void;
   disabled: boolean;
-  handleSchedule: () => void
-  isPending: boolean
-  isDirty: boolean
+  handleSchedule: () => void;
+  isPending: boolean;
+  isDirty: boolean;
   optional?: boolean;
   isDark: boolean;
 }
@@ -160,11 +166,16 @@ export interface PreviewGeneratedSlotsProps {
   onDateChange: (newDate: Date) => void;
   onConfirm: () => void;
   disabled: boolean;
-  previewSlots: SlotsWithDate[]
+  previewSlots: SlotsWithDate[];
   isPending: boolean;
   onUnlock?: () => void;
-  existingBookings?: { slotId: string; date: string; startTime: string; patientName: string }[];
-  isDark: boolean
+  existingBookings?: {
+    slotId: string;
+    date: string;
+    startTime: string;
+    patientName: string;
+  }[];
+  isDark: boolean;
 }
 
 export type ActiveTab = "breaks" | "blackouts" | "holidays";
@@ -189,11 +200,15 @@ export interface OverrideForm {
 
 export interface UseScheduleFormReturn {
   schedule: WeeklySchedule[] | undefined;
-  setSchedule: React.Dispatch<React.SetStateAction<WeeklySchedule[] | undefined>>;
+  setSchedule: React.Dispatch<
+    React.SetStateAction<WeeklySchedule[] | undefined>
+  >;
   slotRules: SlotRules | undefined;
   setSlotRules: React.Dispatch<React.SetStateAction<SlotRules | undefined>>;
   exceptions: ExceptionsData | undefined;
-  setExceptions: React.Dispatch<React.SetStateAction<ExceptionsData | undefined>>;
+  setExceptions: React.Dispatch<
+    React.SetStateAction<ExceptionsData | undefined>
+  >;
   scheduleLength: number;
   handleClinicChange: (clinicId: string) => void;
   selectedClinic: AdminDoctorInfo["doctorClinicDetails"][number] | undefined;
@@ -203,12 +218,12 @@ export interface UseScheduleFormReturn {
   watch: UseFormWatch<ScheduleFormSchemaFormData>;
   setValue: UseFormSetValue<ScheduleFormSchemaFormData>;
   errors: FieldErrors<ScheduleFormSchemaFormData>;
-  isSubmitted: boolean
-  trigger: UseFormTrigger<ScheduleFormSchemaFormData>
-  isDirty: boolean
-  reset: UseFormReset<ScheduleFormSchemaFormData>
+  isSubmitted: boolean;
+  trigger: UseFormTrigger<ScheduleFormSchemaFormData>;
+  isDirty: boolean;
+  reset: UseFormReset<ScheduleFormSchemaFormData>;
   handleSubmit: UseFormHandleSubmit<ScheduleFormSchemaFormData>;
-  handleSchedule: () => void
+  handleSchedule: () => void;
 }
 
 export type UseWeeklyScheduleParams = Pick<
@@ -227,7 +242,6 @@ export interface GenerateSlotsData {
 
 export type UpdateScheduleData = GenerateSlotsData;
 
-
 export type SlotsWithDate = {
   date: string;
   dayOfWeek: DayOfWeek;
@@ -236,7 +250,7 @@ export type SlotsWithDate = {
     startTime: string;
     endTime: string;
     mode: ServiceMode;
-    status: SlotStatus
+    status: SlotStatus;
   }[];
 };
 
@@ -247,7 +261,13 @@ export interface ConfirmedSlots {
   generatedSlots: SlotsWithDate[];
 }
 
-export type SlotStatus = "AVAILABLE" | "REPLACEABLE" | "BOOKED" | "APPROVED" | "CANCELLED" | "EXPIRED"
+export type SlotStatus =
+  | "AVAILABLE"
+  | "REPLACEABLE"
+  | "BOOKED"
+  | "APPROVED"
+  | "CANCELLED"
+  | "EXPIRED";
 
 export type PreviewHookProps = Pick<
   PreviewGeneratedSlotsProps,
@@ -268,8 +288,6 @@ export interface UsePreviewGeneratedSlotsReturn {
   go: (step: number) => void;
 }
 
-
-
 type DoctorProfile = NonNullable<
   ReturnType<typeof import("@/store").useAuthStore.getState>["doctor"]
 >;
@@ -281,7 +299,7 @@ type DoctorClinicDetails = NonNullable<
 export interface DoctorAddressDetailsProps {
   doctorProfile: DoctorProfile;
   clinicDetails: DoctorClinicDetails;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export type ExceptionTab = "breaks" | "blackouts" | "holidays";

@@ -13,6 +13,9 @@ import { AddressRepository } from "../infrastructure/repositories/address.reposi
 import { ClinicRepository } from "../infrastructure/repositories/clinic.repository.ts";
 import { DepartmentRepository } from "../infrastructure/repositories/department.repository.ts";
 import { DoctorClinicRepository } from "../infrastructure/repositories/doctor-clinic.repository.ts";
+import { DoctorClinicTokenRepository } from "../infrastructure/repositories/doctor-clinic-token.repository.ts";
+import { DoctorClinicTokenSlotRepository } from "../infrastructure/repositories/doctor-clinic-token-slot.repository.ts";
+import { AppointmentRepository } from "../infrastructure/repositories/appointment.repository.ts";
 import { DoctorReapplicationRepository } from "../infrastructure/repositories/doctor-reapplication.repository.ts";
 import { DoctorRepository } from "../infrastructure/repositories/doctor.repository.ts";
 import { PatientRepository } from "../infrastructure/repositories/patient.repository.ts";
@@ -36,6 +39,7 @@ import { DoctorSettingsRepository } from "../infrastructure/repositories/doctor-
 import { ColorPaletteRepository } from "../infrastructure/repositories/color-palette.repository.ts";
 import { DoctorSubscriptionHistoryRepository } from "../infrastructure/repositories/doctor-subscription-history.repository.ts";
 import { CreateWalletTransactionService } from "../application/services/wallet/create-wallet-transaction.service.ts";
+import { DoctorBasicBookingInfoService } from "../application/services/doctor/doctor-basic-booking-info.service.ts";
 
 // DB Repo's
 export const mongooseUserRepository = new UserRepository();
@@ -46,6 +50,11 @@ export const mongooseRefreshSessionRepository = new RefreshSessionRepository();
 export const mongooseDepartmentRepository = new DepartmentRepository();
 export const mongooseClinicRepository = new ClinicRepository();
 export const mongooseDoctorClinicRepository = new DoctorClinicRepository();
+export const mongooseDoctorClinicTokenRepository =
+  new DoctorClinicTokenRepository();
+export const mongooseDoctorClinicTokenSlotRepository =
+  new DoctorClinicTokenSlotRepository();
+export const mongooseAppointmentRepository = new AppointmentRepository();
 export const mongooseDoctorReapplicationRepository =
   new DoctorReapplicationRepository();
 export const mongooseSlotRepository = new SlotRepository();
@@ -103,6 +112,13 @@ export const doctorClinicContextService = new DoctorClinicContextService(
 
 export const doctorDetailsService = new DoctorDetailsService(
   mongooseUserRepository,
+  mongooseDepartmentRepository,
+  addressDetailsService,
+  departmentDetailsService,
+  doctorClinicContextService,
+);
+
+export const doctorBasicBookingInfoService = new DoctorBasicBookingInfoService(
   mongooseDepartmentRepository,
   addressDetailsService,
   departmentDetailsService,

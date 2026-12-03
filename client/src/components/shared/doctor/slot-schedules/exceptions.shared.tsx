@@ -286,6 +286,18 @@ export const Exceptions: React.FC<ExceptionsProps> = ({
                   <label className={`mb-1 block text-xs ${labelClass}`}>
                     Reason
                   </label>
+                  <input
+                    type="text"
+                    min={""}
+                    value={dateForm.reason}
+                    onChange={(e) =>
+                      setDateForm((prev) => ({
+                        ...prev,
+                        reason: e.target.value,
+                      }))
+                    }
+                    className={`w-full rounded-md border px-3 py-2 text-sm outline-none focus:border-primary ${inputClass}`}
+                  />
                 </div>
 
                 <div>
@@ -522,7 +534,6 @@ export const Exceptions: React.FC<ExceptionsProps> = ({
         }}
         isDark={isDark}
       />
-
     </div>
   );
 };

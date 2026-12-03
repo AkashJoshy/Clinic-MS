@@ -4,6 +4,7 @@ import { BaseRepository } from "./base/base.repository.ts";
 import { Address } from "../../domain/entities/address.entity.ts";
 import type { IAddress } from "../models/address/address.types.ts";
 import { AddressModel } from "../models/address/address.model.ts";
+import { AddressPersistenceMapper } from "../mappers/address.persistence-mapper.ts";
 
 export class AddressRepository
   extends BaseRepository<Address, IAddress>
@@ -18,31 +19,10 @@ export class AddressRepository
   }
 
   protected toDomain(doc: IAddress): Address {
-    return Address.create({
-      id: doc._id.toString(),
-      ownerId: doc.ownerId.toString(),
-      ownerType: doc.ownerType,
-      addressLine: doc.addressLine,
-      country: doc.country,
-      state: doc.state,
-      city: doc.city,
-      pincode: doc.pincode,
-      createdAt: doc.createdAt ?? null,
-      updatedAt: doc.updatedAt ?? null,
-    });
+    return AddressPersistenceMapper.toDomain(doc);
   }
 
   protected toPersistence(entity: Address): Partial<IAddress> {
-    return {
-      ownerId: new mongoose.Types.ObjectId(entity.ownerId!),
-      ownerType: entity.ownerType,
-      addressLine: entity.addressLine,
-      country: entity.country,
-      state: entity.state,
-      city: entity.city,
-      pincode: entity.pincode,
-      createdAt: entity.createdAt ?? null,
-      updatedAt: entity.updatedAt ?? null,
-    };
+    return AddressPersistenceMapper.toPersistence(entity);
   }
 }

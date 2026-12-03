@@ -1,9 +1,16 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { ImageData, UpdateMethods } from "./common";
+import type {
+  EntityStatus,
+  ImageData,
+  ServiceMode,
+  UpdateMethods,
+} from "./common";
 import type { Address, User } from "./user";
 import type { PatientFormInstance } from "@/hooks/use-patient-form.hook";
 import type { RELATIONS } from "@/constants/form-fields.constants";
-import type { AdminDoctorInfo, BasicDoctorInfo } from "./doctor";
+import type { AdminDoctorInfo, BasicDoctorInfo, DoctorStatus } from "./doctor";
+import type { ClinicStatus } from "./clinic";
+import type { Wallet } from "./wallet";
 
 export interface Patient {
   id: null | string;
@@ -136,8 +143,10 @@ export type PatientBasicInfo = {
   user: Pick<User, "email" | "phone" | "isActive" | "isBlocked">;
 };
 
-type FormChangeEvent = React.ChangeEvent<HTMLInputElement | HTMLSelectElement>;
-type FormEvent = React.FormEvent<HTMLElement>;
+export type FormChangeEvent = React.ChangeEvent<
+  HTMLInputElement | HTMLSelectElement
+>;
+export type FormEvent = React.FormEvent<HTMLElement>;
 
 export type PersonalDetailsProps = {
   handleSave: (prof: PersonalProfile) => boolean;
@@ -252,22 +261,87 @@ export type PatientPersonalInformation = {
 export interface PatientListItemProps {
   patientInfo: PatientBasicInfo;
   setPatientInfo: Dispatch<SetStateAction<PatientBasicInfo[]>>;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export type PatientDoctorDetailsCard = {
-  doctor: (Pick<AdminDoctorInfo["doctor"], "averageRating" | "displayName" | "totalReviews" | "profilePicture" | "experienceYears" | "gender" | "status" | "id">),
-  doctorClinicDetails: (Pick<AdminDoctorInfo["doctorClinicDetails"][number], "id" | "consultationFee" | "isActive" | "timeZone"  | "type" | "weeklySchedule"> & {
+  doctor: Pick<
+    AdminDoctorInfo["doctor"],
+    | "averageRating"
+    | "displayName"
+    | "totalReviews"
+    | "profilePicture"
+    | "experienceYears"
+    | "gender"
+    | "status"
+    | "id"
+  >;
+  doctorClinicDetails: (Pick<
+    AdminDoctorInfo["doctorClinicDetails"][number],
+    | "id"
+    | "consultationFee"
+    | "isActive"
+    | "timeZone"
+    | "mode"
+    | "weeklySchedule"
+  > & {
     clinic: Pick<
-  NonNullable<
-    AdminDoctorInfo["doctorClinicDetails"][number]["clinic"]
-  >,
-  "name" | "id" | "status"
-> | null,
-  })[]
+      NonNullable<AdminDoctorInfo["doctorClinicDetails"][number]["clinic"]>,
+      "name" | "id" | "status"
+    > | null;
+  })[];
   address: AdminDoctorInfo["address"] | null;
   department: BasicDoctorInfo["department"];
 };
+
+export interface DoctorBasicBookingInfoResponse {
+  id: string;
+  displayName: string;
+  experienceYears: number;
+  gender: Gender;
+  averageRating: number;
+  totalReviews: number;
+  bio: string | null;
+  specialization: string | null;
+  status: DoctorStatus;
+  profilePictureUrl: string;
+  doctorClinicDetails: {
+    id: string;
+    clinic: {
+      id: string;
+      status: ClinicStatus;
+      name: string;
+      about: string | null;
+      location: string | null;
+    } | null;
+    clinicAddress: {
+      id: string;
+      city: string;
+      state: string;
+      country: string;
+      street: string;
+      latitude?: number;
+      longitude?: number;
+    } | null;
+    mode: ServiceMode;
+    isActive: boolean;
+    timeZone: string;
+    consultationFee: number;
+  }[];
+  address: {
+    id: string;
+    city: string;
+    state: string;
+    country: string;
+    street: string;
+  } | null;
+  departmentDetails: {
+    id: string;
+    name: string;
+    status: EntityStatus;
+    mode: ServiceMode;
+  } | null;
+}
 
 export type GetAllPatientsQueryParams = {
   search?: string | undefined;
@@ -290,3 +364,76 @@ export type GetPatientDoctorsQueryParams = {
   page?: number | undefined;
 };
 
+
+export interface ReserveAppointmentTokenDto {
+  doctorId: string;
+  doctorClinicId: string;
+  date: string;
+  patientId: string;
+  mode: ServiceMode;
+  reason?: string;
+  notes?: string;
+}
+
+export interface ReservedTokenData {
+  tokenNumber: string;
+  expiresAt: string;
+  expirySeconds: number;
+  fee: number;
+  mode: ServiceMode;
+  doctorClinicId: string;
+  patientId: string;
+  doctorName?: string;
+  patientName?: string;
+}
+
+export interface CreateAppointmentPaymentOrderDto {
+  tokenNumber: string | number;
+  doctorId: string;
+  doctorClinicId?: string;
+  patientId?: string;
+  date?: string;
+  mode?: ServiceMode;
+  reason?: string;
+  notes?: string;
+  amount: number;
+  currency: Wallet["currency"];
+}
+
+export interface AppointmentPaymentOrderData {
+  orderId: string;
+  amount: number;
+  currency: string;
+  status: string;
+}
+
+export interface VerifyAppointmentPaymentDto {
+  tokenNumber: string | number;
+  doctorId: string;
+  doctorClinicId?: string;
+  patientId?: string;
+  date?: string;
+  mode?: ServiceMode;
+  reason?: string;
+  notes?: string;
+  orderDetails: {
+    razorpay_payment_id: string;
+    razorpay_order_id: string;
+    razorpay_signature: string;
+  };
+  status: "SUCCESS" | "FAILED";
+}
+
+export interface AppointmentConfirmationData {
+  appointmentId: string;
+  tokenNumber: string;
+  doctorName: string;
+  specialization: string;
+  clinicName?: string;
+  date: string;
+  mode: ServiceMode;
+  fee: number;
+  paymentId: string;
+  status: "CONFIRMED";
+  bookingTime: string;
+}

@@ -19,4 +19,7 @@ export const MODEL_NAMES = {
   DOCTOR_SETTINGS: "DoctorSettings",
   KYC: "Kyc",
   COLOR_PALETTE: "ColorPalette",
+  DOCTOR_CLINIC_TOKEN: "DoctorClinicToken",
+  DOCTOR_CLINIC_TOKEN_SLOT: "DoctorClinicTokenSlot",
+  APPOINTMENT: "Appointment",
 } as const;

@@ -20,3 +20,34 @@ export const SLOT_STATUS = [
   "EXCEEDED",
   "REPLACEABLE",
 ] as const;
+
+export const TOKEN_SLOT_STATUS = [
+  "AVAILABLE",
+  "HELD",
+  "BOOKED",
+  "EXPIRED",
+  "CANCELLED",
+] as const;
+
+export const APPOINTMENT_STATUS = [
+  "PENDING",
+  "CONFIRMED",
+  "COMPLETED",
+  "CANCELLED",
+  "NO_SHOW",
+] as const;
+
+export const APPOINTMENT_PAYMENT_STATUS = [
+  "PENDING",
+  "PAID",
+  "FAILED",
+  "REFUNDED",
+] as const;
+
+export const APPOINTMENT_PAYMENT_SOURCE = [
+  "WALLET",
+  "RAZORPAY",
+  "BANK_TRANSFER",
+  "SYSTEM"
+] as const;
+

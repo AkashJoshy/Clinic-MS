@@ -9,6 +9,7 @@ import ChangePasswordPage from "./pages/auth/change-password.page";
 import { Toaster } from "react-hot-toast";
 import Dashboard from "./pages/patient/dashboard.page";
 import SearchDoctorsPage from "./pages/patient/search-doctors.page";
+import BookAppointmentPage from "./pages/patient/book-appointment.page";
 import PatientDashboardLayout from "./components/layout/patient/dashboard.layout";
 import ToastLayout from "./components/layout/toast.layout";
 
@@ -160,14 +161,8 @@ const router = createBrowserRouter([
                     element: <SearchDoctorsPage />,
                   },
                   {
-                    path: "/patient/book-appointment",
-                    element: (
-                      <UnderConstruction
-                        title="Book Appointment"
-                        backTo="/patient/dashboard"
-                        backLabel="Back to Dashboard"
-                      />
-                    ),
+                    path: "/patient/book-appointment/:doctorId?",
+                    element: <BookAppointmentPage />,
                   },
                   {
                     path: "/patient/my-appointments",

@@ -1,11 +1,10 @@
 import { Types } from "mongoose";
 import { Department } from "../../domain/entities/department.entity.ts";
 import type { IDepartmentRepository } from "../../domain/repositories/i-department.repository.ts";
-import {
-  DepartmentModel,
-} from "../models/department/department.model.ts";
+import { DepartmentModel } from "../models/department/department.model.ts";
 import { BaseRepository } from "./base/base.repository.ts";
 import type { IDepartment } from "../models/department/department.types.ts";
+import { DepartmentPersistenceMapper } from "../mappers/department.persistence-mapper.ts";
 
 export class DepartmentRepository
   extends BaseRepository<Department, IDepartment>
@@ -22,23 +21,11 @@ export class DepartmentRepository
   }
 
   protected toDomain(doc: IDepartment): Department {
-    return Department.create({
-      id: doc._id.toString(),
-      name: doc.name,
-      status: doc.status,
-      mode: doc.mode,
-      createdAt: doc.createdAt,
-      updatedAt: doc.updatedAt,
-    });
+    return DepartmentPersistenceMapper.toDomain(doc);
   }
+
   protected toPersistence(entity: Department): Partial<IDepartment> {
-    return {
-      _id: new Types.ObjectId(entity.id!),
-      name: entity.name,
-      status: entity.status,
-      mode: entity.mode,
-      createdAt: entity.createdAt ?? null,
-      updatedAt: entity.updatedAt ?? null,
-    };
+    return DepartmentPersistenceMapper.toPersistence(entity);
   }
+  
 }

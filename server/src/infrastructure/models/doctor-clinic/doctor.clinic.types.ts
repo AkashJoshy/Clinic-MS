@@ -46,7 +46,7 @@ export interface IDoctorClinic extends Document {
   clinicId: mongoose.Types.ObjectId | null;
   doctorId: mongoose.Types.ObjectId | null;
   consultationFee: number;
-  type: ServiceMode;
+  mode: ServiceMode;
   weeklySchedule: IPersistenceWeeklySchedule[];
   exceptions: IPersistenceExceptions;
   slotRules: SlotRules;

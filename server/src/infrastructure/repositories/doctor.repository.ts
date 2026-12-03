@@ -10,6 +10,7 @@ import type {
   PaginatedResult,
 } from "../../domain/types/shared.types.ts";
 import type { SortOrder } from "mongoose";
+import { DoctorPersistenceMapper } from "../mappers/doctor.persistence-mapper.ts";
 
 export class DoctorRepository
   extends BaseRepository<Doctor, IDoctor>
@@ -52,7 +53,6 @@ export class DoctorRepository
     const isNameSort =
       options.sort === "NAME_ASC" || options.sort === "NAME_DESC";
 
-    // sortableName is needed for name sorting and for searching
     const needsSortableName = isNameSort || !!search;
 
     let sortStage: Record<string, 1 | -1> = {};
@@ -83,7 +83,7 @@ export class DoctorRepository
         sortStage = { createdAt: -1 };
         break;
     }
-    sortStage._id = 1; // stable tiebreaker for pagination
+    sortStage._id = 1;
 
     const selectProjection = options.select
       ? Object.fromEntries(
@@ -139,15 +139,16 @@ export class DoctorRepository
       });
     }
 
-    
     if (search) {
-      // Escape user input so it is treated as plain text, not a regex
       const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const searchOr: any[] = [
         { sortableName: { $regex: escaped, $options: "i" } },
         { specialization: { $regex: escaped, $options: "i" } },
       ];
-      if (options.searchDepartmentIds && options.searchDepartmentIds.length > 0) {
+      if (
+        options.searchDepartmentIds &&
+        options.searchDepartmentIds.length > 0
+      ) {
         searchOr.push({ departmentId: { $in: options.searchDepartmentIds } });
       }
       basePipeline.push({
@@ -194,65 +195,10 @@ export class DoctorRepository
   }
 
   protected toDomain(doc: IDoctor): Doctor {
-    return Doctor.create({
-      id: doc._id.toString(),
-      userId: doc.userId ? doc.userId.toString() : null,
-      displayName: doc.displayName,
-      doctorCode: doc.doctorCode,
-      bio: doc.bio,
-      profilePicture: doc.profilePicture,
-      languages: doc.languages,
-      gender: doc.gender,
-      departmentId: doc.departmentId.toString(),
-      specialization: doc.specialization,
-      qualification: doc.qualification,
-      experienceYears: doc.experienceYears,
-      licenceNumber: doc.licenceNumber,
-      averageRating: doc.averageRating,
-      totalReviews: doc.totalReviews,
-      registrationDoc: doc.registrationDoc,
-      medicalLicenceDoc: doc.medicalLicenceDoc,
-      status: doc.status,
-      reviewedAt: doc.reviewedAt,
-      reviewedMessage: doc.reviewedMessage,
-      subscription: {
-        current: doc.subscription.current,
-        history: doc.subscription.history,
-      },
-      reviewedReason: doc.reviewedMessage ?? null,
-      fieldsToReupload: doc.fieldsToReupload ?? [],
-      createdAt: doc.createdAt ?? null,
-      updatedAt: doc.updatedAt ?? null,
-    });
+    return DoctorPersistenceMapper.toDomain(doc);
   }
 
   protected toPersistence(entity: Doctor): Partial<IDoctor> {
-    return {
-      userId: new Types.ObjectId(entity.userId!),
-      displayName: entity.displayName,
-      doctorCode: entity.doctorCode,
-      bio: entity.bio,
-      profilePicture: entity.profilePicture,
-      languages: entity.languages,
-      gender: entity.gender,
-      departmentId: entity.departmentId,
-      specialization: entity.specialization,
-      qualification: entity.qualification,
-      experienceYears: entity.experienceYears,
-      licenceNumber: entity.licenceNumber,
-      averageRating: entity.averageRating,
-      totalReviews: entity.totalReviews,
-      registrationDoc: entity.registrationDoc,
-      medicalLicenceDoc: entity.medicalLicenceDoc,
-      status: entity.status,
-      subscription: {
-        current: entity.subscription.current,
-        history: entity.subscription.history,
-      },
-      reviewedAt: entity.reviewedAt,
-      reviewedMessage: entity.reviewedMessage,
-      reviewedReason: entity.reviewedMessage ?? null,
-      fieldsToReupload: entity.fieldsToReupload ?? [],
-    };
+    return DoctorPersistenceMapper.toPersistence(entity);
   }
 }

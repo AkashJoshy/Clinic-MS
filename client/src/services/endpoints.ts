@@ -49,6 +49,7 @@ export const ENDPOINTS = {
   PATIENT: {
     CREATE_PROFILE: `/patient/profiles`,
     DOCTORS: `/patient/doctors`,
+    DOCTOR_BOOOKING_INFO: (doctorId: string) => `/patient/doctors/${doctorId}/booking-info`,
     PROFILES: (userId: string) => `/patient/profiles/${userId}`,
     UPDATE_PROFILE: (patientId: string) => `/patient/profiles/${patientId}`,
     UPDATE_PROFILE_PICTURE: () => `/patient/profiles/picture/p`,
@@ -56,6 +57,21 @@ export const ENDPOINTS = {
       `/patient/profiles/addressess/${onwerId}`,
     UPDATE_EMERGENCY_CONTACT: (patientId: string) =>
       `/patient/profiles/emergency-contact/${patientId}`,
+    RESERVE_TOKEN: `/patient/appointments/reserve-token`,
+    CREATE_APPOINTMENT_ORDER: `/patient/appointments/create-order`,
+    VERIFY_APPOINTMENT_PAYMENT: `/patient/appointments/verify-order`,
+    DOCTOR_CLINIC_BOOKING_OPTIONS: (doctorClinicId: string) =>
+      `/patient/doctor-clinics/${doctorClinicId}/booking-options`,
+    DOCTOR_CLINIC_AVAILABILITY: (doctorClinicId: string, mode?: string) =>
+      `/patient/doctor-clinics/${doctorClinicId}/availability${mode ? `?mode=${mode}` : ""}`,
+    DOCTOR_CLINIC_AVAILABILITY_BY_DATE: (
+      doctorClinicId: string,
+      date: string,
+      mode?: string,
+    ) =>
+      `/patient/doctor-clinics/${doctorClinicId}/availability/${date}${mode ? `?mode=${mode}` : ""}`,
+    HOLD_APPOINTMENT: `/patient/appointments/hold`,
+    CREATE_APPOINTMENT: `/patient/appointments`,
   },
   COMMON: {
     DEPARTMENTS: `/common/departments`,

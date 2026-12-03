@@ -15,7 +15,9 @@ import type { DoctorReapplication } from "../../domain/entities/doctor-reapplica
 import type { SafeUser } from "./auth.dto.ts";
 import type { SafeDoctorClinic } from "./doctor-clinic.dto.ts";
 import type { Address } from "../../domain/entities/address.entity.ts";
-import type { PaginatedResponseDto } from "./shared.dto.ts";
+import type { PaginatedResponseDto, SafeAddress } from "./shared.dto.ts";
+import type { SafeClinic } from "./clinic.dto.ts";
+import type { SafeDepartment } from "../../domain/types/admin.types.ts";
 
 export interface ClinicDetails {
   id: string;
@@ -60,7 +62,7 @@ export type BasicDoctorInfo = {
   doctorClinic: Pick<
     SafeDoctorClinic,
     | "id"
-    | "type"
+    | "mode"
     | "consultationFee"
     | "weeklySchedule"
     | "exceptions"
@@ -168,7 +170,7 @@ export type DoctorDetailsCardResponseDto = {
     | "clinicAddress"
     | "consultationFee"
     | "timeZone"
-    | "type"
+    | "mode"
   >[];
   address: AdminDoctorInfoDto["address"] | null;
 };
@@ -187,7 +189,7 @@ export type PatientDoctorDetailsResponseDto = {
   >;
   doctorClinicDetails: (Pick<
     DoctorInfo["doctorClinicDetails"][number],
-    "id" | "consultationFee" | "isActive" | "timeZone" | "type"
+    "id" | "consultationFee" | "isActive" | "timeZone" | "mode"
   > & {
     clinic: Pick<
       NonNullable<AdminDoctorInfoDto["doctorClinicDetails"][number]["clinic"]>,
@@ -299,7 +301,7 @@ export type DoctorConsultationDto = Pick<
   | "clinicId"
   | "id"
   | "doctorId"
-  | "type"
+  | "mode"
   | "timeZone"
 > & { userId: string; updatedAt: Date | null };
 
@@ -396,3 +398,41 @@ export type GetPatientDoctorsQueryDto = {
   page?: number | undefined;
   limit?: number | undefined;
 };
+
+export type BookingInforAddress = Omit<
+  SafeAddress,
+  "ownerId" | "createdAt" | "updatedAt" | "ownerType" | "pincode"
+> | null;
+
+export type DoctorBasicBookingInfoDto = Pick<
+  SafeDoctor,
+  | "displayName"
+  | "experienceYears"
+  | "gender"
+  | "averageRating"
+  | "totalReviews"
+  | "bio"
+  | "id"
+  | "specialization"
+  | "status"
+> & {
+  profilePictureUrl: string
+} & {
+  doctorClinicDetails: {
+    clinic: Pick<
+      SafeClinic,
+      "about" | "name" | "id" | "status" | "location"
+    > | null;
+    clinicAddress: BookingInforAddress;
+    mode: SafeDoctorClinic["mode"];
+    id: SafeDoctorClinic["id"];
+    isActive: SafeDoctorClinic["isActive"];
+    timeZone: SafeDoctorClinic["timeZone"];
+    consultationFee: SafeDoctorClinic["consultationFee"];
+  }[];
+} & {
+  address: BookingInforAddress;
+  departmentDetails: Pick<SafeDepartment, "id" | "mode" | "name" | "status"> | null
+}
+
+export type DoctorBasicBookingInfoResponseDto = DoctorBasicBookingInfoDto

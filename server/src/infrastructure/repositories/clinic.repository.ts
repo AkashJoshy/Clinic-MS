@@ -1,5 +1,6 @@
 import { Clinic } from "../../domain/entities/clinic.entity.ts";
 import type { IClinicRepository } from "../../domain/repositories/i-clinic.repository.ts";
+import { ClinicPersistenceMapper } from "../mappers/clinic.persistence-mapper.ts";
 import { ClinicModel } from "../models/clinic/clinic.model.ts";
 import type { IClinic } from "../models/clinic/clinic.types.ts";
 import { BaseRepository } from "./base/base.repository.ts";
@@ -12,43 +13,11 @@ export class ClinicRepository
     super(ClinicModel);
   }
   protected toDomain(doc: IClinic): Clinic {
-    return Clinic.create({
-      id: doc._id.toString(),
-      name: doc.name,
-      registrationNumber: doc.registrationNumber,
-      about: doc.about,
-      altPhone: doc.altPhone,
-      registrationDoc: doc.registrationDoc,
-      establishmentLicenceDoc: doc.establishmentLicenceDoc,
-      location: {
-        type: doc.location.type,
-        coordinates: [doc.location.coordinates[0], doc.location.coordinates[1]],
-      },
-      status: doc.status,
-      createdAt: doc.createdAt,
-      updatedAt: doc.updatedAt,
-    });
+    return ClinicPersistenceMapper.toDomain(doc);
   }
 
   protected toPersistence(entity: Clinic): Partial<IClinic> {
-    return {
-      name: entity.name,
-      registrationNumber: entity.registrationNumber,
-      about: entity.about,
-      altPhone: entity.altPhone,
-      registrationDoc: entity.registrationDoc,
-      establishmentLicenceDoc: entity.establishmentLicenceDoc,
-      location: {
-        type: entity.location.type,
-        coordinates: [
-          entity.location.coordinates[0],
-          entity.location.coordinates[1],
-        ],
-      },
-      status: entity.status,
-      createdAt: entity.createdAt ?? null,
-      updatedAt: entity.updatedAt ?? null,
-    };
+    return ClinicPersistenceMapper.toPersistence(entity);
   }
 
   async findByRegistrationNumber(

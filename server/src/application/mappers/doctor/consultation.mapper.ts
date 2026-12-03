@@ -16,7 +16,7 @@ export class DoctorConsultationMapper {
       consultationFee,
       isActive,
       timeZone,
-      type,
+      mode
     } = doctorClinic;
 
     return {
@@ -27,7 +27,7 @@ export class DoctorConsultationMapper {
       consultationFee,
       isActive,
       timeZone,
-      type,
+      mode,
       updatedAt: doctorUpdatedAt,
     };
   }

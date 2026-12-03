@@ -1,12 +1,11 @@
 import { Types } from "mongoose";
 import { BaseRepository } from "./base/base.repository.ts";
 import type { IDoctorReapplicationRepository } from "../../domain/repositories/i-doctor-reapplication.repository.ts";
-import {
-  DoctorReapplicationModel,
-} from "../models/doctor-reapplication/doctor-reapplication.model.ts";
+import { DoctorReapplicationModel } from "../models/doctor-reapplication/doctor-reapplication.model.ts";
 
 import { DoctorReapplication } from "../../domain/entities/doctor-reapplication.entity.ts";
 import type { IDoctorReapplication } from "../models/doctor-reapplication/doctor-reapplication.types.ts";
+import { DoctorReapplicationPersistenceMapper } from "../mappers/doctor-reapplication.persistence-mapper.ts";
 
 export class DoctorReapplicationRepository
   extends BaseRepository<DoctorReapplication, IDoctorReapplication>
@@ -48,35 +47,12 @@ export class DoctorReapplicationRepository
   }
 
   protected toDomain(doc: IDoctorReapplication): DoctorReapplication {
-    return DoctorReapplication.create({
-      id: doc._id.toString(),
-      doctorId: doc.doctorId ? doc.doctorId.toString() : null,
-      tokenHash: doc.tokenHash,
-      tokenExpiresAt: doc.tokenExpiresAt,
-      status: doc.status,
-      fieldsToReupload: doc.fieldsToReupload,
-      reviewMessage: doc.reviewMessage,
-      reviewedReason: doc.reviewedReason,
-      submittedAt: doc.submittedAt,
-      reviewedAt: doc.reviewedAt,
-      createdAt: doc.createdAt,
-      updatedAt: doc.updatedAt,
-    });
+    return DoctorReapplicationPersistenceMapper.toDomain(doc);
   }
 
   protected toPersistence(
     entity: DoctorReapplication,
   ): Partial<IDoctorReapplication> {
-    return {
-      doctorId: entity.doctorId ? new Types.ObjectId(entity.doctorId) : null,
-      tokenHash: entity.tokenHash,
-      tokenExpiresAt: entity.tokenExpiresAt,
-      status: entity.status,
-      fieldsToReupload: entity.fieldsToReupload,
-      reviewMessage: entity.reviewMessage,
-      reviewedReason: entity.reviewedReason,
-      submittedAt: entity.submittedAt,
-      reviewedAt: entity.reviewedAt,
-    };
+    return DoctorReapplicationPersistenceMapper.toPersistence(entity);
   }
 }

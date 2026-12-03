@@ -22,7 +22,7 @@ export const DoctorClinicSchema = new Schema<IDoctorClinic>(
       required: true,
       min: 0,
     },
-    type: {
+    mode: {
       type: String,
       enum: SERVICE_MODE,
       required: true,

@@ -10,7 +10,7 @@ export interface Session {
   endTime: string;
   isActive: boolean;
   status: SessionStatus;
-  type: ServiceMode;
+  mode: ServiceMode;
 }
 
 export type SlotStatus =
@@ -87,7 +87,7 @@ export interface AddDoctorClinicProps {
   id: string | null;
   doctorId: string | null;
   clinicId: string | null;
-  type: ServiceMode;
+  mode: ServiceMode;
   consultationFee: number;
   weeklySchedule: WeeklySchedule[];
   slotRules: SlotRules;
@@ -109,4 +109,12 @@ export type ScheduleData = Record<string, Shift[]>;
 export interface WeeklyScheduleProps {
   schedule: ScheduleData;
   onChange: (updatedSchedule: ScheduleData) => void;
+}
+
+export interface DateAvailabilityItem {
+  date: string;
+  dayOfWeek: DayOfWeek;
+  isAvailable: boolean;
+  shiftsCount: number;
+  reason?: string;
 }

@@ -92,18 +92,80 @@ export const createWalletTopUpOrder = async (
   }
 };
 
-export const openRazorpayCheckout = ({
+const RAZORPAY_SCRIPT_URL = "https://checkout.razorpay.com/v1/checkout.js";
+
+const loadRazorpayScript = (): Promise<boolean> => {
+  if (typeof window !== "undefined" && typeof window.Razorpay === "function") {
+    return Promise.resolve(true);
+  }
+
+  return new Promise((resolve) => {
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      `script[src="${RAZORPAY_SCRIPT_URL}"]`,
+    );
+
+    if (existingScript) {
+      if (typeof window.Razorpay === "function") {
+        resolve(true);
+        return;
+      }
+
+      const handleLoad = () => resolve(typeof window.Razorpay === "function");
+      const handleError = () => resolve(false);
+
+      existingScript.addEventListener("load", handleLoad, { once: true });
+      existingScript.addEventListener("error", handleError, { once: true });
+
+      // Fallback in case the existing script already finished loading/failing before listeners attached
+      setTimeout(() => {
+        if (typeof window.Razorpay === "function") {
+          resolve(true);
+        } else {
+          // Retry injecting a fresh script tag if the initial one failed
+          existingScript.remove();
+          const retryScript = document.createElement("script");
+          retryScript.src = RAZORPAY_SCRIPT_URL;
+          retryScript.async = true;
+          retryScript.onload = () =>
+            resolve(typeof window.Razorpay === "function");
+          retryScript.onerror = () => resolve(false);
+          document.head.appendChild(retryScript);
+        }
+      }, 1500);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = RAZORPAY_SCRIPT_URL;
+    script.async = true;
+    script.onload = () => resolve(typeof window.Razorpay === "function");
+    script.onerror = () => resolve(false);
+    document.head.appendChild(script);
+  });
+};
+
+export const openRazorpayCheckout = async ({
   order,
   description = "Patient Wallet Top-up",
   onSuccess,
   onFailure,
   onDismiss,
-}: OpenRazorpayCheckoutOptions): void => {
+}: OpenRazorpayCheckoutOptions): Promise<void> => {
+  const isLoaded = await loadRazorpayScript();
+
+  if (!isLoaded || typeof window.Razorpay !== "function") {
+    onFailure?.({
+      description:
+        "Razorpay checkout failed to load. Please check your internet connection or disable ad-blockers and try again.",
+    });
+    return;
+  }
+
   const razorpay = new window.Razorpay({
     key: import.meta.env.VITE_RAZORPAY_KEY_ID,
     amount: order.amount,
     currency: order.currency,
-    name: import.meta.env.VITE_WEBSITE_NAME,
+    name: import.meta.env.VITE_WEBSITE_NAME || "Healthixia Care",
     description,
     order_id: order.orderId,
     handler: (response: RazorpayPaymentResponse) => {
