@@ -14,13 +14,7 @@ import { Button } from "@/components/ui/button";
 
 import type { PatientDoctorDetailsCard } from "@/types/patient";
 
-function DoctorAvatar({
-  src,
-  name,
-}: {
-  src: string;
-  name: string;
-}) {
+function DoctorAvatar({ src, name }: { src: string; name: string }) {
   return (
     <div className="shrink-0">
       <img
@@ -42,45 +36,28 @@ function DoctorRating({
 }) {
   return (
     <div className="flex items-center gap-1.5">
-      <Star
-        size={13}
-        className="fill-amber-400 text-amber-400"
-      />
+      <Star size={13} className="fill-amber-400 text-amber-400" />
 
-      <span className="text-sm font-semibold text-gray-900">
-        {rating}
-      </span>
+      <span className="text-sm font-semibold text-gray-900">{rating}</span>
 
-      <span className="text-xs text-gray-400">
-        · {reviewCount} reviews
-      </span>
+      <span className="text-xs text-gray-400">· {reviewCount} reviews</span>
     </div>
   );
 }
 
-function ConsultationInfo({
-  modes,
-}: {
-  modes: string[];
-}) {
+function ConsultationInfo({ modes }: { modes: string[] }) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
       {(modes.includes("ONLINE") || modes.includes("BOTH")) && (
         <span className="flex items-center gap-1 text-xs text-gray-500">
-          <Video
-            size={12}
-            className="text-primary"
-          />
+          <Video size={12} className="text-primary" />
           Online
         </span>
       )}
 
       {(modes.includes("OFFLINE") || modes.includes("BOTH")) && (
         <span className="flex items-center gap-1 text-xs text-gray-500">
-          <Building2
-            size={12}
-            className="text-primary"
-          />
+          <Building2 size={12} className="text-primary" />
           In-clinic
         </span>
       )}
@@ -138,26 +115,14 @@ function ClinicFees({
           "
         >
           <div className="flex items-center gap-2 min-w-0">
-            {clinic.type === "ONLINE" ? (
-              <Video
-                size={13}
-                className="text-primary shrink-0"
-              />
-            ) : clinic.type === "OFFLINE" ? (
-              <Building2
-              size={13}
-              className="text-primary shrink-0"
-              />
+            {clinic.mode === "ONLINE" ? (
+              <Video size={13} className="text-primary shrink-0" />
+            ) : clinic.mode === "OFFLINE" ? (
+              <Building2 size={13} className="text-primary shrink-0" />
             ) : (
               <div>
-                <Video
-                  size={13}
-                  className="text-primary shrink-0"
-                />
-                <Building2
-                  size={13}
-                  className="text-primary shrink-0"
-                />
+                <Video size={13} className="text-primary shrink-0" />
+                <Building2 size={13} className="text-primary shrink-0" />
               </div>
             )}
 
@@ -167,11 +132,11 @@ function ClinicFees({
               </p>
 
               <p className="text-[10px] text-gray-400">
-                {clinic.type === "ONLINE"
+                {clinic.mode === "ONLINE"
                   ? "Online consultation"
-                  : clinic.type === "OFFLINE"
-                  ? "In-clinic consultation"
-                  : "Online & in-person consultation"}
+                  : clinic.mode === "OFFLINE"
+                    ? "In-clinic consultation"
+                    : "Online & in-person consultation"}
               </p>
             </div>
           </div>
@@ -191,16 +156,14 @@ function DoctorSchedule({
   clinics: PatientDoctorDetailsCard["doctorClinicDetails"];
 }) {
   const schedules = clinics.flatMap((clinic) =>
-    (clinic.schedule ?? []).flatMap((weeklySchedule) =>
-      weeklySchedule.sessions
-        .filter((session) => session.isActive)
-        .map((session) => ({
-          clinicId: clinic.id,
-          day: weeklySchedule.dayOfWeek,
-          startTime: session.startTime,
-          endTime: session.endTime,
-          type: session.type,
-        })),
+    (clinic.weeklySchedule ?? []).flatMap((weeklySchedule) =>
+      weeklySchedule.shifts.map((session) => ({
+        clinicId: clinic.id,
+        day: weeklySchedule.dayOfWeek,
+        startTime: session.startTime,
+        endTime: session.endTime,
+        type: session.mode,
+      })),
     ),
   );
 
@@ -210,10 +173,7 @@ function DoctorSchedule({
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      <Clock
-        size={11}
-        className="text-gray-400 shrink-0"
-      />
+      <Clock size={11} className="text-gray-400 shrink-0" />
 
       {schedules.slice(0, 4).map((slot, index) => (
         <Badge
@@ -271,23 +231,11 @@ interface DoctorCardProps {
   index: number;
 }
 
-const DoctorCard = ({
-  doctorProfile,
-  index,
-}: DoctorCardProps) => {
-  const {
-    doctor,
-    department,
-    address,
-    doctorClinicDetails,
-  } = doctorProfile;
+const DoctorCard = ({ doctorProfile, index }: DoctorCardProps) => {
+  const { doctor, department, address, doctorClinicDetails } = doctorProfile;
 
   const consultationModes = [
-    ...new Set(
-      doctorClinicDetails.map(
-        (clinic) => clinic.type,
-      ),
-    ),
+    ...new Set(doctorClinicDetails.map((clinic) => clinic.mode)),
   ];
 
   return (
@@ -337,9 +285,7 @@ const DoctorCard = ({
             )}
           </div>
 
-          <p className="text-xs text-gray-500 mt-0.5">
-            {department?.name}
-          </p>
+          <p className="text-xs text-gray-500 mt-0.5">{department?.name}</p>
         </div>
 
         <DoctorRating
@@ -349,22 +295,14 @@ const DoctorCard = ({
 
         <DoctorMeta
           experience={doctor.experienceYears}
-          location={`${address?.country ?? ""} ${
-            address?.city ?? ""
-          }`}
+          location={`${address?.country ?? ""} ${address?.city ?? ""}`}
         />
 
-        <ConsultationInfo
-          modes={consultationModes}
-        />
+        <ConsultationInfo modes={consultationModes} />
 
-        <ClinicFees
-          clinics={doctorClinicDetails}
-        />
+        <ClinicFees clinics={doctorClinicDetails} />
 
-        <DoctorSchedule
-          clinics={doctorClinicDetails}
-        />
+        <DoctorSchedule clinics={doctorClinicDetails} />
       </div>
 
       <div className="flex sm:flex-col sm:items-end sm:justify-end shrink-0">

@@ -24,7 +24,7 @@ export class EditDepartmentUseCase implements IEditDepartmentUseCase {
     }
 
     const isDeptExists =
-      await this._departmentRepository.findByName(updatedName);
+      await this._departmentRepository.findOneByName(updatedName);
 
     if (isDeptExists && isDeptExists.id !== department.id) {
       throw new AlreadyExistsError("Department name already exists");

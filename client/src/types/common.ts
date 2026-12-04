@@ -21,6 +21,13 @@ export type UnderConstructionProps = {
   backLabel: string;
 };
 
+export interface BaseApiResponse<T> {
+  data?: T,
+  message: string,
+  success: boolean,
+  silent?: boolean
+}
+
 export type Type =
   | "text"
   | "email"

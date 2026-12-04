@@ -10,6 +10,7 @@ export interface IBaseRepository<T, TDocument = any> {
   delete(id: string): Promise<void>;
   findByIdAndUpdate(id: string, data: Partial<T>): Promise<T | null>;
   findBy(filter: Partial<T>): Promise<T[]>;
+  findByName(filter: Record<string, any>): Promise<T[] | null>
   findByIds(field: string, ids: string[]): Promise<T[]>;
   findOneBy(filter: string | Record<string, any>): Promise<T | null>;
   updateOneById(

@@ -437,3 +437,16 @@ export interface AppointmentConfirmationData {
   status: "CONFIRMED";
   bookingTime: string;
 }
+
+export type PatientAppointmentFilterStatus =
+  | "ALL"
+  | "PENDING"
+  | "EXPIRED"
+  | "CANCELLED";
+
+export interface GetPatientAppointmentsQueryParams {
+  search?: string | undefined;
+  status?: PatientAppointmentFilterStatus | undefined;
+  limit?: number | undefined;
+  page?: number | undefined;
+}

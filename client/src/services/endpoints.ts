@@ -72,6 +72,7 @@ export const ENDPOINTS = {
       `/patient/doctor-clinics/${doctorClinicId}/availability/${date}${mode ? `?mode=${mode}` : ""}`,
     HOLD_APPOINTMENT: `/patient/appointments/hold`,
     CREATE_APPOINTMENT: `/patient/appointments`,
+    APPOINTMENTS: `/patient/appointments`,
   },
   COMMON: {
     DEPARTMENTS: `/common/departments`,

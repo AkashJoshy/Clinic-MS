@@ -35,6 +35,7 @@ export const APPOINTMENT_STATUS = [
   "COMPLETED",
   "CANCELLED",
   "NO_SHOW",
+  "EXPIRED",
 ] as const;
 
 export const APPOINTMENT_PAYMENT_STATUS = [

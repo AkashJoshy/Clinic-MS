@@ -14,7 +14,7 @@ export class DepartmentRepository
     super(DepartmentModel);
   }
 
-  async findByName(name: string): Promise<Department | null> {
+  async findOneByName(name: string): Promise<Department | null> {
     const dept = await DepartmentModel.findOne({ name });
     if (!dept) return null;
     return this.toDomain(dept);
@@ -27,5 +27,4 @@ export class DepartmentRepository
   protected toPersistence(entity: Department): Partial<IDepartment> {
     return DepartmentPersistenceMapper.toPersistence(entity);
   }
-  
 }

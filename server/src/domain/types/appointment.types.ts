@@ -5,7 +5,8 @@ export type AppointmentStatus =
   | "CONFIRMED"
   | "COMPLETED"
   | "CANCELLED"
-  | "NO_SHOW";
+  | "NO_SHOW"
+  | "EXPIRED";
 
 export type AppointmentPaymentStatus =
   | "PENDING"
@@ -35,7 +36,7 @@ export interface AppointmentProps {
   currency: string;
   status: AppointmentStatus;
   paymentStatus: AppointmentPaymentStatus;
-  paymentSource: AppointmentPaymentSource
+  paymentSource: AppointmentPaymentSource;
   orderId: string | null;
   paymentId: string | null;
   reason: string | null;

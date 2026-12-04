@@ -13,7 +13,7 @@ import type {
   CreateAppointmentOrderResponseDto,
 } from "../../../dto/appointment.dto.ts";
 import type { ICreateAppointmentOrderUseCase } from "../../../interfaces/repositories/patient/appointment/i-create-appointment-order.usecase.ts";
-import { AppointmentMapper } from "../../../mappers/doctor/appointment.mapper.ts";
+import { AppointmentMapper } from "../../../mappers/patient/appointment.mapper.ts";
 
 export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUseCase {
   constructor(

@@ -5,6 +5,8 @@ import type { IHoldAppointmentUseCase } from "../../../application/interfaces/re
 import type { ICreateAppointmentUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-create-appointment.usecase.ts";
 import type { ICreateAppointmentOrderUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-create-appointment-order.usecase.ts";
 import type { IVerifyAppointmentPaymentUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-verify-appointment-payment.usecase.ts";
+import type { IGetPatientAppointmentsUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-get-patient-appointments.usecase.ts";
+import type { PatientAppointmentFilterStatus } from "../../../application/dto/appointment.dto.ts";
 import type { SafeUser } from "../../../application/dto/auth.dto.ts";
 
 export class AppointmentController {
@@ -12,7 +14,44 @@ export class AppointmentController {
     private readonly _holdAppointmentUseCase: IHoldAppointmentUseCase,
     private readonly _createAppointmentOrderUseCase: ICreateAppointmentOrderUseCase,
     private readonly _verifyAppointmentPaymentUseCase: IVerifyAppointmentPaymentUseCase,
+    private readonly _getPatientAppointmentsUseCase: IGetPatientAppointmentsUseCase,
   ) {}
+
+  async getAll(req: Request, res: Response, next: NextFunction) {
+    try {
+      console.log(`Req Query: `)
+      console.log(req.query)
+      const user = req.user as SafeUser;
+      const page = req.query.page
+        ? parseInt(req.query.page as string, 10)
+        : 1;
+      const limit = req.query.limit
+        ? parseInt(req.query.limit as string, 10)
+        : 1;
+      const search = req.query.search
+        ? (req.query.search as string)
+        : undefined;
+      const status = req.query.status
+        ? (req.query.status as PatientAppointmentFilterStatus)
+        : undefined;
+
+      const data = await this._getPatientAppointmentsUseCase.execute({
+        userId: user.id!,
+        page,
+        limit,
+        search,
+        status,
+      });
+
+      return res.status(ResponseStatusCode.OK).json({
+        success: true,
+        message: RESPONSE_MESSAGE.FETCHED.replace("Resource", "Appointments"),
+        data,
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
 
   async hold(req: Request, res: Response, next: NextFunction) {
     try {

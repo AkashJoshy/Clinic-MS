@@ -116,7 +116,7 @@ export class GetAllDoctorsUsecase implements IGetAllDoctorsUseCase {
       const modes = query.consultationModes.map((m) => m.toUpperCase());
       data = data.filter((d) =>
         d.doctorClinicDetails.some((clinic) =>
-          modes.includes(clinic.type.toUpperCase()),
+          modes.includes(clinic.mode.toUpperCase()),
         ),
       );
     }

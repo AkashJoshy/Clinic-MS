@@ -129,6 +129,15 @@ router.get(
   },
 );
 
+router.get(
+  PATIENT_ENDPOINTS["APPOINTMENTS"]["FETCH_ALL"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientAppointmentController.getAll(req, res, next);
+  },
+);
+
 router.post(
   PATIENT_ENDPOINTS["APPOINTMENTS"]["RESERVE_TOKEN"],
   authenticateUser,

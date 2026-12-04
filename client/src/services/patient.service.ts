@@ -1,6 +1,7 @@
 import type {
   CreateAppointmentPaymentOrderDto,
   EmergencyContactDetails,
+  GetPatientAppointmentsQueryParams,
   GetPatientDoctorsQueryParams,
   PersonalProfile,
   ProfileAddress,
@@ -332,6 +333,32 @@ export const reserveAppointmentToken = async (
 export const createAppointment = async (data: any) => {
   try {
     const res = await api.post(ENDPOINTS.PATIENT.CREATE_APPOINTMENT, data, {
+      authRole: "patient",
+    });
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message:
+        error.response?.data?.message || error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchPatientAppointments = async (
+  params: GetPatientAppointmentsQueryParams,
+) => {
+  try {
+
+    console.log(`Params: `)
+    console.log(params)
+
+    const res = await api.get(ENDPOINTS.PATIENT.APPOINTMENTS, {
+      params,
       authRole: "patient",
     });
     return res.data;

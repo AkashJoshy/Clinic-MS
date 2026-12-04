@@ -18,6 +18,13 @@ export abstract class BaseRepository<
 > implements IBaseRepository<TEntity, TDocument> {
   constructor(protected readonly model: Model<TDocument>) {}
 
+  async findByName(filter: Record<string, any>): Promise<TEntity[] | null> {
+    let patientDoc = await this.model.find(filter);
+
+    if (!patientDoc) return [];
+    return patientDoc.map((doc) => this.toDomain(doc));
+  }
+
   async findByIdAndUpdate(
     id: string,
     data: Partial<TEntity>,

@@ -13,7 +13,7 @@ import type {
   VerifyAppointmentPaymentResponseDto,
 } from "../../../dto/appointment.dto.ts";
 import type { IVerifyAppointmentPaymentUseCase } from "../../../interfaces/repositories/patient/appointment/i-verify-appointment-payment.usecase.ts";
-import { AppointmentMapper } from "../../../mappers/doctor/appointment.mapper.ts";
+import { AppointmentMapper } from "../../../mappers/patient/appointment.mapper.ts";
 
 export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymentUseCase {
   constructor(

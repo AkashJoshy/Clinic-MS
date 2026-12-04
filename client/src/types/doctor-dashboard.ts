@@ -1,12 +1,8 @@
+import type { AppointmentStatus } from "./appointment.types";
 import type { Clinic } from "./clinic";
 import type { ServiceMode } from "./common";
 import type { DoctorClinic, SlotStatus } from "./doctor-clinic";
 
-export type AppointmentStatus =
-  | "CONFIRMED"
-  | "COMPLETED"
-  | "PENDING"
-  | "CANCELLED";
 
 export interface RecentAppointment {
   id: string;
