@@ -6,8 +6,10 @@ import type { ICreateAppointmentUseCase } from "../../../application/interfaces/
 import type { ICreateAppointmentOrderUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-create-appointment-order.usecase.ts";
 import type { IVerifyAppointmentPaymentUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-verify-appointment-payment.usecase.ts";
 import type { IGetPatientAppointmentsUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-get-patient-appointments.usecase.ts";
+import type { IGetPatientAppointmentUseCase } from "../../../application/interfaces/repositories/patient/appointment/i-get-patient-appointment.usecase.ts";
 import type { PatientAppointmentFilterStatus } from "../../../application/dto/appointment.dto.ts";
 import type { SafeUser } from "../../../application/dto/auth.dto.ts";
+import { NotFoundError } from "../../../domain/errors/not-found.error.ts";
 
 export class AppointmentController {
   constructor(
@@ -15,16 +17,40 @@ export class AppointmentController {
     private readonly _createAppointmentOrderUseCase: ICreateAppointmentOrderUseCase,
     private readonly _verifyAppointmentPaymentUseCase: IVerifyAppointmentPaymentUseCase,
     private readonly _getPatientAppointmentsUseCase: IGetPatientAppointmentsUseCase,
+    private readonly _getPatientAppointmentByIdUseCase: IGetPatientAppointmentUseCase,
   ) {}
+
+  async getOne(req: Request, res: Response, next: NextFunction) {
+    try {
+      const user = req.user as SafeUser;
+      const rawId = req.params.appointmentId;
+      const appointmentId = Array.isArray(rawId) ? rawId[0] : rawId;
+
+      if (!appointmentId) {
+        throw new NotFoundError("Appointment");
+      }
+
+      const data = await this._getPatientAppointmentByIdUseCase.execute(
+        user.id!,
+        appointmentId,
+      );
+
+      return res.status(ResponseStatusCode.OK).json({
+        success: true,
+        message: RESPONSE_MESSAGE.FETCHED.replace("Resource", "Appointment"),
+        data,
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
 
   async getAll(req: Request, res: Response, next: NextFunction) {
     try {
-      console.log(`Req Query: `)
-      console.log(req.query)
+      console.log(`Req Query: `);
+      console.log(req.query);
       const user = req.user as SafeUser;
-      const page = req.query.page
-        ? parseInt(req.query.page as string, 10)
-        : 1;
+      const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
       const limit = req.query.limit
         ? parseInt(req.query.limit as string, 10)
         : 1;

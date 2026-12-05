@@ -233,4 +233,55 @@ export class AppointmentMapper {
     }
   }
 
+  static toAppointmentDetails(
+    appointment: PatientAppointmentDto,
+    patient: BasePatient,
+    doctor: SafeDoctor | null,
+    clinic: SafeClinic | null,
+    tokenSlotHeldUntil?: Date | null
+  ) {
+    return {
+      id: appointment.id,
+      appointmentNumber: appointment.appointmentNumber,
+      patientId: appointment.patientId,
+      doctorId: appointment.doctorId,
+      clinicId: appointment.clinicId,
+      doctorClinicId: appointment.doctorClinicId,
+      doctorClinicTokenId: appointment.doctorClinicTokenId,
+      doctorClinicTokenSlotId: appointment.doctorClinicTokenSlotId,
+      tokenNumber: appointment.tokenNumber,
+      date: appointment.date,
+      mode: appointment.mode,
+      consultationFee: appointment.consultationFee,
+      currency: appointment.currency,
+      status: appointment.status,
+      paymentStatus: appointment.paymentStatus,
+      paymentSource: appointment.paymentSource,
+      orderId: appointment.orderId,
+      paymentId: appointment.paymentId,
+      reason: appointment.reason,
+      notes: appointment.notes,
+      cancelledAt: appointment.cancelledAt,
+      cancellationReason: appointment.cancellationReason,
+      completedAt: appointment.completedAt,
+      createdAt: appointment.createdAt,
+      updatedAt: appointment.updatedAt,
+      patientName: patient.displayName,
+      patientNumber: patient.patientNumber,
+      patientGender: patient.gender,
+      patientRelation: patient.relation,
+      doctorName: doctor?.displayName,
+      doctorSpecialization: doctor?.specialization ?? undefined,
+      doctorProfilePicture: doctor?.profilePicture?.url,
+      doctorExperienceYears: doctor?.experienceYears,
+      doctorAverageRating: doctor?.averageRating,
+      doctorTotalReviews: doctor?.totalReviews,
+      doctorGender: doctor?.gender,
+      clinicName: clinic?.name,
+      clinicAbout: clinic?.about,
+      clinicAltPhone: clinic?.altPhone ?? null,
+      slotHeldUntil: tokenSlotHeldUntil ?? null,
+    }
+  }
+
 }

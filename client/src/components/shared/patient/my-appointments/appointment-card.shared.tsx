@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import {
   Calendar,
-  Clock,
   Video,
   Building2,
   Hash,
@@ -10,15 +9,16 @@ import {
   Stethoscope,
   AlertCircle,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import type { Appointment, AppointmentPaymentStatus, AppointmentStatus } from "@/types/appointment.types";
-
-
-interface AppointmentCardProps {
-  appointment: Appointment;
-  index?: number;
-}
+import { formatDate } from "@/helpers/wallet.helper";
+import { formatCurrency } from "../appointment-details/appointment-details.utils";
+import type {
+  AppointmentCardProps,
+  AppointmentPaymentStatus,
+  AppointmentStatus,
+} from "@/types/patient-appointment.types";
 
 const STATUS_STYLES: Record<
   AppointmentStatus,
@@ -78,31 +78,13 @@ const PAYMENT_STATUS_STYLES: Record<
   },
 };
 
-function formatDate(dateStr: string) {
-  const parsed = new Date(dateStr);
-  if (Number.isNaN(parsed.getTime())) return dateStr;
-  return parsed.toLocaleDateString("en-IN", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function formatCurrency(amount: number, currency: string) {
-  try {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: currency || "INR",
-      maximumFractionDigits: 0,
-    }).format(amount);
-  } catch {
-    return `${currency} ${amount}`;
-  }
-}
+const DEFAULT_PROFILE_IMAGE = `${
+  import.meta.env.BASE_URL
+}${import.meta.env.VITE_DEFAULT_USER_PROFILE_IMAGE}`;
 
 function getInitials(name?: string) {
   if (!name) return "DR";
+
   return name
     .replace(/^Dr\.?\s+/i, "")
     .split(" ")
@@ -113,156 +95,174 @@ function getInitials(name?: string) {
 }
 
 const AppointmentCard = ({ appointment, index = 0 }: AppointmentCardProps) => {
-  const statusStyle = STATUS_STYLES[appointment.status] ?? STATUS_STYLES.PENDING;
+  const statusStyle =
+    STATUS_STYLES[appointment.status] ?? STATUS_STYLES.PENDING;
+
   const paymentStyle =
     PAYMENT_STATUS_STYLES[appointment.paymentStatus] ??
     PAYMENT_STATUS_STYLES.PENDING;
+
+  const doctorName = appointment.doctorName ?? "Assigned Specialist";
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay: index * 0.05 }}
-      className="bg-white border border-gray-200/80 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-gray-300/80 transition-all duration-200"
+      className="group overflow-hidden rounded-xl border border-gray-200/80 bg-white p-3.5 shadow-xs transition-all duration-200 hover:border-gray-300/80 hover:shadow-md sm:rounded-2xl sm:p-5 lg:p-6"
     >
-      {/* Top Bar: Appointment Number, Token & Status */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-800 bg-gray-100/90 px-2.5 py-1 rounded-md">
-            <Hash size={12} className="text-gray-500" />
-            {appointment.appointmentNumber}
-          </span>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
-            Token #{appointment.tokenNumber}
-          </span>
+      <Link
+        to={`/patient/appointments/${appointment.id}`}
+        className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-gray-100 pb-3.5 sm:gap-3 sm:pb-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-gray-100/90 px-2 py-1 text-[11px] font-semibold text-gray-800 sm:px-2.5 sm:text-xs">
+              <Hash size={12} className="shrink-0 text-gray-500" />
+              <span className="truncate">{appointment.appointmentNumber}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-[11px] font-semibold text-primary sm:px-2.5 sm:text-xs">
+              Token #{appointment.tokenNumber}
+            </span>
+          </div>
+
+          <Badge
+            variant="outline"
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium sm:text-xs",
+              statusStyle.badgeClass,
+            )}
+          >
+            <span
+              className={cn(
+                "size-1.5 shrink-0 rounded-full",
+                statusStyle.dotClass,
+              )}
+            />
+            {statusStyle.label}
+          </Badge>
         </div>
 
-        <Badge
-          variant="outline"
-          className={cn(
-            "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full border",
-            statusStyle.badgeClass,
-          )}
-        >
-          <span className={cn("w-1.5 h-1.5 rounded-full", statusStyle.dotClass)} />
-          {statusStyle.label}
-        </Badge>
-      </div>
-
-      {/* Main Body */}
-      <div className="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        {/* Doctor & Clinic Info */}
-        <div className="flex items-start gap-4 min-w-0">
-          {appointment.doctorProfilePicture ? (
+        <div className="flex flex-col gap-4 py-4 sm:gap-5 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
             <img
-              src={appointment.doctorProfilePicture || `${import.meta.env.BASE_URL} + ${import.meta.env.VITE_DEFAULT_USER_PROFILE_IMAGE}` }
-              alt={appointment.doctorName ?? "Doctor"}
-              className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl object-cover object-top bg-gray-100 shrink-0 border border-gray-100"
+              src={appointment.doctorProfilePicture || DEFAULT_PROFILE_IMAGE}
+              alt={doctorName}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = DEFAULT_PROFILE_IMAGE;
+              }}
+              className="size-12 shrink-0 rounded-xl border border-gray-100 bg-gray-100 object-cover object-top sm:size-16 sm:rounded-xl lg:size-[72px]"
             />
-          ) : (
-            <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl bg-primary/10 text-primary flex items-center justify-center font-semibold text-lg shrink-0 border border-primary/15">
-              {getInitials(appointment.doctorName)}
-            </div>
-          )}
 
-          <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base font-semibold text-gray-900 truncate">
-                {appointment.doctorName ?? "Assigned Specialist"}
-              </h3>
-              {appointment.doctorSpecialization && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary bg-primary/8 px-2 py-0.5 rounded-md">
-                  <Stethoscope size={11} />
-                  {appointment.doctorSpecialization}
-                </span>
+            <div className="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                <h3 className="min-w-0 max-w-full truncate text-sm font-semibold text-gray-900 transition-colors group-hover:text-primary sm:text-base">
+                  {doctorName}
+                </h3>
+
+                {appointment.doctorSpecialization && (
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-primary/8 px-2 py-0.5 text-[10px] font-medium text-primary sm:text-xs">
+                    <Stethoscope size={11} className="shrink-0" />
+                    <span className="truncate">
+                      {appointment.doctorSpecialization}
+                    </span>
+                  </span>
+                )}
+              </div>
+
+              {appointment.clinicName && (
+                <p className="flex min-w-0 items-center gap-1.5 text-xs text-gray-500 sm:text-sm">
+                  <Building2 size={13} className="shrink-0 text-gray-400" />
+                  <span className="truncate">{appointment.clinicName}</span>
+                </p>
               )}
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 text-[11px] text-gray-600 sm:gap-x-4 sm:text-xs">
+                <span className="inline-flex items-center gap-1.5 font-medium text-gray-700">
+                  <Calendar size={13} className="shrink-0 text-primary" />
+                  {formatDate(appointment.date)}
+                </span>
+
+                <span className="inline-flex items-center gap-1.5">
+                  {appointment.mode === "ONLINE" ? (
+                    <>
+                      <Video size={13} className="shrink-0 text-primary" />
+                      <span>Online Consultation</span>
+                    </>
+                  ) : (
+                    <>
+                      <Building2 size={13} className="shrink-0 text-primary" />
+                      <span>In-Clinic Visit</span>
+                    </>
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-col items-start gap-2.5 rounded-xl border border-gray-100 bg-gray-50/70 p-3 sm:p-3.5 lg:items-end lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0">
+            {/* Consultation Fee */}
+            <div className="min-w-0">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-[11px]">
+                Consultation Fee
+              </p>
+
+              <p className="mt-0.5 text-base font-bold tabular-nums text-gray-900 sm:text-lg">
+                {formatCurrency(
+                  appointment.consultationFee,
+                  appointment.currency,
+                )}
+              </p>
             </div>
 
-            {appointment.clinicName && (
-              <p className="flex items-center gap-1.5 text-xs text-gray-500">
-                <Building2 size={13} className="text-gray-400 shrink-0" />
-                <span className="truncate">{appointment.clinicName}</span>
+            {/* Payment Status and Source */}
+            <div className="flex w-full min-w-0 flex-wrap items-center justify-start gap-1.5 lg:justify-end">
+              <Badge
+                variant="outline"
+                className={cn(
+                  "shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-medium sm:text-[11px]",
+                  paymentStyle.className,
+                )}
+              >
+                {paymentStyle.label}
+              </Badge>
+
+              <span className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-md border border-gray-200/80 bg-white px-2 py-0.5 text-[10px] text-gray-500 sm:text-[11px] lg:bg-gray-50">
+                <CreditCard size={11} className="shrink-0 text-gray-400" />
+                <span className="truncate">{appointment.paymentSource}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {(appointment.reason || appointment.cancellationReason) && (
+          <div className="space-y-2 border-t border-gray-100 pt-3.5 text-xs sm:pt-4">
+            {appointment.reason && (
+              <p className="flex items-start gap-2 text-gray-600">
+                <FileText size={13} className="mt-0.5 shrink-0 text-gray-400" />
+
+                <span className="min-w-0 break-words">
+                  <span className="font-medium text-gray-700">Reason: </span>
+                  {appointment.reason}
+                </span>
               </p>
             )}
 
-            {/* Schedule & Mode Pills */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-gray-600">
-              <span className="inline-flex items-center gap-1.5 font-medium text-gray-700">
-                <Calendar size={13} className="text-primary" />
-                {formatDate(appointment.date)}
-              </span>
+            {appointment.cancellationReason && (
+              <p className="flex items-start gap-2 text-rose-600">
+                <AlertCircle size={13} className="mt-0.5 shrink-0" />
 
-              <span className="inline-flex items-center gap-1.5">
-                {appointment.mode === "ONLINE" ? (
-                  <>
-                    <Video size={13} className="text-primary" />
-                    <span>Online Consultation</span>
-                  </>
-                ) : (
-                  <>
-                    <Building2 size={13} className="text-primary" />
-                    <span>In-Clinic Visit</span>
-                  </>
-                )}
-              </span>
-            </div>
+                <span className="min-w-0 break-words">
+                  <span className="font-medium">Cancellation reason: </span>
+                  {appointment.cancellationReason}
+                </span>
+              </p>
+            )}
           </div>
-        </div>
-
-        {/* Fee & Payment Summary */}
-        <div className="flex sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-2.5 lg:text-right shrink-0 bg-gray-50/70 lg:bg-transparent p-3 lg:p-0 rounded-lg border border-gray-100 lg:border-0">
-          <div>
-            <p className="text-[11px] uppercase tracking-wider text-gray-400 font-medium">
-              Consultation Fee
-            </p>
-            <p className="text-lg font-bold text-gray-900">
-              {formatCurrency(appointment.consultationFee, appointment.currency)}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center lg:justify-end gap-1.5">
-            <Badge
-              variant="outline"
-              className={cn(
-                "text-[11px] font-medium px-2 py-0.5 rounded-md border",
-                paymentStyle.className,
-              )}
-            >
-              {paymentStyle.label}
-            </Badge>
-            <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 bg-white lg:bg-gray-50 border border-gray-200/80 px-2 py-0.5 rounded-md">
-              <CreditCard size={11} className="text-gray-400" />
-              {appointment.paymentSource}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Reason / Notes / Cancellation Footer */}
-      {(appointment.reason ||
-        appointment.notes ||
-        appointment.cancellationReason) && (
-        <div className="pt-3.5 border-t border-gray-100 space-y-1.5 text-xs">
-          {appointment.reason && (
-            <p className="flex items-start gap-2 text-gray-600">
-              <FileText size={13} className="text-gray-400 mt-0.5 shrink-0" />
-              <span>
-                <span className="font-medium text-gray-700">Reason: </span>
-                {appointment.reason}
-              </span>
-            </p>
-          )}
-          {appointment.cancellationReason && (
-            <p className="flex items-start gap-2 text-rose-600">
-              <AlertCircle size={13} className="mt-0.5 shrink-0" />
-              <span>
-                <span className="font-medium">Cancellation reason: </span>
-                {appointment.cancellationReason}
-              </span>
-            </p>
-          )}
-        </div>
-      )}
+        )}
+      </Link>
     </motion.article>
   );
 };

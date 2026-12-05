@@ -10,6 +10,7 @@ import { Toaster } from "react-hot-toast";
 import Dashboard from "./pages/patient/dashboard.page";
 import SearchDoctorsPage from "./pages/patient/search-doctors.page";
 import MyAppointmentsPage from "./pages/patient/my-appointments.page";
+import AppointmentDetailsPage from "./pages/patient/appointment-details.page";
 import BookAppointmentPage from "./pages/patient/book-appointment.page";
 import PatientDashboardLayout from "./components/layout/patient/dashboard.layout";
 import ToastLayout from "./components/layout/toast.layout";
@@ -168,6 +169,10 @@ const router = createBrowserRouter([
                   {
                     path: "/patient/my-appointments",
                     element: <MyAppointmentsPage />,
+                  },
+                  {
+                    path: "/patient/appointments/:appointmentId",
+                    element: <AppointmentDetailsPage />,
                   },
                   {
                     path: "/patient/medical-reports",

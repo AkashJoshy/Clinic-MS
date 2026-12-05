@@ -1,15 +1,10 @@
 import AppointmentCard from "./appointment-card.shared";
 import AppointmentEmptyState from "./appointment-empty-state.shared";
 import { AppointmentSkeletonList } from "./appointment-card-skeleton.shared";
-import type { Appointment } from "@/types/appointment.types";
-import { AnimatePresence, motion } from "framer-motion";
-
-interface AppointmentListProps {
-  appointments: Appointment[];
-  isLoading: boolean;
-  hasActiveFilters: boolean;
-  onClearFilters: () => void;
-}
+import type {
+  AppointmentListProps,
+} from "@/types/patient-appointment.types";
+import { motion } from "framer-motion";
 
 const AppointmentList = ({
   appointments,

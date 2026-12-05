@@ -354,13 +354,32 @@ export const fetchPatientAppointments = async (
 ) => {
   try {
 
-    console.log(`Params: `)
-    console.log(params)
-
     const res = await api.get(ENDPOINTS.PATIENT.APPOINTMENTS, {
       params,
       authRole: "patient",
     });
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message:
+        error.response?.data?.message || error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchPatientAppointmentById = async (appointmentId: string) => {
+  try {
+    const res = await api.get(
+      ENDPOINTS.PATIENT.APPOINTMENT_DETAILS(appointmentId),
+      {
+        authRole: "patient",
+      },
+    );
     return res.data;
   } catch (error: any) {
     if (error.response) {

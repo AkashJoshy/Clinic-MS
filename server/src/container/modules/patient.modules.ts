@@ -35,6 +35,7 @@ import { HoldAppointmentUseCase } from "../../application/use-cases/patient/appo
 import { CreateAppointmentOrderUseCase } from "../../application/use-cases/patient/appointment/create-appointment-order.usecase.ts";
 import { VerifyAppointmentPaymentUseCase } from "../../application/use-cases/patient/appointment/verify-appointment-payment.usecase.ts";
 import { GetPatientAppointmentsUseCase } from "../../application/use-cases/patient/appointment/get-patient-appointments.usecase.ts";
+import { GetPatientAppointmentUseCase } from "../../application/use-cases/patient/appointment/get-patient-appointment.usecase.ts";
 import { DoctorClinicController } from "../../presentation/controllers/patient/doctor-clinic.controller.ts";
 import { AppointmentController } from "../../presentation/controllers/patient/appointment.controller.ts";
 import { GetDoctorClinicAvailabilityService } from "../../application/services/doctor-clinic/get-doctor-clinic-availability.service.ts";
@@ -167,6 +168,14 @@ const getPatientAppointmentsUseCase = new GetPatientAppointmentsUseCase(
   mongooseAppointmentRepository,
 );
 
+const getPatientAppointmentUseCase = new GetPatientAppointmentUseCase(
+  mongooseAppointmentRepository,
+  mongoosePatientRepository,
+  mongooseDoctorRepository,
+  mongooseClinicRepository,
+  mongooseDoctorClinicTokenSlotRepository,
+);
+
 export const patientDoctorClinicController = new DoctorClinicController(
   getDoctorClinicBookingOptionsUseCase,
   getDoctorClinicAvailabilityUseCase,
@@ -178,5 +187,6 @@ export const patientAppointmentController = new AppointmentController(
   createAppointmentOrderUseCase,
   verifyAppointmentPaymentUseCase,
   getPatientAppointmentsUseCase,
+  getPatientAppointmentUseCase,
 );
 

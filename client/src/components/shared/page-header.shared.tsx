@@ -1,32 +1,39 @@
-
-import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
 import type { PageHeaderProps } from "@/types/admin";
 
-const PageHeader = ({ icon: Icon, title, description, isDark }: PageHeaderProps) => {
+const PageHeader = ({
+  icon: Icon,
+  title,
+  description,
+  isDark,
+}: PageHeaderProps) => {
   const { primaryColor } = useAuthStore((state) => state.platform);
+
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-primary/15">
-        <Icon size={24} style={{ color: primaryColor }} />
+    <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+      {/* Icon */}
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/15 sm:size-12 sm:rounded-2xl">
+        <Icon className="size-5 sm:size-6" style={{ color: primaryColor }} />
       </div>
 
-      <div>
+      <div className="min-w-0 flex-1">
         <h1
-          className={`text-2xl font-bold tracking-tight ${
+          className={`wrap-break-word text-lg font-bold leading-tight tracking-tight sm:text-xl lg:text-2xl ${
             isDark ? "text-white" : "text-gray-900"
           }`}
         >
           {title}
         </h1>
 
-        <p
-          className={`mt-0.5 text-sm ${
-            isDark ? "text-[#8b9ab0]" : "text-gray-500"
-          }`}
-        >
-          {description}
-        </p>
+        {description && (
+          <p
+            className={`mt-1 text-xs leading-relaxed sm:mt-1.5 sm:text-sm ${
+              isDark ? "text-[#8b9ab0]" : "text-gray-500"
+            }`}
+          >
+            {description}
+          </p>
+        )}
       </div>
     </div>
   );

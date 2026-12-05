@@ -156,3 +156,17 @@ export type PatientAppointmentResponseDto =
       expired: number;
     };
   };
+
+export interface PatientAppointmentDetailsResponseDto
+  extends PatientAppointmentDto {
+  doctorExperienceYears?: number | undefined;
+  doctorAverageRating?: number | undefined;
+  doctorTotalReviews?: number | undefined;
+  doctorGender?: string | undefined;
+  clinicAbout?: string | undefined;
+  clinicAltPhone?: string | null | undefined;
+  patientNumber?: string | undefined;
+  patientGender?: string | undefined;
+  patientRelation?: string | undefined;
+  slotHeldUntil?: Date | null | undefined;
+}

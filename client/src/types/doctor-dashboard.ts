@@ -1,8 +1,7 @@
-import type { AppointmentStatus } from "./appointment.types";
+import type { AppointmentStatus } from "./patient-appointment.types";
 import type { Clinic } from "./clinic";
 import type { ServiceMode } from "./common";
 import type { DoctorClinic, SlotStatus } from "./doctor-clinic";
-
 
 export interface RecentAppointment {
   id: string;
@@ -78,7 +77,7 @@ export interface StatCardProps {
     background: string;
     accent: string;
   };
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface CalendarDateRange {
@@ -138,10 +137,10 @@ export interface CalendarSlot {
 }
 
 export type CalendarClinicDetails = {
-  id: string | null,
-  name: string
-  color: string
-}
+  id: string | null;
+  name: string;
+  color: string;
+};
 
 export interface WeeklyScheduleCalendarProps {
   slots: CalendarSlot[];
@@ -185,7 +184,7 @@ export interface WeeklyScheduleCalendarGridProps {
     endTime: string,
   ) => CalendarSlot[];
   onSlotClick?: (slot: CalendarSlot, date: Date) => void;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface RecentAppointmentsProps {

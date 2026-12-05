@@ -7,7 +7,7 @@ import type {
   PatientAppointmentFilterStatus,
 } from "@/types/patient";
 import { useQuery } from "@tanstack/react-query";
-import type { PatientAppointmentsResponse } from "@/types/appointment.types";
+import type { PatientAppointmentsResponse } from "@/types/patient-appointment.types";
 import type { FilterTabOption } from "@/components/shared/filter-tabs.shared";
 
 const ITEMS_PER_PAGE = 3;
@@ -95,8 +95,8 @@ export function usePatientAppointments() {
       },
     ];
 
-    console.log(`Data Appointment: `)
-    console.log(appointmentData?.data)
+  console.log(`Data Appointment: `);
+  console.log(appointmentData?.data);
 
   return {
     searchQuery,

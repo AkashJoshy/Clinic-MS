@@ -8,9 +8,10 @@ import type {
 import type { Address, User } from "./user";
 import type { PatientFormInstance } from "@/hooks/use-patient-form.hook";
 import type { RELATIONS } from "@/constants/form-fields.constants";
-import type { AdminDoctorInfo, BasicDoctorInfo, DoctorStatus } from "./doctor";
-import type { ClinicStatus } from "./clinic";
+import type { AdminDoctorInfo, BasicDoctorInfo, Doctor, DoctorStatus } from "./doctor";
+import type { Clinic, ClinicStatus } from "./clinic";
 import type { Wallet } from "./wallet";
+import type { DoctorClinic } from "./doctor-clinic";
 
 export interface Patient {
   id: null | string;
@@ -449,4 +450,68 @@ export interface GetPatientAppointmentsQueryParams {
   status?: PatientAppointmentFilterStatus | undefined;
   limit?: number | undefined;
   page?: number | undefined;
+}
+
+export type AppointmentStatus =
+  | "PENDING"
+  | "CONFIRMED"
+  | "COMPLETED"
+  | "CANCELLED"
+  | "NO_SHOW"
+  | "EXPIRED";
+
+export type AppointmentPaymentStatus =
+  | "PENDING"
+  | "PAID"
+  | "FAILED"
+  | "REFUNDED";
+
+export type AppointmentPaymentSource =
+  | "WALLET"
+  | "RAZORPAY"
+  | "BANK_TRANSFER"
+  | "SYSTEM";
+
+export interface PatientAppointmentDetails {
+  id: string | null;
+  appointmentNumber: string;
+  patientId: Patient["id"];
+  doctorId: Doctor["id"];
+  clinicId: Clinic["id"];
+  doctorClinicId: DoctorClinic["id"];
+  doctorClinicTokenId: string | null;
+  doctorClinicTokenSlotId: string | null;
+  tokenNumber: number;
+  date: string;
+  mode: ServiceMode;
+  consultationFee: number;
+  currency: string;
+  status: AppointmentStatus;
+  paymentStatus: AppointmentPaymentStatus;
+  paymentSource: AppointmentPaymentSource;
+  orderId: string | null;
+  paymentId: string | null;
+  reason: string | null;
+  notes: string | null;
+  cancelledAt: string | Date | null;
+  cancellationReason: string | null;
+  completedAt: string | Date | null;
+  createdAt: string | Date | null;
+  updatedAt: string | Date | null;
+  doctorName?: string;
+  doctorSpecialization?: string;
+  doctorProfilePicture?: string;
+  doctorExperienceYears?: number;
+  doctorAverageRating?: number;
+  doctorTotalReviews?: number;
+  doctorGender?: string;
+  clinicName?: string;
+  clinicAbout?: string;
+  clinicAltPhone?: string | null;
+  patientName?: string;
+  patientNumber?: string;
+  patientGender?: string;
+  patientRelation?: string;
+  slotHeldUntil?: string | Date | null;
+  timeSlot?: string;
 }

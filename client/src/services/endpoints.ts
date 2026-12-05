@@ -73,6 +73,8 @@ export const ENDPOINTS = {
     HOLD_APPOINTMENT: `/patient/appointments/hold`,
     CREATE_APPOINTMENT: `/patient/appointments`,
     APPOINTMENTS: `/patient/appointments`,
+    APPOINTMENT_DETAILS: (appointmentId: string) =>
+      `/patient/appointments/${appointmentId}`,
   },
   COMMON: {
     DEPARTMENTS: `/common/departments`,

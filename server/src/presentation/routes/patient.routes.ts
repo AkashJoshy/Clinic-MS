@@ -138,12 +138,20 @@ router.get(
   },
 );
 
+router.get(
+  PATIENT_ENDPOINTS["APPOINTMENTS"]["FETCH_ONE"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientAppointmentController.getOne(req, res, next);
+  },
+);
+
 router.post(
   PATIENT_ENDPOINTS["APPOINTMENTS"]["RESERVE_TOKEN"],
   authenticateUser,
   authorizeUser,
   async (req, res, next) => {
-    console.log(`Reserve Token Reaching...`)
     await patientAppointmentController.hold(req, res, next);
   },
 );
