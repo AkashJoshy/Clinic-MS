@@ -1,6 +1,8 @@
+import { BadRequestError } from "../../../domain/errors/bad-request.error.ts";
 import { ForbiddenError } from "../../../domain/errors/forbidden.error.ts";
 import { NotFoundError } from "../../../domain/errors/not-found.error.ts";
 import { ValidationError } from "../../../domain/errors/validation.error.ts";
+import type { IPaymentRepository } from "../../../domain/repositories/i-payment.repository.ts";
 import type { IUserRepository } from "../../../domain/repositories/i-user.repository.ts";
 import type { IWalletRepository } from "../../../domain/repositories/i-wallet-repository.ts";
 import type { IWalletTransactionRepository } from "../../../domain/repositories/i-wallet-transaction-repository.ts";
@@ -17,6 +19,7 @@ export class VerifyWalletTopupOrderUseCase implements IVerifyWalletTopupOrderUse
     private _userRepository: IUserRepository,
     private _walletRepository: IWalletRepository,
     private _walletTransactionRepository: IWalletTransactionRepository,
+    private _paymentRepository: IPaymentRepository,
     private _paymentGatewayService: IPaymentGatewayService,
   ) {}
 
@@ -100,14 +103,37 @@ export class VerifyWalletTopupOrderUseCase implements IVerifyWalletTopupOrderUse
       throw new NotFoundError("Wallet");
     }
 
+    const topUpPayment = await this._paymentRepository.findByOrderId(
+      verifiedPaymentDetails.razorpayOrderId,
+    );
+
+    if (!topUpPayment || !topUpPayment.id) {
+      throw new BadRequestError("Payment details missing");
+    }
+
     if (status === "SUCCESS") {
       console.log(`Payment Success`);
+
+      topUpPayment?.confirmPaid(topUpPayment?.transactionId!);
+
+      await this._paymentRepository.findByIdAndUpdate(topUpPayment?.id, {
+        paidAt: topUpPayment?.paidAt,
+        status: topUpPayment?.status,
+      });
+      
       return WalletMapper.success(
         verifiedPaymentDetails.razorpayOrderId,
         wallet.balance,
         transactionDetails,
       );
     } else {
+      topUpPayment?.fail();
+
+      await this._paymentRepository.findByIdAndUpdate(topUpPayment?.id, {
+        failedAt: topUpPayment?.failedAt,
+        status: topUpPayment?.status,
+      });
+      
       console.log(`Payment Failed`);
       return WalletMapper.failed(
         verifiedPaymentDetails.razorpayOrderId,

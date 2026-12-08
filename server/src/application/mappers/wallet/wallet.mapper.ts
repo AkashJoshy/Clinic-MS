@@ -1,32 +1,10 @@
 import { WalletTransaction } from "../../../domain/entities/wallet-transaction.entity.ts";
-import {
-  walletPaymentMethod,
-  walletStatus,
-  walletTransactionSource,
-  walletType,
-} from "../../../domain/enums/user.enums.ts";
-import type { Role } from "../../../domain/types/user.types.ts";
+import { walletStatus, walletType } from "../../../domain/enums/user.enums.ts";
+import type { WalletTransactionType } from "../../../domain/types/wallet-transaction.types.ts";
 import type {
-  WalletPaymentMethod,
-  WalletTransactionSource,
-  WalletTransactionType,
-} from "../../../domain/types/wallet-transaction.types.ts";
-import type {
-  TopupOrderResponseDto,
+  TransactionData,
   WalletTopupResponseDto,
 } from "../../dto/wallet.dto.ts";
-
-type TransactionData = {
-  orderId: string | null;
-  amount: number;
-  walletId: string;
-  ownerId: string;
-  role: Role;
-  currency: TopupOrderResponseDto["currency"];
-  paymentMethod: WalletPaymentMethod;
-  source: WalletTransactionSource;
-  description: string;
-};
 
 export class WalletMapper {
   static success(
@@ -66,8 +44,8 @@ export class WalletMapper {
     return WalletTransaction.create({
       id: null,
       amount: data.amount,
-      walletId: data.walletId,
-      ownerId: data.ownerId,
+      walletId: data.walletId!,
+      ownerId: data.ownerId!,
       ownerType: data.role,
       type: data.type,
       currency: data.currency,

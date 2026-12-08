@@ -6,6 +6,7 @@ import type { IAppointmentRepository } from "../../../../domain/repositories/i-a
 import type { IDoctorClinicTokenSlotRepository } from "../../../../domain/repositories/i-doctor-clinic-token-slot.repository.ts";
 import type { IDoctorClinicTokenRepository } from "../../../../domain/repositories/i-doctor-clinic-token.repository.ts";
 import type { IDoctorClinicRepository } from "../../../../domain/repositories/i-doctor-clinic.repository.ts";
+import type { IPaymentRepository } from "../../../../domain/repositories/i-payment.repository.ts";
 import type { IUserRepository } from "../../../../domain/repositories/i-user.repository.ts";
 import type { IPaymentGatewayService } from "../../../../domain/services/i-payment-gateway.service.ts";
 import type {
@@ -22,6 +23,7 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
     private readonly _doctorClinicRepository: IDoctorClinicRepository,
     private readonly _doctorClinicTokenRepository: IDoctorClinicTokenRepository,
     private readonly _doctorClinicTokenSlotRepository: IDoctorClinicTokenSlotRepository,
+    private readonly _paymentRepository: IPaymentRepository,
     private readonly _paymentGatewayService: IPaymentGatewayService,
   ) {}
 
@@ -120,6 +122,14 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
       throw new NotFoundError("Appointment");
     }
 
+    const appointmentPayment = await this._paymentRepository.findByOrderId(
+      verifiedPaymentDetails.razorpayOrderId,
+    );
+
+    if (!appointmentPayment || !appointmentPayment.id) {
+      throw new BadRequestError("Payment details missing");
+    }
+
     if (status === "SUCCESS") {
       appointment.confirm(razorpay_payment_id);
 
@@ -142,6 +152,13 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
         );
       }
 
+      appointmentPayment.confirmPaid();
+
+      await this._paymentRepository.findByIdAndUpdate(appointmentPayment?.id, {
+        paidAt: appointmentPayment?.paidAt,
+        status: appointmentPayment?.status,
+      });
+
       return AppointmentMapper.toVerifyPaymentSuccessResponse(
         appointment,
         razorpay_payment_id,
@@ -155,6 +172,13 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
         paymentStatus: appointment.paymentStatus,
         cancelledAt: appointment.cancelledAt,
         cancellationReason: appointment.cancellationReason,
+      });
+
+      appointmentPayment.fail();
+
+      await this._paymentRepository.findByIdAndUpdate(appointmentPayment?.id, {
+        failedAt: appointmentPayment?.failedAt,
+        status: appointmentPayment?.status,
       });
 
       return AppointmentMapper.toVerifyPaymentFailedResponse(

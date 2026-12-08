@@ -13,6 +13,7 @@ import type {
   CreateAppointmentOrderResponseDto,
 } from "../../../dto/appointment.dto.ts";
 import type { ICreateAppointmentOrderUseCase } from "../../../interfaces/repositories/patient/appointment/i-create-appointment-order.usecase.ts";
+import type { IPaymentCreationService } from "../../../interfaces/services/payment/i-payment-creation.service.ts";
 import { AppointmentMapper } from "../../../mappers/patient/appointment.mapper.ts";
 
 export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUseCase {
@@ -24,6 +25,7 @@ export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUse
     private readonly _doctorClinicTokenSlotRepository: IDoctorClinicTokenSlotRepository,
     private readonly _appointmentRepository: IAppointmentRepository,
     private readonly _paymentGatewayService: IPaymentGatewayService,
+    private readonly _paymentCreationService: IPaymentCreationService,
   ) {}
 
   async execute(
@@ -116,7 +118,17 @@ export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUse
           notes,
         );
 
-        await this._appointmentRepository.save(appointment);
+        const newAppointment =
+          await this._appointmentRepository.save(appointment);
+
+        await this._paymentCreationService.executeAppointment({
+          amount: data.amount,
+          currency: order.currency,
+          orderId: order.orderId,
+          referenceId: newAppointment?.id!,
+          userId: user?.id!,
+        })
+        
       }
     }
 

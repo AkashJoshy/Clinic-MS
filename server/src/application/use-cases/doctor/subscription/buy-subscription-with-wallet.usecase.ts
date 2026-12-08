@@ -1,11 +1,5 @@
 import { DoctorSubscription } from "../../../../domain/entities/doctor-subscription.entity.ts";
-import {
-  walletPaymentMethod,
-  walletStatus,
-  walletTransactionSource,
-} from "../../../../domain/enums/user.enums.ts";
-import { DatabaseError } from "../../../../domain/errors/database.error.ts";
-import { InsufficientBalanceError } from "../../../../domain/errors/insufficient-balance.error.ts";
+
 import { LockedError } from "../../../../domain/errors/locked.error.ts";
 import { NotFoundError } from "../../../../domain/errors/not-found.error.ts";
 import { ResourceError } from "../../../../domain/errors/resource.error.ts";
@@ -16,9 +10,6 @@ import type { IDoctorRepository } from "../../../../domain/repositories/i-doctor
 import type { ISubscriptionPlanRepository } from "../../../../domain/repositories/i-subscription-plan.repository.ts";
 import type { IUserRepository } from "../../../../domain/repositories/i-user.repository.ts";
 import type { IWalletRepository } from "../../../../domain/repositories/i-wallet-repository.ts";
-import type { IWalletTransactionRepository } from "../../../../domain/repositories/i-wallet-transaction-repository.ts";
-
-import type { WalletTransactionType } from "../../../../domain/types/wallet-transaction.types.ts";
 
 import type {
   BuySubscriptionWithWalletDto,
@@ -26,8 +17,10 @@ import type {
 } from "../../../dto/doctor-subscription.dto.ts";
 
 import type { IBuySubscriptionWithWalletUseCase } from "../../../interfaces/repositories/doctor/subscription/i-buy-subscription-with-wallet.usecase.ts";
-import type { ISubscriptionChangeCalculationService } from "../../../interfaces/services/subscription/i-subscription-change-calculation.service.ts";
-import type { ICreateWalletTransactionService } from "../../../interfaces/services/wallet/i-create-wallet-transaction.service.ts";
+
+import type { ISubscriptionPeriodCalculationService } from "../../../interfaces/services/subscription/i-subscription-period-calculation.service.ts";
+import type { ISubscriptionPaymentCalculationService } from "../../../interfaces/services/subscription/i-subscription-payment-calculation.service.ts";
+import type { ISubscriptionWalletPaymentService } from "../../../interfaces/services/subscription/i-subscription-wallet-payment.service.ts";
 
 import { DoctorSubscriptionHistoryMapper } from "../../../mappers/doctor/subscription-history.mapper.ts";
 import { DoctorSubscriptionMapper } from "../../../mappers/doctor/subscription.mapper.ts";
@@ -39,50 +32,20 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
     private readonly _subscriptionPlansRepository: ISubscriptionPlanRepository,
     private readonly _doctorSubscriptionRepository: IDoctorSubscriptionRepository,
     private readonly _walletRepository: IWalletRepository,
-    private readonly _walletTransactionRepository: IWalletTransactionRepository,
     private readonly _doctorSubscriptionHistoryRepository: IDoctorSubscriptionHistoryRepository,
-    private readonly _subscriptionChangeCalculationService: ISubscriptionChangeCalculationService,
-    private readonly _createWalletTransactionService: ICreateWalletTransactionService,
-  ) {}
-
-  private toPaise(amountInRupees: number): number {
-    if (!Number.isFinite(amountInRupees) || amountInRupees < 0) {
-      throw new ResourceError("Invalid subscription adjustment amount.");
-    }
-
-    const amountInPaise = Math.round(amountInRupees * 100);
-
-    if (!Number.isSafeInteger(amountInPaise)) {
-      throw new ResourceError("Subscription adjustment amount is too large.");
-    }
-
-    return amountInPaise;
-  }
-
-  private addCalendarMonths(date: Date, months: number): Date {
-    const result = new Date(date);
-    const originalDay = result.getDate();
-
-    result.setDate(1);
-    result.setMonth(result.getMonth() + months);
-
-    const lastDayOfMonth = new Date(
-      result.getFullYear(),
-      result.getMonth() + 1,
-      0,
-    ).getDate();
-
-    result.setDate(Math.min(originalDay, lastDayOfMonth));
-
-    return result;
-  }
+    private readonly _subscriptionPeriodCalculationService: ISubscriptionPeriodCalculationService,
+    private readonly _subscriptionPaymentCalculationService: ISubscriptionPaymentCalculationService,
+    private readonly _subscriptionWalletPaymentService: ISubscriptionWalletPaymentService,
+  ) {}  
 
   async execute(
     data: BuySubscriptionWithWalletDto,
   ): Promise<BuySubscriptionWithWalletResponseDto> {
-    const admin = await this._userRepository.findOneBy({ role: "ADMIN" });
+    const admin = await this._userRepository.findOneBy({
+      role: "ADMIN",
+    });
 
-    if (!admin?.id) {
+    if (!admin || !admin?.id) {
       throw new ResourceError(
         "Unable to process the subscription purchase at the moment. Please try again later.",
       );
@@ -94,9 +57,9 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
       throw new NotFoundError("Doctor");
     }
 
-    const user = await this._userRepository.findById(doctor.userId);
+    const doctorUser = await this._userRepository.findById(doctor.userId);
 
-    if (!user?.id) {
+    if (!doctorUser || !doctorUser?.id) {
       throw new NotFoundError("Doctor");
     }
 
@@ -104,7 +67,7 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
       data.planId!,
     );
 
-    if (!subscriptionPlan?.id) {
+    if (!subscriptionPlan || !subscriptionPlan?.id) {
       throw new NotFoundError("Subscription Plan");
     }
 
@@ -113,7 +76,7 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
       "DOCTOR",
     );
 
-    if (!doctorWallet?.id) {
+    if (!doctorWallet || !doctorWallet?.id) {
       throw new NotFoundError("Doctor wallet");
     }
 
@@ -122,7 +85,7 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
       "ADMIN",
     );
 
-    if (!adminWallet?.id) {
+    if (!adminWallet || !adminWallet?.id) {
       throw new ResourceError(
         "Unable to process the subscription purchase at the moment. Please try again later.",
       );
@@ -150,142 +113,35 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
       );
     }
 
-    const startDate = new Date();
-
-    let currentPeriodEnd: Date | null = null;
-
-    switch (subscriptionPlan.billingCycle) {
-      case "MONTHLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 1);
-        break;
-
-      case "QUARTERLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 3);
-        break;
-
-      case "YEARLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 12);
-        break;
-
-      case "LIFETIME":
-        currentPeriodEnd = null;
-        break;
-    }
+    const period = this._subscriptionPeriodCalculationService.execute({
+      billingCycle: subscriptionPlan.billingCycle,
+      startDate: new Date(),
+    });
 
     const currentPlan =
       await this._doctorSubscriptionRepository.findCurrentByDoctorId(doctor.id);
 
-    let adjustmentAmountInPaise = this.toPaise(subscriptionPlan.price);
-
-    let doctorWalletType: WalletTransactionType | null = null;
-    let adminWalletType: WalletTransactionType | null = null;
-
-    if (currentPlan) {
-      const calculation = this._subscriptionChangeCalculationService.execute({
-        currentPrice: currentPlan.price,
-        targetPrice: subscriptionPlan.price,
-        billingCycle: currentPlan.billingCycle,
-        currentPeriodStart: currentPlan.currentPeriodStart ?? null,
-      });
-
-      if (currentPlan.price < subscriptionPlan.price) {
-        adjustmentAmountInPaise = this.toPaise(calculation.payableAmount);
-
-        if (doctorWallet.balance < adjustmentAmountInPaise) {
-          throw new InsufficientBalanceError();
-        }
-
-        doctorWallet.debit(adjustmentAmountInPaise);
-        adminWallet.credit(adjustmentAmountInPaise);
-
-        doctorWalletType = "DEBIT";
-        adminWalletType = "CREDIT";
-      } else if (currentPlan.price > subscriptionPlan.price) {
-        adjustmentAmountInPaise = this.toPaise(
-          calculation.unusedSubscriptionCredit,
+    const payment = this._subscriptionPaymentCalculationService.execute({
+      currentPlan,
+      subscriptionPlan,
+    });
+    
+    if (payment.amount > 0) {
+      if (!payment.doctorWalletType || !payment.adminWalletType) {
+        throw new ResourceError(
+          "Unable to process the subscription payment at the moment. Please try again later.",
         );
-
-        if (adminWallet.balance < adjustmentAmountInPaise) {
-          throw new ResourceError(
-            "Unable to process the subscription purchase at the moment. Please try again later.",
-          );
-        }
-
-        doctorWallet.credit(adjustmentAmountInPaise);
-        adminWallet.debit(adjustmentAmountInPaise);
-
-        doctorWalletType = "CREDIT";
-        adminWalletType = "DEBIT";
-      } else {
-        adjustmentAmountInPaise = 0;
-      }
-    } else {
-      if (doctorWallet.balance < adjustmentAmountInPaise) {
-        throw new InsufficientBalanceError();
       }
 
-      doctorWallet.debit(adjustmentAmountInPaise);
-      adminWallet.credit(adjustmentAmountInPaise);
-
-      doctorWalletType = "DEBIT";
-      adminWalletType = "CREDIT";
-    }
-
-    if (adjustmentAmountInPaise > 0 && doctorWalletType && adminWalletType) {
-      const doctorWalletTransaction =
-        await this._createWalletTransactionService.execute({
-          transactionType: doctorWalletType,
-          orderId: null,
-          ownerId: user.id,
-          walletId: doctorWallet.id,
-          role: user.role,
-          amount: adjustmentAmountInPaise,
-          currency: "INR",
-          paymentMethod: walletPaymentMethod.WALLET,
-          source: walletTransactionSource.SUBSCRIPTION_PAYMENT,
-          status: walletStatus.COMPLETED,
-          description:
-            doctorWalletType === "CREDIT"
-              ? "Wallet credited due to doctor subscription adjustment."
-              : "Wallet debited for doctor subscription payment.",
-        });
-
-      if (!doctorWalletTransaction) {
-        throw new DatabaseError("Failed to create wallet transaction.");
-      }
-
-      const adminWalletTransaction =
-        await this._createWalletTransactionService.execute({
-          transactionType: adminWalletType,
-          orderId: null,
-          ownerId: admin.id,
-          walletId: adminWallet.id,
-          role: admin.role,
-          amount: adjustmentAmountInPaise,
-          currency: "INR",
-          paymentMethod: walletPaymentMethod.WALLET,
-          source: walletTransactionSource.SUBSCRIPTION_PAYMENT,
-          status: walletStatus.COMPLETED,
-          description:
-            adminWalletType === "CREDIT"
-              ? "Payment received for doctor subscription."
-              : "Refund issued for doctor subscription downgrade.",
-        });
-
-      if (!adminWalletTransaction) {
-        throw new DatabaseError("Failed to create wallet transaction.");
-      }
-
-      await Promise.all([
-        this._walletRepository.findByIdAndUpdate(doctorWallet.id, {
-          balance: doctorWallet.balance,
-        }),
-        this._walletRepository.findByIdAndUpdate(adminWallet.id, {
-          balance: adminWallet.balance,
-        }),
-        this._walletTransactionRepository.save(doctorWalletTransaction),
-        this._walletTransactionRepository.save(adminWalletTransaction),
-      ]);
+      await this._subscriptionWalletPaymentService.execute({
+        doctor: doctorUser,
+        admin: admin,
+        doctorWallet,
+        adminWallet,
+        amount: payment.amount,
+        doctorWalletType: payment.doctorWalletType,
+        adminWalletType: payment.adminWalletType,
+      });
     }
 
     if (currentPlan) {
@@ -303,8 +159,8 @@ export class BuySubscriptionWithWallet implements IBuySubscriptionWithWalletUseC
     const newDoctorSubscription = await this._doctorSubscriptionRepository.save(
       DoctorSubscriptionMapper.toActiveDoctorSubscription({
         doctorId: doctor.id,
-        startDate,
-        endDate: currentPeriodEnd!,
+        startDate: period.startDate,
+        endDate: period.endDate,
         paymentMethod: data.paymentMethod,
         subscriptionPlan,
       }),

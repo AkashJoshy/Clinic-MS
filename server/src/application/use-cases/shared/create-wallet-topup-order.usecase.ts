@@ -1,4 +1,4 @@
-import { WalletTransaction } from "../../../domain/entities/wallet-transaction.entity.ts";
+import { Payment } from "../../../domain/entities/payment.entity.ts";
 import {
   walletPaymentMethod,
   walletStatus,
@@ -8,6 +8,7 @@ import { DatabaseError } from "../../../domain/errors/database.error.ts";
 import { ForbiddenError } from "../../../domain/errors/forbidden.error.ts";
 import { NotFoundError } from "../../../domain/errors/not-found.error.ts";
 import { ValidationError } from "../../../domain/errors/validation.error.ts";
+import type { IPaymentRepository } from "../../../domain/repositories/i-payment.repository.ts";
 import type { IUserRepository } from "../../../domain/repositories/i-user.repository.ts";
 import type { IWalletRepository } from "../../../domain/repositories/i-wallet-repository.ts";
 import type { IWalletTransactionRepository } from "../../../domain/repositories/i-wallet-transaction-repository.ts";
@@ -17,6 +18,7 @@ import type {
   TopupOrderResponseDto,
 } from "../../dto/wallet.dto.ts";
 import type { ICreateWalletTopupOrderUseCase } from "../../interfaces/repositories/shared/i-create-wallet-topup-order.usecase.ts";
+import type { IPaymentCreationService } from "../../interfaces/services/payment/i-payment-creation.service.ts";
 import type { ICreateWalletTransactionService } from "../../interfaces/services/wallet/i-create-wallet-transaction.service.ts";
 
 export class CreateWalletTopupOrderUseCase implements ICreateWalletTopupOrderUseCase {
@@ -26,6 +28,7 @@ export class CreateWalletTopupOrderUseCase implements ICreateWalletTopupOrderUse
     private _walletTransactionRepository: IWalletTransactionRepository,
     private _paymentGatewayService: IPaymentGatewayService,
     private _createWalletTransactionService: ICreateWalletTransactionService,
+    private _paymentCreationService: IPaymentCreationService,
   ) {}
 
   async execute(
@@ -90,13 +93,27 @@ export class CreateWalletTopupOrderUseCase implements ICreateWalletTopupOrderUse
       throw new DatabaseError("Failed to create wallet transaction.");
     }
 
-    await this._walletTransactionRepository.save(walletTransaction);
+    const savedWalletTransaction =
+      await this._walletTransactionRepository.save(walletTransaction);
+
+    if (!savedWalletTransaction || !savedWalletTransaction.id) {
+      throw new DatabaseError("Error while updating wallet transaction");
+    }
+
+    await this._paymentCreationService.executeWalletTopUp({
+      amount: data.amount,
+      currency: currency,
+      orderId: orderId,
+      referenceId: savedWalletTransaction.id,
+      userId: user?.id!,
+    });
 
     return {
       amount,
       currency,
       orderId,
       status,
-    };
+    }
+    
   }
 }

@@ -2,14 +2,7 @@ import { useRef } from "react";
 import { Search, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  ariaLabel?: string;
-  className?: string;
-}
+import type { SearchBarProps } from "@/types/patient-payment.types";
 
 const SearchBar = ({
   value,

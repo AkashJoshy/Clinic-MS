@@ -36,10 +36,10 @@ export const WalletTransactionSchema =
         type: Number,
         required: true,
         min: 1,
-        validate: {
-          validator: Number.isSafeInteger,
-          message: "Transaction amount must be an integer in paise",
-        },
+        // validate: {
+        //   validator: Number.isSafeInteger,
+        //   message: "Transaction amount must be an integer in paise",
+        // },
       },
       currency: {
         type: String,

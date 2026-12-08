@@ -1,4 +1,3 @@
-import { GetPatientWalletUseCase } from "../../application/use-cases/patient/wallet-management/get-wallet.usecase.ts";
 import { CreateWalletTopupOrderUseCase } from "../../application/use-cases/shared/create-wallet-topup-order.usecase.ts";
 import { ExpirePendingWalletTransactionsUseCase } from "../../application/use-cases/shared/expire-pending-wallet-transactions.usecase.ts";
 import { GetAllDepartmentsUseCase } from "../../application/use-cases/shared/get-all-departments.usecase.ts";
@@ -7,7 +6,20 @@ import { VerifyWalletTopupOrderUseCase } from "../../application/use-cases/share
 import { DepartmentController } from "../../presentation/controllers/shared/department.controller.ts";
 import { PlatformDataController } from "../../presentation/controllers/shared/platform-data.controller.ts";
 import { WalletController } from "../../presentation/controllers/shared/wallet.controller.ts";
-import { createWalletTransactionService, getDoctorWalletBalanceUseCase, getDoctorWalletUseCase, getPatientWalletUseCase, mongooseDepartmentRepository, mongoosePatientRepository, mongoosePlatformSettingsRepository, mongooseUserRepository, mongooseWalletRepository, mongooseWalletTransactionRepository, razorpayService, walletTransactionsDetailsService } from "../index.ts";
+import {
+  createWalletTransactionService,
+  getDoctorWalletBalanceUseCase,
+  getDoctorWalletUseCase,
+  getPatientWalletUseCase,
+  mongooseDepartmentRepository,
+  mongoosePaymentRepository,
+  mongoosePlatformSettingsRepository,
+  mongooseUserRepository,
+  mongooseWalletRepository,
+  mongooseWalletTransactionRepository,
+  paymentCreationService,
+  razorpayService,
+} from "../index.ts";
 
 // Use-cases
 const getAllDepartmentsUseCase = new GetAllDepartmentsUseCase(
@@ -19,23 +31,26 @@ const createWalletTopupOrderUseCase = new CreateWalletTopupOrderUseCase(
   mongooseWalletRepository,
   mongooseWalletTransactionRepository,
   razorpayService,
-  createWalletTransactionService
-)
+  createWalletTransactionService,
+  paymentCreationService,
+);
 
 const verifyWalletTopupOrderUseCase = new VerifyWalletTopupOrderUseCase(
   mongooseUserRepository,
   mongooseWalletRepository,
   mongooseWalletTransactionRepository,
+  mongoosePaymentRepository,
   razorpayService,
-)
+);
 
-export const expirePendingWalletTransactionsUseCase = new ExpirePendingWalletTransactionsUseCase(
-  mongooseWalletTransactionRepository
-)
+export const expirePendingWalletTransactionsUseCase =
+  new ExpirePendingWalletTransactionsUseCase(
+    mongooseWalletTransactionRepository,
+  );
 
 export const getPlatformDataUseCase = new GetPlatformDataUseCase(
-  mongoosePlatformSettingsRepository
-)
+  mongoosePlatformSettingsRepository,
+);
 
 // Controllers
 export const departmentController = new DepartmentController(
@@ -47,18 +62,15 @@ export const patientWalletController = new WalletController(
   getDoctorWalletBalanceUseCase,
   createWalletTopupOrderUseCase,
   verifyWalletTopupOrderUseCase,
-)
+);
 
 export const doctorWalletController = new WalletController(
   getDoctorWalletUseCase,
   getDoctorWalletBalanceUseCase,
   createWalletTopupOrderUseCase,
   verifyWalletTopupOrderUseCase,
-)
+);
 
 export const platformDataController = new PlatformDataController(
-  getPlatformDataUseCase
-)
-
-
-
+  getPlatformDataUseCase,
+);

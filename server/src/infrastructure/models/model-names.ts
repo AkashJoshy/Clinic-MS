@@ -6,6 +6,7 @@ export const MODEL_NAMES = {
   PATIENT: "Patient",
   ADDRESS: "Address",
   COUNTER: "Counter",
+  PAYMENT: "Payment",
   WALLET: "Wallet",
   DEPARTMENT: "Department",
   DOCTOR_CLINIC: "DoctorClinic",

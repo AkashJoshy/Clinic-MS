@@ -34,7 +34,7 @@ export class WalletTransaction {
       throw new Error("Wallet owner ID is required");
     }
 
-    if (!Number.isSafeInteger(props.amount) || props.amount <= 0) {
+    if (props.amount <= 0) {
       throw new Error("Transaction amount must be a positive integer in paise");
     }
 

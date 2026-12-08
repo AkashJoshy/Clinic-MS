@@ -1,6 +1,7 @@
 import type { WalletTransaction } from "../../domain/entities/wallet-transaction.entity.ts";
-import type { ownerModel, walletStatus } from "../../domain/enums/user.enums.ts";
+import type { ownerModel, walletStatus, walletType } from "../../domain/enums/user.enums.ts";
 import type { PaymentStatus } from "../../domain/types/shared.types.ts";
+import type { Role } from "../../domain/types/user.types.ts";
 import type { SafeWalletTransaction, WalletPaymentMethod, WalletTransactionSource, WalletTransactionStatus, WalletTransactionType } from "../../domain/types/wallet-transaction.types.ts";
 import type {
   SafeWallet,
@@ -102,10 +103,9 @@ export interface CreateWalletDto {
 }
 
 export interface CreateWalletTransactionDto {
-  transactionType: "CREDIT" | "DEBIT";
-  ownerId: string;
-  walletId: string;
-  role: "ADMIN" | "DOCTOR" | "PATIENT";
+  ownerId: string | null;
+  walletId: SafeWallet["id"];
+  role: Role
   amount: number;
   currency: TopupOrderResponseDto["currency"];
   paymentMethod: WalletPaymentMethod;
@@ -114,3 +114,15 @@ export interface CreateWalletTransactionDto {
   description: string;
   orderId: string | null;
 }
+
+export type TransactionData = {
+  orderId: string | null;
+  amount: number;
+  walletId: SafeWallet["id"];
+  ownerId: string | null;
+  role: Role;
+  currency: TopupOrderResponseDto["currency"];
+  paymentMethod: WalletPaymentMethod;
+  source: WalletTransactionSource;
+  description: string;
+};

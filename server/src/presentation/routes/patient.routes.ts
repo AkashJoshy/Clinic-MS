@@ -19,6 +19,7 @@ import {
   patientDoctorController,
   patientDoctorClinicController,
   patientAppointmentController,
+  patientPaymentController,
 } from "../../container/modules/patient.modules.ts";
 
 const router = Router();
@@ -171,6 +172,15 @@ router.post(
   authorizeUser,
   async (req, res, next) => {
     await patientAppointmentController.verifyOrder(req, res, next);
+  },
+);
+
+router.get(
+  PATIENT_ENDPOINTS["PAYMENTS"]["FETCH_ALL"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await patientPaymentController.getAll(req, res, next);
   },
 );
 

@@ -12,6 +12,7 @@ import SearchDoctorsPage from "./pages/patient/search-doctors.page";
 import MyAppointmentsPage from "./pages/patient/my-appointments.page";
 import AppointmentDetailsPage from "./pages/patient/appointment-details.page";
 import BookAppointmentPage from "./pages/patient/book-appointment.page";
+import BillsPaymentsPage from "./pages/patient/bills-payments.page";
 import PatientDashboardLayout from "./components/layout/patient/dashboard.layout";
 import ToastLayout from "./components/layout/toast.layout";
 
@@ -186,13 +187,7 @@ const router = createBrowserRouter([
                   },
                   {
                     path: "/patient/bills-payments",
-                    element: (
-                      <UnderConstruction
-                        title="Bills & Payments"
-                        backTo="/patient/dashboard"
-                        backLabel="Back to Dashboard"
-                      />
-                    ),
+                    element: <BillsPaymentsPage />,
                   },
                   {
                     path: "/patient/wallet",

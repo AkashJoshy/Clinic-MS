@@ -24,7 +24,10 @@ import {
   mongooseDoctorClinicTokenRepository,
   mongooseDoctorClinicTokenSlotRepository,
   mongooseAppointmentRepository,
+  mongoosePaymentRepository,
   razorpayService,
+  paymentSummaryService,
+  paymentCreationService,
 } from "../index.ts";
 import { GetDoctorWalletBalanceUseCase } from "../../application/use-cases/doctor/wallet-management/get-wallet-balance.usecase.ts";
 import { GetDoctorBasicBookingInfoUseCase } from "../../application/use-cases/patient/doctors/get-doctor-basic-booking-info.usecase.ts";
@@ -38,6 +41,8 @@ import { GetPatientAppointmentsUseCase } from "../../application/use-cases/patie
 import { GetPatientAppointmentUseCase } from "../../application/use-cases/patient/appointment/get-patient-appointment.usecase.ts";
 import { DoctorClinicController } from "../../presentation/controllers/patient/doctor-clinic.controller.ts";
 import { AppointmentController } from "../../presentation/controllers/patient/appointment.controller.ts";
+import { PatientPaymentController } from "../../presentation/controllers/patient/payment.controller.ts";
+import { GetPatientPaymentsUseCase } from "../../application/use-cases/patient/payment/get-patient-payments.usecase.ts";
 import { GetDoctorClinicAvailabilityService } from "../../application/services/doctor-clinic/get-doctor-clinic-availability.service.ts";
 
 // Service-Usecase
@@ -150,6 +155,7 @@ const createAppointmentOrderUseCase = new CreateAppointmentOrderUseCase(
   mongooseDoctorClinicTokenSlotRepository,
   mongooseAppointmentRepository,
   razorpayService,
+  paymentCreationService
 );
 
 const verifyAppointmentPaymentUseCase = new VerifyAppointmentPaymentUseCase(
@@ -158,6 +164,7 @@ const verifyAppointmentPaymentUseCase = new VerifyAppointmentPaymentUseCase(
   mongooseDoctorClinicRepository,
   mongooseDoctorClinicTokenRepository,
   mongooseDoctorClinicTokenSlotRepository,
+  mongoosePaymentRepository,
   razorpayService,
 );
 
@@ -176,6 +183,12 @@ const getPatientAppointmentUseCase = new GetPatientAppointmentUseCase(
   mongooseDoctorClinicTokenSlotRepository,
 );
 
+const getPatientPaymentsUseCase = new GetPatientPaymentsUseCase(
+  mongoosePaymentRepository,
+  mongooseAppointmentRepository,
+  paymentSummaryService
+);
+
 export const patientDoctorClinicController = new DoctorClinicController(
   getDoctorClinicBookingOptionsUseCase,
   getDoctorClinicAvailabilityUseCase,
@@ -188,5 +201,9 @@ export const patientAppointmentController = new AppointmentController(
   verifyAppointmentPaymentUseCase,
   getPatientAppointmentsUseCase,
   getPatientAppointmentUseCase,
+);
+
+export const patientPaymentController = new PatientPaymentController(
+  getPatientPaymentsUseCase,
 );
 

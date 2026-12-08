@@ -43,6 +43,8 @@ import {
   mongooseDoctorSubscriptionHistoryRepository,
   createWalletTransactionService,
   razorpayService,
+  mongoosePaymentRepository,
+  paymentCreationService,
 } from "../index.ts";
 import { UpdateReapplicationDetailsUseCase } from "../../application/use-cases/doctor/reapplication/update-doctor-reapplication.use-case.ts";
 import { GetSubscriptionOverview } from "../../application/use-cases/doctor/subscription/get-subscription-overview.usecase.ts";
@@ -68,6 +70,9 @@ import { UpdateDoctorPersonalUseCase } from "../../application/use-cases/doctor/
 import { DoctorSettingsController } from "../../presentation/controllers/doctor/doctor-settings.controller.ts";
 import { UpdateDoctorSettingsUseCase } from "../../application/use-cases/doctor/settings/update-doctor-settings.use-case.ts";
 import { GetDoctorSettingsUseCase } from "../../application/use-cases/doctor/settings/get-doctor-settings.use-case.ts";
+import { SubscriptionPaymentCalculationService } from "../../application/services/subscription/subscription-payment-calculation.service.ts";
+import { SubscriptionWalletPaymentService } from "../../application/services/subscription/subscription-wallet-payment.service.ts";
+import { SubscriptionPeriodCalculationService } from "../../application/services/subscription/subscription-period-calculation.service.ts";
 
 // Service-Usecase
 const walletCreationService = new WalletCreationService(
@@ -95,14 +100,31 @@ const getDoctorDetailsContextService = new GetDoctorDetailsContextService(
   mongooseAddressRepository,
 );
 
-const initializeCalendarDateRangeUseCase =
-  new InitializeCalendarDateRangeUseCase();
+const subscriptionPaymentCalculationService =
+  new SubscriptionPaymentCalculationService(
+    subscriptionChangeCalculationService,
+  );
+
+export const subscriptionWalletPaymentService =
+  new SubscriptionWalletPaymentService(
+    mongooseWalletRepository,
+    mongooseWalletTransactionRepository,
+    createWalletTransactionService,
+    paymentCreationService,
+    mongoosePaymentRepository
+  );
+
+const subscriptionPeriodCalculationService =
+  new SubscriptionPeriodCalculationService();
 
 // Use-cases
 const doctorProfileUseCase = new DoctorProfileUseCase(
   mongooseDoctorRepository,
   doctorDetailsService,
 );
+
+const initializeCalendarDateRangeUseCase =
+  new InitializeCalendarDateRangeUseCase();
 
 const getReapplicationDetailsUseCase = new GetReapplicationDetailsUseCase(
   verifyDoctorReapplicationService,
@@ -148,7 +170,6 @@ const updateDoctorProfilePictureUseCase = new UpdateDoctorProfilePictureUseCase(
   mongooseDoctorRepository,
 );
 
-
 export const getDoctorWalletUseCase = new GetDoctorWalletUseCase(
   mongooseWalletRepository,
   mongooseUserRepository,
@@ -168,11 +189,11 @@ export const buySubscriptionWithWalletUseCase = new BuySubscriptionWithWallet(
   mongooseSubscriptionPlanRepository,
   mongooseDoctorSubscriptionRepository,
   mongooseWalletRepository,
-  mongooseWalletTransactionRepository,
   mongooseDoctorSubscriptionHistoryRepository,
-  subscriptionChangeCalculationService,
-  createWalletTransactionService
-);  
+  subscriptionPeriodCalculationService,
+  subscriptionPaymentCalculationService,
+  subscriptionWalletPaymentService,
+);
 
 export const createSubscriptionRazorpayOrderUseCase =
   new CreateSubscriptionRazorpayOrderUseCase(
@@ -185,6 +206,7 @@ export const createSubscriptionRazorpayOrderUseCase =
     razorpayService,
     subscriptionChangeCalculationService,
     createWalletTransactionService,
+    paymentCreationService,
   );
 
 export const verifySubscriptionRazorpayPaymentUseCase =
@@ -197,7 +219,8 @@ export const verifySubscriptionRazorpayPaymentUseCase =
     mongooseWalletTransactionRepository,
     mongooseDoctorSubscriptionHistoryRepository,
     razorpayService,
-  );  
+    subscriptionPeriodCalculationService
+  );
 
 export const getSubscriptionUpgradeOptionsUseCase =
   new GetSubscriptionUpgradeOptionsUseCase(
@@ -279,24 +302,24 @@ export const getDoctorBankDetailsUseCase = new GetDoctorBankDetailsUseCase(
 export const updateDoctorPersonalUseCase = new UpdateDoctorPersonalUseCase(
   mongooseUserRepository,
   mongooseDoctorRepository,
-  mongooseDoctorSettingsRepository
+  mongooseDoctorSettingsRepository,
 );
 
 export const updateDoctorSettingsUseCase = new UpdateDoctorSettingsUseCase(
   mongooseDoctorRepository,
-  mongooseDoctorSettingsRepository
+  mongooseDoctorSettingsRepository,
 );
 
 export const getDoctorSettingsUseCase = new GetDoctorSettingsUseCase(
   mongooseUserRepository,
   mongooseDoctorRepository,
-  mongooseDoctorSettingsRepository
+  mongooseDoctorSettingsRepository,
 );
 
 export const updateScheduleUseCase = new UpdateScheduleUseCase(
   mongooseDoctorClinicRepository,
   mongooseDoctorRepository,
-  mongooseClinicRepository
+  mongooseClinicRepository,
 );
 
 // Controllers
@@ -306,7 +329,7 @@ export const doctorController = new DoctorController(
   updateDoctorConsultationDetailsUseCase,
   updateDoctorProfessionalDetailsUseCase,
   updateDoctorProfilePictureUseCase,
-  updateDoctorPersonalUseCase
+  updateDoctorPersonalUseCase,
 );
 
 export const doctorReapplicationController = new ReapplicationController(
@@ -346,4 +369,3 @@ export const doctorSettingsController = new DoctorSettingsController(
 export const doctorScheduleController = new DoctorScheduleController(
   updateScheduleUseCase,
 );
-

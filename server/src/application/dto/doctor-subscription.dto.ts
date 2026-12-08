@@ -1,6 +1,8 @@
 import type { DoctorSubscription } from "../../domain/entities/doctor-subscription.entity.ts";
 import type { Doctor } from "../../domain/entities/doctor.entity.ts";
 import type { SubscriptionPlan } from "../../domain/entities/subscription-plan.entity.ts";
+import type User from "../../domain/entities/user.entity.ts";
+import type { Wallet } from "../../domain/entities/wallet.entity.ts";
 import type {
   SafeDoctorSubscription,
   SubscriptionPaymentMethod,
@@ -9,6 +11,7 @@ import type {
   BaseSubscriptionPlan,
   BillingCycle,
 } from "../../domain/types/subscription-plan.types.ts";
+import type { WalletTransactionType } from "../../domain/types/wallet-transaction.types.ts";
 import type { SafeWallet } from "../../domain/types/wallet.types.ts";
 import type { BaseSubscriptionPlanDto } from "./subscription-plan.dto.ts";
 import type { RazorpaySuccessDto, TopupOrderResponseDto } from "./wallet.dto.ts";
@@ -140,4 +143,35 @@ export interface VerifySubscriptionRazorpayPaymentDto {
 export interface VerifySubscriptionRazorpayPaymentResponseDto {
   currentPlan: SafeDoctorSubscription;
   planName: string;
+}
+
+export interface SubscriptionPeriodResponseDto {
+  startDate: Date;
+  endDate: Date | null;
+}
+
+export interface SubscriptionPeriodDto {
+  billingCycle: BillingCycle;
+  startDate: Date;
+}
+
+export interface SubscriptionPaymentCalculationResponseDto {
+  amount: number;
+  doctorWalletType: WalletTransactionType | null;
+  adminWalletType: WalletTransactionType | null;
+}
+
+export interface SubscriptionPaymentCalculationDto {
+  currentPlan: DoctorSubscription | null;
+  subscriptionPlan: SubscriptionPlan;
+}
+
+export interface ProcessSubscriptionWalletPaymentDto {
+  doctor: User;
+  admin: User;
+  doctorWallet: Wallet;
+  adminWallet: Wallet;
+  amount: number;
+  doctorWalletType: WalletTransactionType;
+  adminWalletType: WalletTransactionType;
 }

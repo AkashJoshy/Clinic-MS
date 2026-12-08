@@ -2,6 +2,7 @@ import {
   walletPaymentMethod,
   walletStatus,
   walletTransactionSource,
+  walletType,
 } from "../../../../domain/enums/user.enums.ts";
 import { DatabaseError } from "../../../../domain/errors/database.error.ts";
 import { LockedError } from "../../../../domain/errors/locked.error.ts";
@@ -20,6 +21,7 @@ import type {
   CreateSubscriptionRazorpayOrderResponseDto,
 } from "../../../dto/doctor-subscription.dto.ts";
 import type { ICreateSubscriptionRazorpayOrderUseCase } from "../../../interfaces/repositories/doctor/subscription/i-create-subscription-razorpay-order.usecase.ts";
+import type { IPaymentCreationService } from "../../../interfaces/services/payment/i-payment-creation.service.ts";
 import type { ISubscriptionChangeCalculationService } from "../../../interfaces/services/subscription/i-subscription-change-calculation.service.ts";
 import type { ICreateWalletTransactionService } from "../../../interfaces/services/wallet/i-create-wallet-transaction.service.ts";
 
@@ -36,6 +38,7 @@ export class CreateSubscriptionRazorpayOrderUseCase
     private readonly _paymentGatewayService: IPaymentGatewayService,
     private readonly _subscriptionChangeCalculationService: ISubscriptionChangeCalculationService,
     private readonly _createWalletTransactionService: ICreateWalletTransactionService,
+    private readonly _paymentCreationService: IPaymentCreationService,
   ) {}
 
   private toPaise(amountInRupees: number): number {
@@ -69,9 +72,9 @@ export class CreateSubscriptionRazorpayOrderUseCase
       throw new NotFoundError("Doctor");
     }
 
-    const user = await this._userRepository.findById(doctor.userId);
+    const doctorUser = await this._userRepository.findById(doctor.userId);
 
-    if (!user || !user.id) {
+    if (!doctorUser || !doctorUser.id) {
       throw new NotFoundError("Doctor user");
     }
 
@@ -90,11 +93,17 @@ export class CreateSubscriptionRazorpayOrderUseCase
 
     if (!adminWallet || !adminWallet.id) {
       throw new ResourceError(
-        "Platform wallet is currently unavailable. Please try again later.",
+        "Unable to process the subscription purchase at the moment. Please try again later.",
       );
     }
 
-    if (adminWallet.status === "CLOSED" || adminWallet.status === "LOCKED") {
+    if (adminWallet.status === "CLOSED") {
+      throw new LockedError(
+        "The platform wallet is permanently closed. Please try again later.",
+      );
+    }
+
+    if (adminWallet.status === "LOCKED") {
       throw new LockedError(
         "The platform wallet is temporarily unavailable. Please try again later.",
       );
@@ -103,7 +112,7 @@ export class CreateSubscriptionRazorpayOrderUseCase
     const currentPlan =
       await this._doctorSubscriptionRepository.findCurrentByDoctorId(doctor.id);
 
-    let payableAmount: number = subscriptionPlan.price;
+    let payableAmount = subscriptionPlan.price;
 
     if (currentPlan) {
       if (currentPlan.planId === subscriptionPlan.id) {
@@ -111,11 +120,11 @@ export class CreateSubscriptionRazorpayOrderUseCase
       }
 
       const calculation = this._subscriptionChangeCalculationService.execute({
-        currentPrice: currentPlan?.price ?? 0,
+        currentPrice: currentPlan.price ?? 0,
         targetPrice: subscriptionPlan.price,
         billingCycle:
-          currentPlan?.billingCycle ?? subscriptionPlan.billingCycle,
-        currentPeriodStart: currentPlan?.currentPeriodStart ?? null,
+          currentPlan.billingCycle ?? subscriptionPlan.billingCycle,
+        currentPeriodStart: currentPlan.currentPeriodStart ?? null,
       });
 
       if (currentPlan.price < subscriptionPlan.price) {
@@ -132,37 +141,50 @@ export class CreateSubscriptionRazorpayOrderUseCase
     }
 
     const amountInPaise = this.toPaise(payableAmount);
+    const amountInRupees = amountInPaise / 100;
     const receipt = `sub_${Date.now()}_${doctor.id.slice(-6)}`;
     const purpose = "SUBSCRIPTION_PAYMENT";
 
     const { amount, currency, orderId, status } =
       await this._paymentGatewayService.createOrder({
-        ownerId: user.id,
+        ownerId: doctorUser.id,
         amount: amountInPaise,
         receipt,
         purpose,
       });
 
     const adminWalletTransaction =
-      await this._createWalletTransactionService.execute({
-        transactionType: "CREDIT",
+      this._createWalletTransactionService.execute(
+        walletType.CREDIT,
+        admin.id,
         orderId,
-        ownerId: admin.id,
-        walletId: adminWallet.id!,
-        role: admin.role,
-        amount: amountInPaise,
+        adminWallet.id,
+        admin.role,
+        amountInRupees,
         currency,
-        paymentMethod: walletPaymentMethod.RAZORPAY,
-        source: walletTransactionSource.SUBSCRIPTION_PAYMENT,
-        status: walletStatus.PENDING,
-        description: `Subscription payment for ${subscriptionPlan.name} initiated via Razorpay`,
-      });
+        walletPaymentMethod.RAZORPAY,
+        walletTransactionSource.SUBSCRIPTION_PAYMENT,
+        walletStatus.PENDING,
+      );
 
     if (!adminWalletTransaction) {
       throw new DatabaseError("Failed to create wallet transaction.");
     }
 
-    await this._walletTransactionRepository.save(adminWalletTransaction);
+    const walletTransaction =
+      await this._walletTransactionRepository.save(adminWalletTransaction);
+
+    if (!walletTransaction || !walletTransaction.id) {
+      throw new DatabaseError("Error while updating Wallet transaction");
+    }
+
+    await this._paymentCreationService.executeSubscription({
+      amount: amountInRupees,
+      currency,
+      orderId,
+      referenceId: walletTransaction.id,
+      userId: doctorUser.id,
+    });
 
     return {
       amount,

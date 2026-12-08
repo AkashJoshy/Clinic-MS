@@ -24,10 +24,10 @@ export const walletSchema = new Schema<IWallet>(
       required: true,
       default: 0,
       min: 0,
-      validate: {
-        validator: Number.isSafeInteger,
-        message: "Wallet balance must be an integer in paise",
-      },
+      // validate: {
+      //   validator: Number.isSafeInteger,
+      //   message: "Wallet balance must be an integer in paise",
+      // },
     },
     currency: {
       type: String,

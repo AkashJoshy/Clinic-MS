@@ -1,17 +1,5 @@
 import { cn } from "@/lib/utils";
-
-export interface FilterTabOption<T extends string> {
-  label: string;
-  value: T;
-  count?: number;
-}
-
-interface FilterTabsProps<T extends string> {
-  options: FilterTabOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-}
+import type { FilterTabsProps } from "@/types/patient-payment.types";
 
 function FilterTabs<T extends string>({
   options,

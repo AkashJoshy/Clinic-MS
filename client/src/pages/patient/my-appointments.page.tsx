@@ -24,9 +24,9 @@ const MyAppointmentsPage = () => {
   } = usePatientAppointments();
 
   return (
-    <main className="min-h-screen bg-gray-50/50 font-sans pb-8 sm:pb-12">
-      <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-5 sm:py-6 lg:px-8">
-        <div className="space-y-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:space-y-7 sm:rounded-2xl sm:p-5 lg:space-y-8 lg:p-6">
+    <main className="min-h-screen bg-gray-50/50 font-sans pb-2">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="space-y-6 bg-white p-6 border border-gray-200 shadow-sm">
 
           <PatientPageHeader
             icon={CalendarDays}
@@ -70,7 +70,6 @@ const MyAppointmentsPage = () => {
             />
           </section>
 
-          {totalPages > 1 && (
             <div className="flex justify-center border-t border-gray-100 pt-5 sm:pt-6">
               <Pagination
                 currentPage={currentPage}
@@ -79,7 +78,6 @@ const MyAppointmentsPage = () => {
                 ariaLabel="Appointments pagination"
               />
             </div>
-          )}
         </div>
       </div>
     </main>

@@ -1,10 +1,3 @@
-import {
-  walletPaymentMethod,
-  walletStatus,
-  walletTransactionSource,
-} from "../../../../domain/enums/user.enums.ts";
-import { DatabaseError } from "../../../../domain/errors/database.error.ts";
-import { LockedError } from "../../../../domain/errors/locked.error.ts";
 import { NotFoundError } from "../../../../domain/errors/not-found.error.ts";
 import { ResourceError } from "../../../../domain/errors/resource.error.ts";
 import { ValidationError } from "../../../../domain/errors/validation.error.ts";
@@ -21,6 +14,7 @@ import type {
   VerifySubscriptionRazorpayPaymentResponseDto,
 } from "../../../dto/doctor-subscription.dto.ts";
 import type { IVerifySubscriptionRazorpayPaymentUseCase } from "../../../interfaces/repositories/doctor/subscription/i-verify-subscription-razorpay-payment.usecase.ts";
+import type { ISubscriptionPeriodCalculationService } from "../../../interfaces/services/subscription/i-subscription-period-calculation.service.ts";
 import { DoctorSubscriptionHistoryMapper } from "../../../mappers/doctor/subscription-history.mapper.ts";
 import { DoctorSubscriptionMapper } from "../../../mappers/doctor/subscription.mapper.ts";
 
@@ -36,6 +30,7 @@ export class VerifySubscriptionRazorpayPaymentUseCase
     private readonly _walletTransactionRepository: IWalletTransactionRepository,
     private readonly _doctorSubscriptionHistoryRepository: IDoctorSubscriptionHistoryRepository,
     private readonly _paymentGatewayService: IPaymentGatewayService,
+    private readonly _subscriptionPeriodCalculationService: ISubscriptionPeriodCalculationService,
   ) {}
 
   private addCalendarMonths(date: Date, months: number): Date {
@@ -145,27 +140,10 @@ export class VerifySubscriptionRazorpayPaymentUseCase
       ),
     ]);
 
-    const startDate = new Date();
-
-    let currentPeriodEnd: Date | null = null;
-
-    switch (subscriptionPlan.billingCycle) {
-      case "MONTHLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 1);
-        break;
-
-      case "QUARTERLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 3);
-        break;
-
-      case "YEARLY":
-        currentPeriodEnd = this.addCalendarMonths(startDate, 12);
-        break;
-
-      case "LIFETIME":
-        currentPeriodEnd = null;
-        break;
-    }
+    const period = this._subscriptionPeriodCalculationService.execute({
+      billingCycle: subscriptionPlan.billingCycle,
+      startDate: new Date(),
+    });
 
     const currentPlan =
       await this._doctorSubscriptionRepository.findCurrentByDoctorId(doctor.id);
@@ -185,8 +163,8 @@ export class VerifySubscriptionRazorpayPaymentUseCase
       await this._doctorSubscriptionRepository.save(
         DoctorSubscriptionMapper.toActiveDoctorSubscription({
           doctorId: doctor.id,
-          startDate,
-          endDate: currentPeriodEnd,
+          startDate: period.startDate,
+          endDate: period.endDate,
           paymentMethod: "RAZORPAY",
           subscriptionPlan,
         }),

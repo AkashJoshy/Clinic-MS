@@ -1,3 +1,5 @@
+import { InsufficientBalanceError } from "../errors/insufficient-balance.error.ts";
+import { ResourceError } from "../errors/resource.error.ts";
 import type {
   WalletOwnerType,
   WalletProps,
@@ -21,7 +23,7 @@ export class Wallet {
       throw new Error("Wallet owner ID is required");
     }
 
-    if (!Number.isSafeInteger(props.balance) || props.balance < 0) {
+    if (!Number.isFinite(props.balance) || props.balance < 0) {
       throw new Error("Wallet balance must be a non-negative integer in paise");
     }
 
@@ -38,38 +40,27 @@ export class Wallet {
   }
 
   credit(amount: number): void {
-    this.validateAmount(amount);
-
-    if (this.status !== "ACTIVE") {
-      throw new Error("Only active wallets can receive money");
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new ResourceError("Invalid credit amount.");
     }
 
-    const newBalance = this.balance + amount;
-
-    if (!Number.isSafeInteger(newBalance)) {
-      throw new Error("Wallet balance exceeds the safe integer limit");
-    }
-
-    this.balance = newBalance;
+    this.balance = Math.round((this.balance + amount) * 100) / 100;
   }
 
   debit(amount: number): void {
-    console.log('Amount', amount)
-    this.validateAmount(amount);
-
-    if (this.status !== "ACTIVE") {
-      throw new Error("Only active wallets can be used for payments");
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new ResourceError("Invalid debit amount.");
     }
 
     if (this.balance < amount) {
-      throw new Error("Insufficient wallet balance");
+      throw new InsufficientBalanceError();
     }
 
-    this.balance -= amount;
+    this.balance = Math.round((this.balance - amount) * 100) / 100;
   }
 
   private validateAmount(amount: number): void {
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
+    if (amount <= 0) {
       throw new Error("Amount must be a positive integer in paise");
     }
   }
@@ -93,5 +84,4 @@ export class Wallet {
   isLocked() {
     return this.status;
   }
-  
 }

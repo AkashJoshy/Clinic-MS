@@ -13,6 +13,7 @@ import api from "../api/interceptors";
 import { ENDPOINTS } from "./endpoints";
 import { ROLE_VALUES } from "@/constants/role.constants";
 import type { ServiceMode } from "@/types/common";
+import type { GetPatientPaymentsQueryParams } from "@/types/patient-payment.types";
 
 export const fetchPatientProfiles = async (userId: string) => {
   try {
@@ -380,6 +381,28 @@ export const fetchPatientAppointmentById = async (appointmentId: string) => {
         authRole: "patient",
       },
     );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message:
+        error.response?.data?.message || error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchPatientPayments = async (
+  params: GetPatientPaymentsQueryParams,
+) => {
+  try {
+    const res = await api.get(ENDPOINTS.PATIENT.PAYMENTS, {
+      params,
+      authRole: "patient",
+    });
     return res.data;
   } catch (error: any) {
     if (error.response) {

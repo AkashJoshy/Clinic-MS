@@ -2,6 +2,7 @@ const PROFILES_BASE = "/profiles";
 const DOCTORS_BASE = "/doctors";
 const DOCTOR_CLINICS_BASE = "/doctor-clinics";
 const APPOINTMENTS_BASE = "/appointments";
+const PAYMENTS_BASE = "/payments";
 const SLOTS_BASE = "/slot";
 
 export const PATIENT_ENDPOINTS = {
@@ -47,6 +48,10 @@ export const PATIENT_ENDPOINTS = {
     CREATE_ORDER: `${APPOINTMENTS_BASE}/create-order`,
     VERIFY_ORDER: `${APPOINTMENTS_BASE}/verify-order`,
     CREATE: APPOINTMENTS_BASE,
+  },
+  PAYMENTS: {
+    BASE: PAYMENTS_BASE,
+    FETCH_ALL: PAYMENTS_BASE,
   },
   SLOTS: {
     HOLD_ONE: `${SLOTS_BASE}/:slotId/held`,

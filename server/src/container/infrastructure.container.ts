@@ -40,6 +40,9 @@ import { ColorPaletteRepository } from "../infrastructure/repositories/color-pal
 import { DoctorSubscriptionHistoryRepository } from "../infrastructure/repositories/doctor-subscription-history.repository.ts";
 import { CreateWalletTransactionService } from "../application/services/wallet/create-wallet-transaction.service.ts";
 import { DoctorBasicBookingInfoService } from "../application/services/doctor/doctor-basic-booking-info.service.ts";
+import { PaymentRepository } from "../infrastructure/repositories/payment.repository.ts";
+import { PaymentCreationService } from "../application/services/payment/payment-creation.service.ts";
+import { PaymentSummaryService } from "../application/services/payment/payment-summary.service.ts";
 
 // DB Repo's
 export const mongooseUserRepository = new UserRepository();
@@ -72,6 +75,7 @@ export const mongooseDoctorSettingsRepository = new DoctorSettingsRepository();
 export const mongooseColorPaletteRepository = new ColorPaletteRepository();
 export const mongooseDoctorSubscriptionHistoryRepository =
   new DoctorSubscriptionHistoryRepository();
+export const mongoosePaymentRepository = new PaymentRepository();
 
 // Services
 export const argonHashService = new ArgonHashService();
@@ -142,3 +146,9 @@ export const kycEncryptionService = new KycEncryptionService();
 
 export const createWalletTransactionService =
   new CreateWalletTransactionService();
+
+export const paymentCreationService = new PaymentCreationService(
+  mongoosePaymentRepository,
+);
+
+export const paymentSummaryService = new PaymentSummaryService()
