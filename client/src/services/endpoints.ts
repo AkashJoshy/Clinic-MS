@@ -85,11 +85,14 @@ export const ENDPOINTS = {
     GET_WALLET: (ownerId: string) => `/common/wallet/${ownerId}`,
     GET_WALLET_BALANCE: (ownerId: string) =>
       `/common/wallet/${ownerId}/balance`,
+    GET_WALLET_TRANSACTIONS: (ownerId: string) =>
+      `/common/wallet/${ownerId}/transactions`,
   },
   DOCTOR: {
     REGISTER: `/auth/doctor/register`,
     DASHBOARD_OVERVIEW: `/doctor/dashboard/overview`,
     SUBSCRIPTION_OVERVIEW: `/doctor/subscriptions/overview`,
+    SUBSCRIPTION_HISTORY: `/doctor/subscriptions/history`,
     BUY_SUBSCRIPTION_WITH_WALLET: `/doctor/subscriptions/purchase/wallet`,
     BUY_SUBSCRIPTION_WITH_RAZORPAY: `/doctor/subscriptions/purchase/razorpay`,
     VERIFY_SUBSCRIPTION_RAZORPAY: `/doctor/subscriptions/purchase/razorpay/verify`,

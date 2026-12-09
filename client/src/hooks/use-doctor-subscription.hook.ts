@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import type {
   DoctorSubscription,
@@ -7,14 +8,13 @@ import type {
   HistoryItemStatus,
   WalletBalance,
   SubscriptionChangeOption,
+  GetSubscriptionHistoryQueryParams,
+  SubscriptionHistoryPaginatedResponse,
 } from "@/types/doctor-subscription";
-import {
-  INITIAL_DOCTOR_SUBSCRIPTION,
-  SUBSCRIPTION_HISTORY,
-  AVAILABLE_PLANS,
-} from "@/constants/doctor-subscription.constant";
+import type { BaseApiResponse } from "@/types/common";
 import {
   cancelSubscription,
+  fetchSubscriptionHistory,
   fetchSubscriptionOverview,
   getSubscriptionUpgardeOptions,
 } from "@/services/doctor.service";
@@ -24,13 +24,13 @@ import type { RouteRoleProps } from "@/types/auth";
 import { useAuthStore } from "@/store";
 import { useMutate } from "./use-mutate.hook";
 
+const HISTORY_ITEMS_PER_PAGE = 5;
+const HISTORY_SEARCH_DEBOUNCE_MS = 400;
+
 export function useDoctorSubscription(roleOverride: RouteRoleProps) {
   const [subscription, setSubscription] = useState<DoctorSubscription | null>(
     null,
   );
-  const [history, setHistory] = useState<SubscriptionHistory[]>([]);
-  // const [history, setHistory] =
-  //   useState<SubscriptionHistoryItem[]>(SUBSCRIPTION_HISTORY);
   const [plans, setPlans] = useState<AvailablePlanOption[]>([]);
   const [walletBalance, setWalletBalance] = useState<WalletBalance | null>(
     null,
@@ -38,9 +38,11 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("MONTHLY");
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | HistoryItemStatus>(
     "ALL",
   );
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [selectedInvoice, setSelectedInvoice] =
     useState<SubscriptionHistory | null>(null);
@@ -87,7 +89,6 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
       const data = res.data;
       if (data) {
         setSubscription(data.current);
-        setHistory(SUBSCRIPTION_HISTORY);
         setPlans(data.availablePlans);
       }
     } catch (error: any) {
@@ -152,20 +153,46 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
 
   const payableAmount = selectedUpgradeOption?.payableAmount ?? 0;
 
-  const filteredHistory = useMemo(() => {
-    return history.filter((item) => {
-      const matchesSearch =
-        searchQuery.trim() === "" ||
-        item.invoiceNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.planName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.transactionId.toLowerCase().includes(searchQuery.toLowerCase());
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+    }, HISTORY_SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
-      const matchesStatus =
-        statusFilter === "ALL" || item.status === statusFilter;
+  const historyQueryParams = useMemo<GetSubscriptionHistoryQueryParams>(
+    () => ({
+      page: currentPage,
+      limit: HISTORY_ITEMS_PER_PAGE,
+      search: debouncedSearch || undefined,
+      status: statusFilter,
+    }),
+    [currentPage, debouncedSearch, statusFilter],
+  );
 
-      return matchesSearch && matchesStatus;
-    });
-  }, [history, searchQuery, statusFilter]);
+  const {
+    data: historyResponse,
+    isLoading: isHistoryLoading,
+    refetch: refetchHistory,
+  } = useQuery<BaseApiResponse<SubscriptionHistoryPaginatedResponse>>({
+    queryKey: ["doctor-subscription-history", historyQueryParams],
+    queryFn: () => fetchSubscriptionHistory(historyQueryParams),
+    placeholderData: (previousData) => previousData,
+  });
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
+  const handleStatusFilterChange = (status: "ALL" | HistoryItemStatus) => {
+    setStatusFilter(status);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
 
   const handleOpenInvoiceModal = (invoice: SubscriptionHistory) => {
     setSelectedInvoice(invoice);
@@ -280,8 +307,6 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
       clinicGstin: "29AABCU9603R1ZM",
     };
 
-    setHistory((prev) => [newInvoice, ...prev]);
-
     setIsUpgradeModalOpen(false);
     toast.success(`Successfully switched to ${targetPlan.name}!`);
   };
@@ -320,21 +345,28 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
 
   const handleResetFilters = () => {
     setSearchQuery("");
+    setDebouncedSearch("");
     setStatusFilter("ALL");
+    setCurrentPage(1);
   };
 
   return {
     subscription,
-    history: filteredHistory,
-    totalHistoryCount: history.length,
+    history: historyResponse?.data?.data ?? [],
+    totalHistoryCount: historyResponse?.data?.total ?? 0,
+    currentPage,
+    totalPages: historyResponse?.data?.totalPages ?? 1,
+    isHistoryLoading,
+    refetchHistory,
+    handlePageChange,
     plans,
     billingCycle,
     setBillingCycle,
     searchQuery,
-    setSearchQuery,
+    setSearchQuery: handleSearchChange,
     statusFilter,
     setSubscription,
-    setStatusFilter,
+    setStatusFilter: handleStatusFilterChange,
     selectedInvoice,
     isInvoiceModalOpen,
     upgradeTargetPlan,

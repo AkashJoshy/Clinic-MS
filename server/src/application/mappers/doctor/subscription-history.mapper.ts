@@ -1,5 +1,8 @@
 import { DoctorSubscriptionHistory } from "../../../domain/entities/doctor-subscription-history.entity.ts";
-import type { CreateSubscriptionHistoryMapperDto } from "../../dto/doctor-subscription.dto.ts";
+import type {
+  CreateSubscriptionHistoryMapperDto,
+  GetDoctorSubscriptionHistoryResponseDto,
+} from "../../dto/doctor-subscription.dto.ts";
 
 export class DoctorSubscriptionHistoryMapper {
   static toCreatePurchased(
@@ -37,5 +40,42 @@ export class DoctorSubscriptionHistoryMapper {
       performedAt: new Date(),
       createdAt: null,
     });
+  }
+
+  static toDoctorSubscriptionHistoryItemDto(
+    item: DoctorSubscriptionHistory,
+    performedAtIso: string
+  ) {
+
+    return {
+      id: item.id ?? "",
+      planName: item.planName,
+      billingCycle: item.billingCycle,
+      amount: item.price,
+      taxAmount: 0,
+      totalAmount: item.price,
+      currency: item.currency === "INR" ? "₹" : item.currency,
+      paidAt: performedAtIso,
+      periodStart: performedAtIso,
+      periodEnd: performedAtIso,
+      paymentMethod: item.paymentMethod ?? "N/A",
+      transactionId: item.transactionId ?? "N/A",
+      status: item.status === "SUCCESS" ? "PAID" : "FAILED",
+    };
+  }
+
+  static toDoctorSubscriptionHistoryResponse(
+    data: GetDoctorSubscriptionHistoryResponseDto["data"],
+    paginated: Omit<GetDoctorSubscriptionHistoryResponseDto, "data">,
+  ) {
+    return {
+      data,
+      total: paginated.total,
+      page: paginated.page,
+      limit: paginated.limit,
+      totalPages: paginated.totalPages,
+      hasNextPage: paginated.hasNextPage,
+      hasPreviousPage: paginated.hasPreviousPage,
+    };
   }
 }

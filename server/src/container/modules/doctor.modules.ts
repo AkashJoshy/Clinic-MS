@@ -54,6 +54,7 @@ import { CreateSubscriptionRazorpayOrderUseCase } from "../../application/use-ca
 import { VerifySubscriptionRazorpayPaymentUseCase } from "../../application/use-cases/doctor/subscription/verify-subscription-razorpay-payment.usecase.ts";
 import { CancelSubscriptionUseCase } from "../../application/use-cases/doctor/subscription/cancel-subscription.use-case.ts";
 import { GetSubscriptionUpgradeOptionsUseCase } from "../../application/use-cases/doctor/subscription/get-subscription-upgrade-options.usecase.ts";
+import { GetSubscriptionHistoryUseCase } from "../../application/use-cases/doctor/subscription/get-subscription-history.usecase.ts";
 import { GetDoctorDashboardOverviewUseCase } from "../../application/use-cases/doctor/dashboard/get-doctor-dashboard-overview.use-case.ts";
 import { DashboardController } from "../../presentation/controllers/doctor/dashboard.controller.ts";
 import { GetDoctorCalendarUseCase } from "../../application/use-cases/doctor/dashboard/get-doctor-calendar.usecase.ts";
@@ -181,6 +182,11 @@ export const getSubscriptionOverviewUseCase = new GetSubscriptionOverview(
   mongooseDoctorRepository,
   mongooseSubscriptionPlanRepository,
   mongooseDoctorSubscriptionRepository,
+);
+
+export const getSubscriptionHistoryUseCase = new GetSubscriptionHistoryUseCase(
+  mongooseDoctorRepository,
+  mongooseDoctorSubscriptionHistoryRepository,
 );
 
 export const buySubscriptionWithWalletUseCase = new BuySubscriptionWithWallet(
@@ -344,6 +350,7 @@ export const doctorSubscriptionController = new SubscriptionController(
   getSubscriptionUpgradeOptionsUseCase,
   createSubscriptionRazorpayOrderUseCase,
   verifySubscriptionRazorpayPaymentUseCase,
+  getSubscriptionHistoryUseCase,
 );
 
 export const doctorDashboardController = new DashboardController(

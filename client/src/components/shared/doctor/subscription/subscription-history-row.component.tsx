@@ -6,7 +6,9 @@ import {
   CheckCircle2,
   Clock,
   AlertCircle,
+  Crown,
 } from "lucide-react";
+
 import type { SubscriptionHistoryRowProps } from "@/types/doctor-subscription";
 
 export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
@@ -22,11 +24,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
   });
 
   const primaryTextClass = isDark ? "text-white" : "text-slate-900";
-
   const secondaryTextClass = isDark ? "text-[#8b9ab0]" : "text-slate-500";
-
-  const mutedTextClass = isDark ? "text-gray-500" : "text-slate-500";
-
   const dividerClass = isDark ? "border-white/5" : "border-slate-200";
 
   const iconContainerClass = isDark
@@ -71,46 +69,43 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
 
   return (
     <>
-      {/* Desktop Table Row */}
       <tr
         className={`hidden border-b transition-colors md:table-row ${
           dividerClass
-        } ${
-          isDark ? "hover:bg-white/[0.02]" : "hover:bg-slate-50"
-        }`}
+        } ${isDark ? "hover:bg-white/[0.02]" : "hover:bg-slate-50"}`}
       >
         <td className="py-4 pr-3 pl-4">
           <div className="flex items-center gap-3">
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-primary ${iconContainerClass}`}
             >
-              <FileText size={16} />
+              <Crown size={15} />
             </div>
 
             <div>
               <p className={`text-xs font-bold ${primaryTextClass}`}>
-                {item.invoiceNumber}
+                {item.planName}
               </p>
 
               <p className={`text-[11px] ${secondaryTextClass}`}>
-                {item.planName}
+                {item.billingCycle}
               </p>
             </div>
           </div>
         </td>
 
-        <td className={`px-3 py-4 text-xs ${isDark ? "text-gray-300" : "text-slate-600"}`}>
+        <td
+          className={`px-3 py-4 text-xs ${
+            isDark ? "text-gray-300" : "text-slate-600"
+          }`}
+        >
           {formattedDate}
         </td>
 
         <td className="px-3 py-4">
           <p className={`text-xs font-bold ${primaryTextClass}`}>
             {item.currency}
-            {item.totalAmount.toLocaleString("en-IN")}
-          </p>
-
-          <p className={`text-[10px] ${mutedTextClass}`}>
-            GST ₹{item.taxAmount.toLocaleString("en-IN")}
+            {item.amount.toLocaleString("en-IN")}
           </p>
         </td>
 
@@ -143,7 +138,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
             <button
               type="button"
               onClick={() => onDownloadInvoice(item)}
-              title="Download Tax Receipt"
+              title="Download Invoice"
               className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${downloadButtonClass}`}
             >
               <Download size={13} />
@@ -171,11 +166,11 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
 
             <div>
               <p className={`text-xs font-bold ${primaryTextClass}`}>
-                {item.invoiceNumber}
+                {item.planName}
               </p>
 
               <p className={`text-[11px] ${secondaryTextClass}`}>
-                {item.planName}
+                {item.billingCycle}
               </p>
             </div>
           </div>
@@ -187,9 +182,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
           className={`flex items-center justify-between border-t pt-2.5 text-xs ${dividerClass}`}
         >
           <div>
-            <span className={`text-[11px] ${secondaryTextClass}`}>
-              Date:{" "}
-            </span>
+            <span className={`text-[11px] ${secondaryTextClass}`}>Date: </span>
 
             <span className={isDark ? "text-gray-300" : "text-slate-600"}>
               {formattedDate}
@@ -198,12 +191,12 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
 
           <div className="text-right">
             <span className={`text-[11px] ${secondaryTextClass}`}>
-              Total:{" "}
+              Amount:{" "}
             </span>
 
             <span className={`font-bold ${primaryTextClass}`}>
               {item.currency}
-              {item.totalAmount.toLocaleString("en-IN")}
+              {item.amount.toLocaleString("en-IN")}
             </span>
           </div>
         </div>
@@ -211,7 +204,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
         <div
           className={`flex items-center justify-between border-t pt-2 ${dividerClass}`}
         >
-          <span className={`text-[10px] ${mutedTextClass}`}>
+          <span className={`text-[10px] ${secondaryTextClass}`}>
             {item.paymentMethod}
           </span>
 
@@ -219,6 +212,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
             <button
               type="button"
               onClick={() => onViewInvoice(item)}
+              title="View Invoice Details"
               className={`inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold ${actionButtonClass}`}
             >
               <Eye size={12} />
@@ -228,6 +222,7 @@ export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
             <button
               type="button"
               onClick={() => onDownloadInvoice(item)}
+              title="Download Invoice"
               className={`inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold ${downloadButtonClass}`}
             >
               <Download size={12} />

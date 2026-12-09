@@ -44,6 +44,13 @@ export const PatientWalletPage = ({
     setWallet,
     stats,
     transactions,
+    totalTransactions,
+    currentPage,
+    totalPages,
+    isTransactionsLoading,
+    handlePageChange,
+    searchQuery,
+    setSearchQuery,
     wallet,
     walletHolder,
   } = useWallet(roleOverride);
@@ -90,7 +97,19 @@ export const PatientWalletPage = ({
           </div>
         </div>
 
-        {transactions && <WalletActivity transactions={transactions} />}
+        {transactions && (
+          <WalletActivity
+            transactions={transactions}
+            totalTransactions={totalTransactions}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            isLoading={isTransactionsLoading}
+            isDark={false}
+          />
+        )}
 
         {wallet && (
           <AddMoneyModal

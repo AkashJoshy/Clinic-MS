@@ -12,6 +12,7 @@ import type {
   BuySubscriptionWithWalletData,
   CancelSubscriptionData,
   CreateSubscriptionRazorpayOrderData,
+  GetSubscriptionHistoryQueryParams,
   VerifySubscriptionRazorpayData,
 } from "@/types/doctor-subscription";
 import type { CalendarDateRange } from "@/types/doctor-dashboard";
@@ -228,6 +229,27 @@ export const updateDoctorProfilePicture = async (personalData: FormData) => {
 export const fetchSubscriptionOverview = async () => {
   try {
     const res = await api.get(ENDPOINTS.DOCTOR.SUBSCRIPTION_OVERVIEW, {
+      authRole: ROLE_VALUES.lower.DOCTOR,
+    });
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchSubscriptionHistory = async (
+  params: GetSubscriptionHistoryQueryParams,
+) => {
+  try {
+    const res = await api.get(ENDPOINTS.DOCTOR.SUBSCRIPTION_HISTORY, {
+      params,
       authRole: ROLE_VALUES.lower.DOCTOR,
     });
     return res.data;

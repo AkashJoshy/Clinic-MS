@@ -1,5 +1,6 @@
 import type {
   CreateWalletTopUpOrderParams,
+  GetWalletTransactionsParams,
   verifyPaymentMutationParams,
   WalletOwnerParams,
 } from "@/types/wallet";
@@ -51,6 +52,29 @@ export const getWalletBalance = async (walletData: WalletOwnerParams) => {
   try {
     const { id, ownerRole } = walletData;
     const res = await api.get(ENDPOINTS.COMMON.GET_WALLET_BALANCE(id), {
+      authRole: ownerRole,
+    });
+
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    throw {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchWalletTransactions = async (
+  walletData: GetWalletTransactionsParams,
+) => {
+  try {
+    const { id, ownerRole, ...params } = walletData;
+    const res = await api.get(ENDPOINTS.COMMON.GET_WALLET_TRANSACTIONS(id), {
+      params,
       authRole: ownerRole,
     });
 

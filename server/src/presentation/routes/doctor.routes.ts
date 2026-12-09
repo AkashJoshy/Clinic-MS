@@ -114,6 +114,15 @@ router.get(
 );
 
 router.get(
+  DOCTOR_ENDPOINTS["SUBSCRIPTION"]["HISTORY"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await doctorSubscriptionController.getSubscriptionHistory(req, res, next);
+  },
+);
+
+router.get(
   DOCTOR_ENDPOINTS["SUBSCRIPTION"]["CREATE_ONE"],
   authenticateUser,
   authorizeUser,

@@ -1,10 +1,26 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/store";
-import { fetchWallet } from "@/services/shared.service";
+import {
+  fetchWallet,
+  fetchWalletTransactions,
+} from "@/services/shared.service";
 import { INITIAL_STATS } from "@/components/shared/wallet/mock-data";
-import type { Wallet, WalletStats, WalletTransaction } from "@/types/wallet";
+import type { BaseApiResponse } from "@/types/common";
+import type {
+  GetWalletTransactionsParams,
+  Wallet,
+  WalletStats,
+  WalletTransaction,
+  WalletTransactionsPaginatedResponse,
+  WalletTransactionStatus,
+  WalletTransactionType,
+} from "@/types/wallet";
+
+const TRANSACTIONS_PER_PAGE = 10;
+const SEARCH_DEBOUNCE_MS = 400;
 
 const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
   const location = useLocation();
@@ -21,6 +37,16 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
 
   const [stats, setStats] = useState<WalletStats>(INITIAL_STATS);
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState<WalletTransactionType | "ALL">(
+    "ALL",
+  );
+  const [statusFilter, setStatusFilter] = useState<
+    WalletTransactionStatus | "ALL"
+  >("ALL");
+
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const [isStatementsOpen, setIsStatementsOpen] = useState(false);
@@ -29,6 +55,13 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
   const [selectedTxn, setSelectedTxn] = useState<WalletTransaction | null>(
     null,
   );
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   const loadWallet = useCallback(async () => {
     if (!userId) return;
@@ -40,9 +73,8 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
 
     if (data.data) {
       setWallet(data.data.wallet);
-      setTransactions(data.data.walletTransactions);
     }
-  }, [userId]);
+  }, [userId, roleOverride]);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +92,6 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
 
         if (data.data) {
           setWallet(data.data.wallet);
-          setTransactions(data.data.walletTransactions);
         }
       } catch (error: unknown) {
         if (cancelled) return;
@@ -77,7 +108,72 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, roleOverride]);
+
+  const transactionQueryParams = useMemo<GetWalletTransactionsParams | null>(
+    () =>
+      userId
+        ? {
+            id: userId,
+            ownerRole: roleOverride,
+            page: currentPage,
+            limit: TRANSACTIONS_PER_PAGE,
+            type: typeFilter,
+            status: statusFilter,
+            search: debouncedSearch || undefined,
+          }
+        : null,
+    [
+      userId,
+      roleOverride,
+      currentPage,
+      typeFilter,
+      statusFilter,
+      debouncedSearch,
+    ],
+  );
+
+  const {
+    data: transactionsResponse,
+    isLoading: isTransactionsLoading,
+    refetch: refetchTransactions,
+  } = useQuery<BaseApiResponse<WalletTransactionsPaginatedResponse>>({
+    queryKey: ["wallet-transactions", transactionQueryParams],
+    queryFn: () => fetchWalletTransactions(transactionQueryParams!),
+    enabled: Boolean(transactionQueryParams),
+    placeholderData: (previousData) => previousData,
+  });
+
+  useEffect(() => {
+    if (transactionsResponse?.data?.data) {
+      setTransactions(transactionsResponse.data.data);
+    }
+  }, [transactionsResponse]);
+
+  const handlePageChange = useCallback((page: number) => {
+    setCurrentPage(page);
+  }, []);
+
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  }, []);
+
+  const handleTypeFilterChange = useCallback(
+    (type: WalletTransactionType | "ALL") => {
+      setTypeFilter(type);
+      setCurrentPage(1);
+    },
+    [],
+  );
+
+  const handleStatusFilterChange = useCallback(
+    (status: WalletTransactionStatus | "ALL") => {
+      setStatusFilter(status);
+      setCurrentPage(1);
+    },
+    [],
+  );
 
   const walletHolder = isDoctorRoute
     ? users?.doctor?.fullName
@@ -95,8 +191,10 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
         availableBalance: prev.availableBalance + amount,
         totalEarnings: prev.totalEarnings + amount,
       }));
+
+      void refetchTransactions();
     },
-    [],
+    [refetchTransactions],
   );
 
   const handleSuccessWithdraw = useCallback(
@@ -109,8 +207,10 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
         availableBalance: Math.max(0, prev.availableBalance - amount),
         totalSpent: prev.totalSpent + amount,
       }));
+
+      void refetchTransactions();
     },
-    [],
+    [refetchTransactions],
   );
 
   const handleBalanceUpdate = useCallback(
@@ -128,8 +228,10 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
         walletTransaction,
         ...previousTransactions,
       ]);
+
+      void refetchTransactions();
     },
-    [],
+    [refetchTransactions],
   );
 
   const handleDownloadReceipt = useCallback((txn: WalletTransaction) => {
@@ -149,6 +251,18 @@ const useWallet = (roleOverride: "doctor" | "patient" | "admin") => {
     setWallet,
     transactions,
     setTransactions,
+    totalTransactions: transactionsResponse?.data?.total ?? transactions.length,
+    currentPage,
+    totalPages: transactionsResponse?.data?.totalPages ?? 1,
+    isTransactionsLoading,
+    refetchTransactions,
+    handlePageChange,
+    searchQuery,
+    setSearchQuery: handleSearchChange,
+    typeFilter,
+    setTypeFilter: handleTypeFilterChange,
+    statusFilter,
+    setStatusFilter: handleStatusFilterChange,
     stats,
     setStats,
     walletHolder,

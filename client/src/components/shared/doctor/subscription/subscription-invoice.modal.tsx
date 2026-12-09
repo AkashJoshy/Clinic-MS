@@ -11,11 +11,20 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { SubscriptionInvoiceModalProps } from "@/types/doctor-subscription";
+import { useAuthStore } from "@/store";
 
 export const SubscriptionInvoiceModal: React.FC<
   SubscriptionInvoiceModalProps
 > = ({ invoice, isOpen, onClose, onDownload, isDark }) => {
+  const platformName = useAuthStore((state) => state.platform.platformName);
+
   if (!isOpen || !invoice) return null;
+
+  const displayPlatformName =
+    platformName?.trim() ||
+    import.meta.env.VITE_DEFAULT_PLATFORM_NAME?.trim() ||
+    import.meta.env.VITE_WEBSITE_NAME?.trim() ||
+    "HEALTHIXIA CARE";
 
   const issueDate = new Date(invoice.paidAt).toLocaleDateString("en-IN", {
     year: "numeric",
@@ -44,7 +53,6 @@ export const SubscriptionInvoiceModal: React.FC<
   const headerBg = isDark ? "bg-[#09101a]" : "bg-slate-50";
   const subtleBg = isDark ? "bg-white/[0.02]" : "bg-slate-50";
   const tableHeaderBg = isDark ? "bg-white/5" : "bg-slate-100";
-  const tableDivider = isDark ? "divide-white/5" : "divide-slate-100";
 
   return (
     <div
@@ -56,6 +64,7 @@ export const SubscriptionInvoiceModal: React.FC<
       <div
         role="dialog"
         aria-modal="true"
+        aria-labelledby="subscription-receipt-title"
         className={`flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border ${borderClass} ${modalBg} shadow-2xl`}
       >
         {/* Header */}
@@ -66,14 +75,19 @@ export const SubscriptionInvoiceModal: React.FC<
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary">
               <ShieldCheck size={16} />
             </span>
-            <h3 className={`text-sm font-bold ${textPrimary}`}>
-              Official Tax Invoice Receipt
+
+            <h3
+              id="subscription-receipt-title"
+              className={`text-sm font-bold ${textPrimary}`}
+            >
+              Subscription Payment Receipt
             </h3>
           </div>
 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close receipt"
             className={`cursor-pointer rounded-lg p-1.5 transition-colors ${
               isDark
                 ? "text-gray-400 hover:bg-white/10 hover:text-white"
@@ -84,69 +98,73 @@ export const SubscriptionInvoiceModal: React.FC<
           </button>
         </div>
 
-        {/* Invoice Content */}
         <div
-          className={`flex-1 space-y-6 overflow-y-auto p-6 text-xs ${textSecondary}`}
+          className={`flex-1 scrollbar-none custom-scrollbar scrollbar-dark space-y-6 overflow-y-auto p-6 text-xs ${textSecondary}`}
         >
-          {/* Company Details */}
+          {/* Platform and Receipt Details */}
           <div
             className={`flex flex-col gap-4 border-b ${borderClass} pb-6 sm:flex-row sm:items-start sm:justify-between`}
           >
             <div>
               <div className={`flex items-center gap-2 ${textPrimary}`}>
                 <Building2 size={20} className="text-primary" />
+
                 <span className="text-lg font-bold tracking-tight">
-                  ClinicMS Healthcare Cloud
+                  {displayPlatformName}
                 </span>
               </div>
 
               <p className={`mt-1 ${textSecondary}`}>
-                Cloud Healthcare Software & Clinical Solutions Ltd.
-              </p>
-              <p className={textSecondary}>
-                GSTIN: 29AAAAA0000A1Z5 | Support: billing@clinicms.com
+                Healthcare Management & Appointment Platform
               </p>
             </div>
 
             <div className="space-y-1 text-left sm:text-right">
-              <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-bold text-emerald-500">
-                TAX INVOICE - PAID
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-bold text-emerald-500">
+                <CheckCircle2 size={12} />
+                PAID
               </span>
 
-              <p className={`font-mono text-sm font-bold ${textPrimary}`}>
-                {invoice.invoiceNumber}
+              <p className={`text-[11px] font-medium ${textPrimary}`}>
+                Subscription Payment
               </p>
+
               <p className={`text-[11px] ${textSecondary}`}>
-                Issued on {issueDate}
+                Paid on {issueDate}
               </p>
             </div>
           </div>
 
           {/* Customer and Payment Details */}
           <div
-            className={`grid grid-cols-1 gap-4 rounded-xl border ${isDark ? "border-white/5" : "border-slate-200"} ${subtleBg} p-4 sm:grid-cols-2`}
+            className={`grid grid-cols-1 gap-4 rounded-xl border ${
+              isDark ? "border-white/5" : "border-slate-200"
+            } ${subtleBg} p-4 sm:grid-cols-2`}
           >
+            {/* Customer Details */}
             <div>
               <p
                 className={`text-[11px] font-bold uppercase tracking-wider ${textSecondary}`}
               >
-                Billed To (Doctor / Clinic)
+                Billed To
               </p>
 
-              <p className={`mt-1 text-sm font-bold ${textPrimary}`}>
-                {invoice.customerName || "Dr. Alexander Wright, MD"}
-              </p>
-              <p className={textSecondary}>
-                {invoice.clinicName || "Apex Specialty Clinic"}
-              </p>
-              <p className={`font-mono text-[11px] ${textSecondary}`}>
-                Doctor GSTIN: {invoice.clinicGstin || "29AABCU9603R1ZM"}
-              </p>
-              <p className={textSecondary}>
-                {invoice.customerEmail || "alexander.wright@medicare.com"}
-              </p>
+              {invoice.customerName && (
+                <p className={`mt-1 text-sm font-bold ${textPrimary}`}>
+                  {invoice.customerName}
+                </p>
+              )}
+
+              {invoice.clinicName && (
+                <p className={textSecondary}>{invoice.clinicName}</p>
+              )}
+
+              {invoice.customerEmail && (
+                <p className={textSecondary}>{invoice.customerEmail}</p>
+              )}
             </div>
 
+            {/* Payment Details */}
             <div className="space-y-1 sm:text-right">
               <p
                 className={`text-[11px] font-bold uppercase tracking-wider ${textSecondary}`}
@@ -161,12 +179,14 @@ export const SubscriptionInvoiceModal: React.FC<
                 <span>{invoice.paymentMethod}</span>
               </p>
 
-              <p
-                className={`flex items-center gap-1 font-mono text-[11px] ${textSecondary} sm:justify-end`}
-              >
-                <Hash size={12} />
-                <span>Txn: {invoice.transactionId}</span>
-              </p>
+              {invoice.transactionId && (
+                <p
+                  className={`flex items-center gap-1 font-mono text-[11px] ${textSecondary} sm:justify-end`}
+                >
+                  <Hash size={12} />
+                  <span>Txn: {invoice.transactionId}</span>
+                </p>
+              )}
 
               <p
                 className={`flex items-center gap-1 text-[11px] ${textSecondary} sm:justify-end`}
@@ -179,28 +199,24 @@ export const SubscriptionInvoiceModal: React.FC<
             </div>
           </div>
 
-          {/* Invoice Table */}
+          {/* Subscription Details */}
           <div className={`overflow-hidden rounded-xl border ${borderClass}`}>
             <table className="w-full text-left">
               <thead>
                 <tr
                   className={`border-b ${borderClass} ${tableHeaderBg} text-[11px] font-semibold ${textSecondary}`}
                 >
-                  <th className="px-3 py-2.5">Description</th>
-                  <th className="px-3 py-2.5">Period</th>
-                  <th className="px-3 py-2.5 text-right">Base Amount</th>
+                  <th className="px-3 py-2.5">Subscription Plan</th>
+                  <th className="px-3 py-2.5">Billing Cycle</th>
+                  <th className="px-3 py-2.5 text-right">Amount Paid</th>
                 </tr>
               </thead>
 
-              <tbody className={tableDivider}>
+              <tbody>
                 <tr>
                   <td className="px-3 py-3">
                     <p className={`font-semibold ${textPrimary}`}>
                       {invoice.planName}
-                    </p>
-                    <p className={`text-[11px] ${textSecondary}`}>
-                      Cloud clinical management suite, AI Rx scribing &
-                      telehealth
                     </p>
                   </td>
 
@@ -212,35 +228,20 @@ export const SubscriptionInvoiceModal: React.FC<
                     className={`px-3 py-3 text-right font-mono ${textPrimary}`}
                   >
                     {invoice.currency}
-                    {invoice.amount.toLocaleString("en-IN")}
+                    {invoice.totalAmount.toLocaleString("en-IN")}
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          {/* Amount Summary */}
+          {/* Payment Summary */}
           <div className="flex flex-col items-end gap-1.5 pt-2 font-mono">
-            <div className={`flex w-64 justify-between ${textSecondary}`}>
-              <span>Subtotal:</span>
-              <span>
-                {invoice.currency}
-                {invoice.amount.toLocaleString("en-IN")}
-              </span>
-            </div>
-
-            <div className={`flex w-64 justify-between ${textSecondary}`}>
-              <span>Integrated GST (18%):</span>
-              <span>
-                {invoice.currency}
-                {invoice.taxAmount.toLocaleString("en-IN")}
-              </span>
-            </div>
-
             <div
-              className={`flex w-64 justify-between border-t ${borderClass} pt-2 text-sm font-bold text-primary`}
+              className={`flex w-64 justify-between border-t ${borderClass} pt-2 text-sm font-bold text-[#1DC465]`}
             >
               <span>Total Paid:</span>
+
               <span>
                 {invoice.currency}
                 {invoice.totalAmount.toLocaleString("en-IN")}
@@ -251,9 +252,10 @@ export const SubscriptionInvoiceModal: React.FC<
           {/* Verification Notice */}
           <div className="flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 p-3 text-[11px] text-primary">
             <CheckCircle2 size={15} className="shrink-0" />
+
             <span>
-              This is a digitally generated tax receipt with certified 256-bit
-              signature. Valid for input tax credit (ITC).
+              This is a digitally generated payment receipt. Payment details are
+              provided for your records.
             </span>
           </div>
         </div>
@@ -272,7 +274,7 @@ export const SubscriptionInvoiceModal: React.FC<
             }`}
           >
             <Printer size={14} />
-            <span>Print Invoice</span>
+            <span>Print Receipt</span>
           </button>
 
           <div className="flex items-center gap-2">

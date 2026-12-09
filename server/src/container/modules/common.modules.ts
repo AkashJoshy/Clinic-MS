@@ -2,6 +2,7 @@ import { CreateWalletTopupOrderUseCase } from "../../application/use-cases/share
 import { ExpirePendingWalletTransactionsUseCase } from "../../application/use-cases/shared/expire-pending-wallet-transactions.usecase.ts";
 import { GetAllDepartmentsUseCase } from "../../application/use-cases/shared/get-all-departments.usecase.ts";
 import { GetPlatformDataUseCase } from "../../application/use-cases/shared/get-platform-data.usecase.ts";
+import { GetWalletTransactionsUseCase } from "../../application/use-cases/shared/get-wallet-transactions.usecase.ts";
 import { VerifyWalletTopupOrderUseCase } from "../../application/use-cases/shared/verify-wallet-topup-order.usecase.ts";
 import { DepartmentController } from "../../presentation/controllers/shared/department.controller.ts";
 import { PlatformDataController } from "../../presentation/controllers/shared/platform-data.controller.ts";
@@ -52,6 +53,12 @@ export const getPlatformDataUseCase = new GetPlatformDataUseCase(
   mongoosePlatformSettingsRepository,
 );
 
+export const getWalletTransactionsUseCase = new GetWalletTransactionsUseCase(
+  mongooseUserRepository,
+  mongooseWalletRepository,
+  mongooseWalletTransactionRepository,
+);
+
 // Controllers
 export const departmentController = new DepartmentController(
   getAllDepartmentsUseCase,
@@ -62,6 +69,7 @@ export const patientWalletController = new WalletController(
   getDoctorWalletBalanceUseCase,
   createWalletTopupOrderUseCase,
   verifyWalletTopupOrderUseCase,
+  getWalletTransactionsUseCase,
 );
 
 export const doctorWalletController = new WalletController(
@@ -69,6 +77,7 @@ export const doctorWalletController = new WalletController(
   getDoctorWalletBalanceUseCase,
   createWalletTopupOrderUseCase,
   verifyWalletTopupOrderUseCase,
+  getWalletTransactionsUseCase,
 );
 
 export const platformDataController = new PlatformDataController(

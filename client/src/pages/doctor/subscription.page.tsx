@@ -33,6 +33,11 @@ const DoctorSubscriptionPage = (roleOverride: {
     subscription,
     history,
     totalHistoryCount,
+    currentPage,
+    totalPages,
+    isHistoryLoading,
+    refetchHistory,
+    handlePageChange,
     plans,
     billingCycle,
     setBillingCycle,
@@ -66,6 +71,9 @@ const DoctorSubscriptionPage = (roleOverride: {
     currentPlanName,
   } = useDoctorSubscription("doctor");
 
+  console.log(`History: `)
+  console.log(history)
+
   const user = useAuthStore((state) => state.users.doctor);
   const isDark = user?.theme === "DARK";
   const doctor = useAuthStore((state) => state.doctor);
@@ -84,6 +92,7 @@ const DoctorSubscriptionPage = (roleOverride: {
         const res = data.data;
 
         if (res) setSubscription(res);
+        refetchHistory();
 
         setIsWalletPaymentModalOpen(false);
         handleCloseUpgradeModal();
@@ -116,6 +125,7 @@ const DoctorSubscriptionPage = (roleOverride: {
       const res = data?.data;
 
       if (res) setSubscription(res);
+      refetchHistory();
 
       handleCloseUpgradeModal();
 
@@ -175,7 +185,7 @@ const DoctorSubscriptionPage = (roleOverride: {
 
   return (
     <div
-      className={`min-h-full space-y-7 rounded-2xl border p-4 shadow-2xs sm:p-6 lg:p-8 ${
+      className={`min-h-full space-y-7 rounded border p-4 shadow-2xs sm:p-6 lg:p-8 ${
         isDark
           ? "border-white/10 bg-white/[0.02]"
           : "border-slate-200 bg-white"
@@ -227,6 +237,10 @@ const DoctorSubscriptionPage = (roleOverride: {
         onViewInvoice={handleOpenInvoiceModal}
         onDownloadInvoice={handleDownloadInvoice}
         isDark={isDark}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+        isLoading={isHistoryLoading}
       />
 
       <SubscriptionInvoiceModal

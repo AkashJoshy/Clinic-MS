@@ -19,6 +19,7 @@ export const COMMON_ENDPOINTS = {
     BASE: WALLET_BASE,
     FETCH_ONE: `${WALLET_BASE}/:ownerId`,
     FETCH_ONE_BALANCE: `${WALLET_BASE}/:ownerId/balance`,
+    FETCH_TRANSACTIONS: `${WALLET_BASE}/:ownerId/transactions`,
     TOP_UP: {
       CREATE_ORDER: `${WALLET_BASE}/top-up/orders`,
       VERIFY_ORDER: `${WALLET_BASE}/top-up/orders/verify`,

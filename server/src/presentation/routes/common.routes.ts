@@ -76,6 +76,34 @@ router.get(
   },
 );
 
+router.get(
+  COMMON_ENDPOINTS["WALLET"]["FETCH_TRANSACTIONS"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    try {
+      const role = (req.user as { role?: string } | undefined)?.role;
+      switch (role) {
+        case "ADMIN":
+          break;
+
+        case "DOCTOR":
+          await doctorWalletController.getWalletTransactions(req, res, next);
+          break;
+
+        case "PATIENT":
+          await patientWalletController.getWalletTransactions(req, res, next);
+          break;
+
+        default:
+          return res.status(403).json({ message: "Forbidden" });
+      }
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 router.post(
   COMMON_ENDPOINTS["WALLET"]["TOP_UP"]["CREATE_ORDER"],
   authenticateUser,

@@ -56,7 +56,6 @@ export type HistoryItemStatus = "PAID" | "PENDING" | "FAILED" | "REFUNDED";
 
 export interface SubscriptionHistory {
   id: string;
-  invoiceNumber: string;
   planName: string;
   billingCycle: BillingCycle;
   amount: number;
@@ -73,6 +72,23 @@ export interface SubscriptionHistory {
   customerEmail?: string;
   clinicName?: string;
   clinicGstin?: string;
+}
+
+export interface GetSubscriptionHistoryQueryParams {
+  page: number;
+  limit?: number;
+  search?: string;
+  status?: "ALL" | HistoryItemStatus;
+}
+
+export interface SubscriptionHistoryPaginatedResponse {
+  data: SubscriptionHistory[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 
 export interface AvailablePlanOption {
@@ -181,7 +197,11 @@ export interface SubscriptionHistoryTableProps {
   onResetFilters: () => void;
   onViewInvoice: (item: SubscriptionHistory) => void;
   onDownloadInvoice: (item: SubscriptionHistory) => void;
-  isDark: boolean
+  isDark: boolean;
+  currentPage?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
+  isLoading?: boolean;
 }
 
 export interface SubscriptionInvoiceModalProps {

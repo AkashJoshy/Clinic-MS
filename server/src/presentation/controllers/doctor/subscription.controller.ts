@@ -5,10 +5,19 @@ import type { IGetSubscriptionOverviewUseCase } from "../../../application/inter
 import type User from "../../../domain/entities/user.entity.ts";
 import type { IBuySubscriptionWithWalletUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-buy-subscription-with-wallet.usecase.ts";
 import type { ICancelSubscriptionUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-cancel-subscription.use-case.ts";
-import type { CancelSubscriptionDto } from "../../../application/dto/doctor-subscription.dto.ts";
+import type { CancelSubscriptionDto, SubscriptionHistoryFilterStatus } from "../../../application/dto/doctor-subscription.dto.ts";
 import type { IGetSubscriptionUpgradeOptionsUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-get-subscription-upgrade-options.usecase.ts";
 import type { ICreateSubscriptionRazorpayOrderUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-create-subscription-razorpay-order.usecase.ts";
 import type { IVerifySubscriptionRazorpayPaymentUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-verify-subscription-razorpay-payment.usecase.ts";
+import type { IGetSubscriptionHistoryUseCase } from "../../../application/interfaces/repositories/doctor/subscription/i-get-subscription-history.usecase.ts";
+
+const ALLOWED_HISTORY_STATUSES: SubscriptionHistoryFilterStatus[] = [
+  "ALL",
+  "PAID",
+  "PENDING",
+  "FAILED",
+  "REFUNDED",
+];
 
 export class SubscriptionController {
   constructor(
@@ -18,6 +27,7 @@ export class SubscriptionController {
     private readonly _getSubscriptionUpgradeOptionsUseCase: IGetSubscriptionUpgradeOptionsUseCase,
     private readonly _createSubscriptionRazorpayOrderUseCase: ICreateSubscriptionRazorpayOrderUseCase,
     private readonly _verifySubscriptionRazorpayPaymentUseCase: IVerifySubscriptionRazorpayPaymentUseCase,
+    private readonly _getSubscriptionHistoryUseCase: IGetSubscriptionHistoryUseCase,
   ) {}
 
   async getSubscriptionOverview(
@@ -169,6 +179,50 @@ export class SubscriptionController {
         success: true,
         message: RESPONSE_MESSAGE.PLAN_PURCHASED(result.planName),
         data: result.currentPlan,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getSubscriptionHistory(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) {
+    try {
+      const user = req.user as User;
+      const page = req.query.page
+        ? Math.max(1, parseInt(req.query.page as string, 10) || 1)
+        : 1;
+      const limit = req.query.limit
+        ? Math.min(50, Math.max(1, parseInt(req.query.limit as string, 10) || 5))
+        : 5;
+      const search =
+        typeof req.query.search === "string" ? req.query.search : undefined;
+      const rawStatus =
+        typeof req.query.status === "string"
+          ? (req.query.status.toUpperCase() as SubscriptionHistoryFilterStatus)
+          : "ALL";
+      const status = ALLOWED_HISTORY_STATUSES.includes(rawStatus)
+        ? rawStatus
+        : "ALL";
+
+      const result = await this._getSubscriptionHistoryUseCase.execute({
+        userId: user.id!,
+        page,
+        limit,
+        search,
+        status,
+      });
+
+      return res.status(ResponseStatusCode.OK).json({
+        success: true,
+        message: RESPONSE_MESSAGE.FETCHED.replace(
+          "Resource",
+          "Subscription history",
+        ),
+        data: result,
       });
     } catch (error) {
       next(error);

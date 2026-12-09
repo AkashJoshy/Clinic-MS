@@ -38,6 +38,13 @@ export const DoctorWalletPage = ({
     setSelectedTxn,
     stats,
     transactions,
+    totalTransactions,
+    currentPage,
+    totalPages,
+    isTransactionsLoading,
+    handlePageChange,
+    searchQuery,
+    setSearchQuery,
     wallet,
     walletHolder,
   } = useWallet(roleOverride);
@@ -72,7 +79,7 @@ export const DoctorWalletPage = ({
 
         <div className="flex h-full flex-col justify-between lg:col-span-7">
           {wallet && (
-            <WalletSummaryCards wallet={wallet} stats={stats} isDark={isDark} />
+            <WalletSummaryCards wallet={wallet} stats={stats} handlePageChange={handlePageChange} isDark={isDark} />
           )}
         </div>
       </div>
@@ -94,7 +101,17 @@ export const DoctorWalletPage = ({
         </div>
       </div>
 
-      <WalletActivity transactions={transactions} isDark={isDark} />
+      <WalletActivity
+        transactions={transactions}
+        totalTransactions={totalTransactions}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        isLoading={isTransactionsLoading}
+        isDark={isDark}
+      />
 
       <AddMoneyModal
         isOpen={isAddMoneyOpen}

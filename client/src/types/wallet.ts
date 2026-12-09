@@ -7,6 +7,25 @@ export interface WalletOwnerParams {
   id: string;
 }
 
+export interface GetWalletTransactionsParams extends WalletOwnerParams {
+  page?: number;
+  limit?: number;
+  type?: WalletTransactionType | "ALL";
+  status?: WalletTransactionStatus | "ALL";
+  source?: WalletTransactionSource | "ALL";
+  search?: string;
+}
+
+export interface WalletTransactionsPaginatedResponse {
+  data: WalletTransaction[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
 export interface AddMoneyModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -133,6 +152,14 @@ export type WalletTransaction = {
 
 export interface WalletActivityProps {
   transactions: WalletTransaction[];
+  totalTransactions?: number;
+  currentPage?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
+  searchQuery?: string;
+  onSearchChange?: (query: string) => void;
+  isLoading?: boolean;
+  isDark?: boolean;
 }
 
 export interface WalletBalanceCardProps {

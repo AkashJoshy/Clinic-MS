@@ -58,6 +58,7 @@ export const DOCTOR_ENDPOINTS = {
     BASE: SUBSCRIPTION_BASE,
     CREATE_ONE: SUBSCRIPTION_BASE,
     OVERVIEW: `${SUBSCRIPTION_BASE}/overview`,
+    HISTORY: `${SUBSCRIPTION_BASE}/history`,
     UPGRADE_OPTIONS: `${SUBSCRIPTION_BASE}/:doctorId/upgrade-options`,
     CANCEL: `${SUBSCRIPTION_BASE}/:planId/cancel`,
     BUY: {

@@ -12,7 +12,6 @@ import type {
   BillingCycle,
 } from "../../domain/types/subscription-plan.types.ts";
 import type { WalletTransactionType } from "../../domain/types/wallet-transaction.types.ts";
-import type { SafeWallet } from "../../domain/types/wallet.types.ts";
 import type { BaseSubscriptionPlanDto } from "./subscription-plan.dto.ts";
 import type { RazorpaySuccessDto, TopupOrderResponseDto } from "./wallet.dto.ts";
 
@@ -174,4 +173,45 @@ export interface ProcessSubscriptionWalletPaymentDto {
   amount: number;
   doctorWalletType: WalletTransactionType;
   adminWalletType: WalletTransactionType;
+}
+
+export type SubscriptionHistoryFilterStatus =
+  | "ALL"
+  | "PAID"
+  | "PENDING"
+  | "FAILED"
+  | "REFUNDED";
+
+export interface GetDoctorSubscriptionHistoryQueryDto {
+  userId: string;
+  page: number;
+  limit?: number | undefined;
+  search?: string | undefined;
+  status?: SubscriptionHistoryFilterStatus | undefined;
+}
+
+export interface DoctorSubscriptionHistoryItemDto {
+  id: string;
+  planName: string;
+  billingCycle: BillingCycle;
+  amount: number;
+  taxAmount: number;
+  totalAmount: number;
+  currency: string;
+  paidAt: string;
+  periodStart: string;
+  periodEnd: string;
+  paymentMethod: string;
+  transactionId: string;
+  status: "PAID" | "PENDING" | "FAILED" | "REFUNDED";
+}
+
+export interface GetDoctorSubscriptionHistoryResponseDto {
+  data: DoctorSubscriptionHistoryItemDto[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
