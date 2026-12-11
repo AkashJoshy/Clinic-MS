@@ -102,6 +102,8 @@ export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUse
           throw new NotFoundError("Token Slot");
         }
 
+
+
         const appointment = AppointmentMapper.toDomainForRazorpay(
           appointmentNumber,
           doctorClinic,
@@ -117,6 +119,11 @@ export class CreateAppointmentOrderUseCase implements ICreateAppointmentOrderUse
           reason,
           notes,
         );
+
+        console.log(`Appointment: `)
+        console.log(appointment)
+
+        appointment.makePendingPayment()
 
         const newAppointment =
           await this._appointmentRepository.save(appointment);

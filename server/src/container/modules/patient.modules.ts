@@ -28,6 +28,7 @@ import {
   razorpayService,
   paymentSummaryService,
   paymentCreationService,
+  appointmentListService,
 } from "../index.ts";
 import { GetDoctorWalletBalanceUseCase } from "../../application/use-cases/doctor/wallet-management/get-wallet-balance.usecase.ts";
 import { GetDoctorBasicBookingInfoUseCase } from "../../application/use-cases/patient/doctors/get-doctor-basic-booking-info.usecase.ts";
@@ -171,8 +172,8 @@ const verifyAppointmentPaymentUseCase = new VerifyAppointmentPaymentUseCase(
 const getPatientAppointmentsUseCase = new GetPatientAppointmentsUseCase(
   mongoosePatientRepository,
   mongooseDoctorRepository,
-  mongooseClinicRepository,
   mongooseAppointmentRepository,
+  appointmentListService
 );
 
 const getPatientAppointmentUseCase = new GetPatientAppointmentUseCase(

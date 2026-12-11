@@ -73,14 +73,15 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
       );
     }
 
+    const doctorClinic = await this._doctorClinicRepository.findById(
+      doctorClinicId!,
+    );
+
+    if (!doctorClinic || !doctorClinic.clinicId) {
+      throw new NotFoundError("Doctor Clinic");
+    }
+
     if (!appointment && doctorClinicId && patientId && date) {
-      const doctorClinic =
-        await this._doctorClinicRepository.findById(doctorClinicId);
-
-      if (!doctorClinic || !doctorClinic.clinicId) {
-        throw new NotFoundError("Doctor Clinic");
-      }
-
       const parsedTokenNumber = Number(tokenNumber) || 0;
       const doctorClinicToken =
         await this._doctorClinicTokenRepository.findByDoctorClinicAndDate(
@@ -118,6 +119,7 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
       );
     }
 
+    //
     if (!appointment || !appointment.id) {
       throw new NotFoundError("Appointment");
     }
@@ -131,7 +133,13 @@ export class VerifyAppointmentPaymentUseCase implements IVerifyAppointmentPaymen
     }
 
     if (status === "SUCCESS") {
+      console.log(`Appointment in the verify-order: `);
+      console.log(appointment);
+
       appointment.confirm(razorpay_payment_id);
+
+      const isAutoComfirm = doctorClinic.slotRules.autoConfirmBookings;
+      appointment.confirmPendingPayment(isAutoComfirm);
 
       const updatedAppointment =
         await this._appointmentRepository.findByIdAndUpdate(appointment.id, {

@@ -43,6 +43,7 @@ import { DoctorBasicBookingInfoService } from "../application/services/doctor/do
 import { PaymentRepository } from "../infrastructure/repositories/payment.repository.ts";
 import { PaymentCreationService } from "../application/services/payment/payment-creation.service.ts";
 import { PaymentSummaryService } from "../application/services/payment/payment-summary.service.ts";
+import { AppointmentListService } from "../application/services/shared/appointment/appointment-list.service.ts";
 
 // DB Repo's
 export const mongooseUserRepository = new UserRepository();
@@ -152,3 +153,9 @@ export const paymentCreationService = new PaymentCreationService(
 );
 
 export const paymentSummaryService = new PaymentSummaryService()
+
+export const appointmentListService = new AppointmentListService(
+  mongoosePatientRepository,
+  mongooseDoctorRepository,
+  mongooseClinicRepository
+)

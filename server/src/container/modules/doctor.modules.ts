@@ -1,5 +1,11 @@
 import { UpdateScheduleUseCase } from "../../application/use-cases/doctor/schedule/update-schedule.usecase.ts";
 import { DoctorScheduleController } from "../../presentation/controllers/doctor/schedule.controller.ts";
+import { GetDoctorAppointmentsUseCase } from "../../application/use-cases/doctor/appointment/get-doctor-appointments.usecase.ts";
+import { GetDoctorAppointmentUseCase } from "../../application/use-cases/doctor/appointment/get-doctor-appointment.usecase.ts";
+import { ConfirmDoctorAppointmentUseCase } from "../../application/use-cases/doctor/appointment/confirm-doctor-appointment.usecase.ts";
+import { RejectDoctorAppointmentUseCase } from "../../application/use-cases/doctor/appointment/reject-doctor-appointment.usecase.ts";
+import { CancelDoctorAppointmentUseCase } from "../../application/use-cases/doctor/appointment/cancel-doctor-appointment.usecase.ts";
+import { DoctorAppointmentController } from "../../presentation/controllers/doctor/appointment.controller.ts";
 import { GetDoctorDetailsContextService } from "../../application/services/doctor/get-doctor-details-context.service.ts";
 import { UpdateAddressService } from "../../application/services/shared/address/update-address.service.ts";
 import { UpdateClinicService } from "../../application/services/clinic/update-clinic.service.ts";
@@ -45,6 +51,9 @@ import {
   razorpayService,
   mongoosePaymentRepository,
   paymentCreationService,
+  mongooseAppointmentRepository,
+  mongoosePatientRepository,
+  mongooseDoctorClinicTokenSlotRepository,
 } from "../index.ts";
 import { UpdateReapplicationDetailsUseCase } from "../../application/use-cases/doctor/reapplication/update-doctor-reapplication.use-case.ts";
 import { GetSubscriptionOverview } from "../../application/use-cases/doctor/subscription/get-subscription-overview.usecase.ts";
@@ -328,6 +337,48 @@ export const updateScheduleUseCase = new UpdateScheduleUseCase(
   mongooseClinicRepository,
 );
 
+export const getDoctorAppointmentsUseCase = new GetDoctorAppointmentsUseCase(
+  mongooseDoctorRepository,
+  mongoosePatientRepository,
+  mongooseClinicRepository,
+  mongooseAppointmentRepository,
+);
+
+export const getDoctorAppointmentUseCase = new GetDoctorAppointmentUseCase(
+  mongooseAppointmentRepository,
+  mongooseDoctorRepository,
+  mongoosePatientRepository,
+  mongooseClinicRepository,
+  mongooseDoctorClinicTokenSlotRepository,
+);
+
+export const confirmDoctorAppointmentUseCase =
+  new ConfirmDoctorAppointmentUseCase(
+    mongooseAppointmentRepository,
+    mongooseDoctorRepository,
+    mongoosePatientRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicTokenSlotRepository,
+  );
+
+export const rejectDoctorAppointmentUseCase =
+  new RejectDoctorAppointmentUseCase(
+    mongooseAppointmentRepository,
+    mongooseDoctorRepository,
+    mongoosePatientRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicTokenSlotRepository,
+  );
+
+export const cancelDoctorAppointmentUseCase =
+  new CancelDoctorAppointmentUseCase(
+    mongooseAppointmentRepository,
+    mongooseDoctorRepository,
+    mongoosePatientRepository,
+    mongooseClinicRepository,
+    mongooseDoctorClinicTokenSlotRepository,
+  );
+
 // Controllers
 export const doctorController = new DoctorController(
   doctorProfileUseCase,
@@ -375,4 +426,12 @@ export const doctorSettingsController = new DoctorSettingsController(
 
 export const doctorScheduleController = new DoctorScheduleController(
   updateScheduleUseCase,
+);
+
+export const doctorAppointmentController = new DoctorAppointmentController(
+  getDoctorAppointmentsUseCase,
+  getDoctorAppointmentUseCase,
+  confirmDoctorAppointmentUseCase,
+  rejectDoctorAppointmentUseCase,
+  cancelDoctorAppointmentUseCase,
 );

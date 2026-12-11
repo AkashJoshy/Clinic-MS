@@ -116,7 +116,7 @@ const DoctorClinicDetails: React.FC<ThemeProps> = ({ isDark }) => {
       clinicId: details.clinic.id,
       consultationFee: details.consultationFee,
       timeZone: details.timeZone,
-      type: details.type,
+      mode: details.mode,
       isActive: details.isActive,
     });
 
@@ -142,14 +142,14 @@ const DoctorClinicDetails: React.FC<ThemeProps> = ({ isDark }) => {
       clinicId: currentClinic.clinic?.id,
       consultationFee: currentClinic.consultationFee,
       timeZone: currentClinic.timeZone,
-      type: currentClinic.type,
+      type: currentClinic.mode,
       isActive: currentClinic.isActive,
     };
 
     const hasChanges =
       currentData.consultationFee !== data.consultationFee ||
       currentData.timeZone !== data.timeZone ||
-      currentData.type !== data.type ||
+      currentData.type !== data.mode ||
       currentData.isActive !== data.isActive;
 
     if (!hasChanges) {
@@ -191,7 +191,7 @@ const DoctorClinicDetails: React.FC<ThemeProps> = ({ isDark }) => {
         const isEditing = editingClinicId === details.id;
 
         const consultationTypeIcon =
-          details.type === "ONLINE" ? Video : Building2;
+          details.mode === "ONLINE" ? Video : Building2;
 
         return (
           <div
@@ -303,7 +303,7 @@ const DoctorClinicDetails: React.FC<ThemeProps> = ({ isDark }) => {
                 id: details.id!,
                 isActive: details.isActive,
                 timeZone: details.timeZone,
-                type: details.type,
+                mode: details.mode,
                 userId: user?.id!,
               }}
               isEditing={isEditing}

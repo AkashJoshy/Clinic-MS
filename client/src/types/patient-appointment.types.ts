@@ -10,7 +10,9 @@ export type AppointmentStatus =
   | "COMPLETED"
   | "CANCELLED"
   | "NO_SHOW"
-  | "EXPIRED";
+  | "EXPIRED"
+  | "PENDING_PAYMENT"
+  | "PENDING_CONFIRMATION";
 
 export type AppointmentPaymentStatus =
   | "PENDING"
@@ -73,6 +75,10 @@ export interface AppointmentJoinMeetCardProps {
   };
 }
 
+export interface AppointmentJoinMeetCardComponentProps extends AppointmentJoinMeetCardProps {
+  isDark: boolean;
+}
+
 export interface AppointmentActivityLogProps {
   appointment: PatientAppointmentDetails;
 }
@@ -107,6 +113,7 @@ export interface AppointmentCardProps {
   appointment: PatientAppointmentDetails;
   index?: number;
 }
+
 
 export interface AppointmentRoadmapProps {
   appointment: PatientAppointmentDetails;

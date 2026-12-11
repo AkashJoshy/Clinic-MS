@@ -95,7 +95,7 @@ export interface VerifyAppointmentPaymentDto {
 export interface VerifyAppointmentPaymentResponseDto {
   appointmentId: string | null;
   tokenNumber: number | string;
-  status: "CONFIRMED" | "FAILED";
+  status: AppointmentStatus
   paymentId: string;
   orderId: string;
 }
@@ -169,4 +169,73 @@ export interface PatientAppointmentDetailsResponseDto
   patientGender?: string | undefined;
   patientRelation?: string | undefined;
   slotHeldUntil?: Date | null | undefined;
+}
+
+export type DoctorAppointmentFilterStatus =
+  | "ALL"
+  | "CONFIRMED"
+  | "PENDING"
+  | "COMPLETED"
+  | "CANCELLED"
+  | "EXPIRED"
+  | "NO_SHOW";
+
+export interface GetDoctorAppointmentsQueryDto {
+  userId: string;
+  page: number;
+  limit?: number | undefined;
+  search?: string | undefined;
+  status?: DoctorAppointmentFilterStatus | undefined;
+}
+
+export interface DoctorAppointmentDto {
+  id: string | null;
+  appointmentNumber: string;
+  patientId: BasePatient["id"];
+  doctorId: SafeDoctor["id"];
+  clinicId: SafeClinic["id"];
+  doctorClinicId: SafeDoctorClinic["id"];
+  doctorClinicTokenId: string | null;
+  doctorClinicTokenSlotId: string | null;
+  tokenNumber: number;
+  date: string;
+  mode: ServiceMode;
+  consultationFee: number;
+  currency: string;
+  status: AppointmentStatus;
+  paymentStatus: AppointmentPaymentStatus;
+  paymentSource: AppointmentPaymentSource;
+  orderId: string | null;
+  paymentId: string | null;
+  reason: string | null;
+  notes: string | null;
+  cancelledAt: Date | null;
+  cancellationReason: string | null;
+  completedAt: Date | null;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+  patientName?: string | undefined;
+  patientNumber?: string | undefined;
+  patientProfilePicture?: string | undefined;
+  patientGender?: string | undefined;
+  patientRelation?: string | undefined;
+  clinicName?: string | undefined;
+}
+
+export type DoctorAppointmentResponseDto =
+  PaginatedResponseDto<DoctorAppointmentDto> & {
+    statusCounts: {
+      all: number;
+      confirmed: number;
+      pending: number;
+      completed: number;
+      cancelled: number;
+      expired: number;
+    };
+  };
+
+  export interface AppointmentListOptionsDto {
+  includePatients?: boolean;
+  includeDoctors?: boolean;
+  includeClinics?: boolean;
 }

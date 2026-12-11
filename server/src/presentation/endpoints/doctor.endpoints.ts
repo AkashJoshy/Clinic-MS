@@ -11,6 +11,7 @@ const SUBSCRIPTION_PURCHASE_BASE = `${SUBSCRIPTION_BASE}/purchase`;
 const KYC_BASE = "/kyc";
 const SETTINGS_BASE = "/doctor-settings";
 const SCHEDULE_BASE = "/schedule";
+const APPOINTMENTS_BASE = "/appointments";
 
 
 export const DOCTOR_ENDPOINTS = {
@@ -93,5 +94,13 @@ export const DOCTOR_ENDPOINTS = {
   SCHEDULE: {
     BASE: SCHEDULE_BASE,
     UPDATE: SCHEDULE_BASE,
-  }
+  },
+  APPOINTMENTS: {
+    BASE: APPOINTMENTS_BASE,
+    FETCH_ALL: APPOINTMENTS_BASE,
+    FETCH_ONE: `${APPOINTMENTS_BASE}/:appointmentId`,
+    CONFIRM: `${APPOINTMENTS_BASE}/:appointmentId/confirm`,
+    REJECT: `${APPOINTMENTS_BASE}/:appointmentId/reject`,
+    CANCEL: `${APPOINTMENTS_BASE}/:appointmentId/cancel`,
+  },
 };

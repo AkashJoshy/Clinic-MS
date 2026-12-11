@@ -74,7 +74,6 @@ export const BookAppointmentPage = () => {
           />
         </header>
 
-        {/* Booking Content */}
         {bookingConfirmation && selectedDoctor ? (
           <BookingConfirmationView
             confirmation={bookingConfirmation}
@@ -85,7 +84,6 @@ export const BookAppointmentPage = () => {
           />
         ) : (
           <div className="grid grid-cols-1 items-start gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-7 xl:gap-8">
-            {/* Left: Booking Steps */}
             <section className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-7 xl:col-span-8">
               <DoctorSelectionStep
                 doctors={availableDoctors}

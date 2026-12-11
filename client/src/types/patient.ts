@@ -435,7 +435,7 @@ export interface AppointmentConfirmationData {
   mode: ServiceMode;
   fee: number;
   paymentId: string;
-  status: "CONFIRMED";
+  status: AppointmentStatus
   bookingTime: string;
 }
 

@@ -123,5 +123,14 @@ export const ENDPOINTS = {
     CONFIRM_SLOTS: (doctorClinicId: string) =>
       `/doctor/clinics/${doctorClinicId}/slots/confirm`,
     UPDATE_SCHEDULE: `/doctor/schedule`,
+    APPOINTMENTS: `/doctor/appointments`,
+    APPOINTMENT_DETAILS: (appointmentId: string) =>
+      `/doctor/appointments/${appointmentId}`,
+    CONFIRM_APPOINTMENT: (appointmentId: string) =>
+      `/doctor/appointments/${appointmentId}/confirm`,
+    REJECT_APPOINTMENT: (appointmentId: string) =>
+      `/doctor/appointments/${appointmentId}/reject`,
+    CANCEL_APPOINTMENT: (appointmentId: string) =>
+      `/doctor/appointments/${appointmentId}/cancel`,
   },
 };

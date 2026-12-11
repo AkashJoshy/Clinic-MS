@@ -142,7 +142,7 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
               {React.createElement(consultationTypeIcon, {
                 size: 12,
               })}
-              Consultation type
+              Consultation Mode
             </span>
           </label>
 
@@ -151,22 +151,22 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
               <select
                 className={fieldClasses}
                 style={primaryStyle}
-                {...register("type")}
+                {...register("mode")}
               >
                 <option value="ONLINE">Online</option>
                 <option value="OFFLINE">Offline</option>
                 <option value="BOTH">Both</option>
               </select>
 
-              {errors.type && (
+              {errors.mode && (
                 <p className="mt-2 text-[11px] text-red-500">
-                  {errors.type.message}
+                  {errors.mode.message}
                 </p>
               )}
             </>
           ) : (
             <p className={cn(valueClasses, "capitalize")}>
-              {details.type.toLowerCase()}
+              {details.mode}
             </p>
           )}
         </div>

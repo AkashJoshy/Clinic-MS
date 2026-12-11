@@ -14,6 +14,8 @@ export interface IDoctorClinicTokenSlotRepository
   
   findHeldSlotsByPatient(patientId: string): Promise<DoctorClinicTokenSlot[]>;
   
+  isPatientLimit(patientId: string): Promise<boolean>
+
   holdSlot(
     doctorClinicTokenId: string,
     tokenNumber: number,

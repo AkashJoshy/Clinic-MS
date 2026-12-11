@@ -63,7 +63,7 @@ export class DoctorDetailsMapper {
         const clinicAddress = doctorClinic?.clinicAddress
         return {
           id: doctorClinic.id,
-          type: doctorClinic.type,
+          mode: doctorClinic.mode,
           consultationFee: doctorClinic.consultationFee,
           weeklySchedule: doctorClinic.weeklySchedule,
           exceptions: doctorClinic.exceptions,

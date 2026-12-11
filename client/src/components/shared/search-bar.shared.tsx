@@ -10,13 +10,17 @@ const SearchBar = ({
   placeholder = "Search...",
   ariaLabel = "Search",
   className,
+  isDark = false,
 }: SearchBarProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <div className={cn("relative w-full", className)}>
       <Search
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+        className={cn(
+          "absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
+          isDark ? "text-slate-400" : "text-gray-400",
+        )}
         size={17}
       />
       <input
@@ -26,13 +30,12 @@ const SearchBar = ({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="
-          w-full h-11 pl-10 pr-10 rounded-lg border border-gray-200
-          bg-white text-sm text-gray-900 placeholder:text-gray-400
-          outline-none transition-all duration-200
-          focus:border-primary focus:ring-2 focus:ring-primary/15
-          font-sans
-        "
+        className={cn(
+          "w-full h-11 pl-10 pr-10 rounded-lg border text-sm outline-none transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/15 font-sans",
+          isDark
+            ? "border-white/10 bg-white/[0.03] text-white placeholder:text-slate-400"
+            : "border-gray-200 bg-white text-gray-900 placeholder:text-gray-400",
+        )}
       />
       {value && (
         <motion.button
@@ -46,7 +49,12 @@ const SearchBar = ({
             inputRef.current?.focus();
           }}
           aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+          className={cn(
+            "absolute right-3 top-1/2 -translate-y-1/2 transition-colors cursor-pointer",
+            isDark
+              ? "text-slate-400 hover:text-white"
+              : "text-gray-400 hover:text-gray-600",
+          )}
         >
           <X size={16} />
         </motion.button>

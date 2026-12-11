@@ -25,6 +25,7 @@ import {
   doctorScheduleController,
   doctorSettingsController,
   doctorSubscriptionController,
+  doctorAppointmentController,
 } from "../../container/modules/doctor.modules.ts";
 import {
   aadhaarDetailsSchema,
@@ -35,6 +36,7 @@ import {
 } from "../schemas/doctor/kyc.schema.ts";
 import { personalDetailsSchema } from "../schemas/doctor/personal-details.schema.ts";
 import { updateDoctorSettingsSchema } from "../schemas/doctor/update-doctor-settings.schema.ts";
+import { appointmentReasonSchema } from "../schemas/doctor/appointment-action.schema.ts";
 
 const router = Router();
 
@@ -303,6 +305,53 @@ router.put(
   authorizeUser,
   async (req, res, next) => {
     await doctorScheduleController.updateSchedule(req, res, next);
+  },
+);
+
+router.get(
+  DOCTOR_ENDPOINTS["APPOINTMENTS"]["FETCH_ALL"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await doctorAppointmentController.getAll(req, res, next);
+  },
+);
+
+router.get(
+  DOCTOR_ENDPOINTS["APPOINTMENTS"]["FETCH_ONE"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await doctorAppointmentController.getOne(req, res, next);
+  },
+);
+
+router.patch(
+  DOCTOR_ENDPOINTS["APPOINTMENTS"]["CONFIRM"],
+  authenticateUser,
+  authorizeUser,
+  async (req, res, next) => {
+    await doctorAppointmentController.confirm(req, res, next);
+  },
+);
+
+router.patch(
+  DOCTOR_ENDPOINTS["APPOINTMENTS"]["REJECT"],
+  authenticateUser,
+  authorizeUser,
+  validate(appointmentReasonSchema),
+  async (req, res, next) => {
+    await doctorAppointmentController.reject(req, res, next);
+  },
+);
+
+router.patch(
+  DOCTOR_ENDPOINTS["APPOINTMENTS"]["CANCEL"],
+  authenticateUser,
+  authorizeUser,
+  validate(appointmentReasonSchema),
+  async (req, res, next) => {
+    await doctorAppointmentController.cancel(req, res, next);
   },
 );
 

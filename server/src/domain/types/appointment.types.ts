@@ -6,7 +6,9 @@ export type AppointmentStatus =
   | "COMPLETED"
   | "CANCELLED"
   | "NO_SHOW"
-  | "EXPIRED";
+  | "EXPIRED"
+  | "PENDING_PAYMENT"
+  | "PENDING_CONFIRMATION";
 
 export type AppointmentPaymentStatus =
   | "PENDING"

@@ -1,41 +1,50 @@
 import type {
   GetPatientAppointmentsQueryDto,
-  PatientAppointmentDto,
   PatientAppointmentResponseDto,
 } from "../../../dto/appointment.dto.ts";
 import type { IGetPatientAppointmentsUseCase } from "../../../interfaces/repositories/patient/appointment/i-get-patient-appointments.usecase.ts";
 import type { IAppointmentRepository } from "../../../../domain/repositories/i-appointment.repository.ts";
 import type { IPatientRepository } from "../../../../domain/repositories/i-patient.repository.ts";
 import type { IDoctorRepository } from "../../../../domain/repositories/i-doctor.repository.ts";
-import type { IClinicRepository } from "../../../../domain/repositories/i-clinic.repository.ts";
 import { BadRequestError } from "../../../../domain/errors/bad-request.error.ts";
-import { Appointment } from "../../../../domain/entities/appointment.entity.ts";
-import { AppointmentMapper } from "../../../mappers/patient/appointment.mapper.ts";
+import type { IAppointmentListService } from "../../../interfaces/services/shared/appointment/i-appointment-list.service.ts";
 
 export class GetPatientAppointmentsUseCase implements IGetPatientAppointmentsUseCase {
   constructor(
     private readonly _patientRepository: IPatientRepository,
     private readonly _doctorRepository: IDoctorRepository,
-    private readonly _clinicRepository: IClinicRepository,
     private readonly _appointmentRepository: IAppointmentRepository,
+    private readonly _appointmentListService: IAppointmentListService,
   ) {}
 
   async execute(
     query: GetPatientAppointmentsQueryDto,
   ): Promise<PatientAppointmentResponseDto> {
-    const displayNameFilter = query.search?.trim()
+    const profiles = await this._patientRepository.findAllByUserId(
+      query.userId,
+    );
+
+    const searchTerm = query.search?.trim();
+
+    if (!profiles) {
+      throw new BadRequestError("No Patient Profiles found!");
+    }
+
+    const profileIds = profiles.filter((p) => p.id !== null).map((p) => p.id);
+
+    const displayNameFilter = searchTerm
       ? {
-          displayName: { $regex: query.search.trim(), $options: "i" },
+          displayName: { $regex: searchTerm, $options: "i" },
         }
       : {};
 
-    const matchingDoctors = query.search?.trim()
+    const matchingDoctors = searchTerm
       ? await this._doctorRepository.findByName(displayNameFilter)
       : [];
 
-    const matchingPatients = query.search?.trim()
+    const matchingPatients = searchTerm
       ? await this._patientRepository.findByName(displayNameFilter)
-      : [];
+      : profiles;
 
     const matchedPatientIds = matchingPatients?.map((p) => p.id);
 
@@ -49,47 +58,43 @@ export class GetPatientAppointmentsUseCase implements IGetPatientAppointmentsUse
       doctorId: { $in: matchedDoctorIds },
     };
 
-    console.log(patientsFilter);
-
-    const profiles = await this._patientRepository.findAllByUserId(
-      query.userId,
-    );
-
-    if (!profiles) {
-      throw new BadRequestError("No Patient Profiles found!");
-    }
-
-    const profileIds = profiles.filter((p) => p.id !== null).map((p) => p.id);
-
     const overallAppointments = await this._appointmentRepository.findByIds(
       "patientId",
       profileIds as string[],
     );
 
-    const searchOptions = query.search?.trim()
+    const searchOptions = searchTerm
       ? {
           $or: [
-            { mode: { $regex: query.search.trim(), $options: "i" } },
             {
-              appointmentNumber: { $regex: query.search.trim(), $options: "i" },
+              mode: { $regex: searchTerm, $options: "i" },
             },
-            doctorsFilter,
+            {
+              appointmentNumber: {
+                $regex: searchTerm,
+                $options: "i",
+              },
+            },
             patientsFilter,
+            doctorsFilter,
           ],
         }
       : {};
 
     const statusFilter = query.status
       ? {
-          ...(query.status === "ALL"
-            ? { ...searchOptions }
-            : { status: query.status }),
+          ...(query.status === "ALL" ? {} : { status: query.status }),
         }
       : {};
 
     const filters = {
-      ...searchOptions,
-      ...statusFilter,
+      $and: [
+        {
+          patientId: { $in: profileIds },
+        },
+        searchOptions,
+        statusFilter,
+      ],
     };
 
     const allAppointments = await this._appointmentRepository.paginate(
@@ -101,48 +106,16 @@ export class GetPatientAppointmentsUseCase implements IGetPatientAppointmentsUse
       },
     );
 
-    const patientIds = [
-      ...new Set(allAppointments.data.map((appt) => appt.patientId)),
-    ];
-
-    const doctorIds = [
-      ...new Set(allAppointments.data.map((appt) => appt.doctorId)),
-    ];
-
-    const clinicIds = [
-      ...new Set(allAppointments.data.map((appt) => appt.clinicId)),
-    ];
-
-    const [patients, doctors, clinics] = await Promise.all([
-      this._patientRepository.findByIds("id", patientIds),
-      this._doctorRepository.findByIds("id", doctorIds),
-      this._clinicRepository.findByIds("id", clinicIds),
-    ]);
-
-    const patientsMap = new Map(patients.map((item) => [item.id, item]));
-
-    const doctorsMap = new Map(doctors.map((item) => [item.id, item]));
-
-    const clinicsMap = new Map(clinics.map((item) => [item.id, item]));
-
-    const upgradedAppointments: PatientAppointmentDto[] =
-      allAppointments.data.map((appt) => {
-        const patient = patientsMap.get(appt.patientId);
-        const doctor = doctorsMap.get(appt.doctorId);
-        const clinic = clinicsMap.get(appt.clinicId);
-
-        return AppointmentMapper.toAppointmentList(
-          appt,
-          patient,
-          doctor,
-          clinic,
-        );
-      });
-
-    return AppointmentMapper.toAppointmentListResponse(
-      upgradedAppointments,
+    const response = await this._appointmentListService.execute<PatientAppointmentResponseDto>(
       allAppointments,
       overallAppointments,
+      {
+        includePatients: true,
+        includeDoctors: true,
+        includeClinics: true,
+      },
     );
+
+    return response;
   }
 }

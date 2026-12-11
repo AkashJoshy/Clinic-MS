@@ -70,6 +70,7 @@ export interface SearchBarProps {
   placeholder?: string;
   ariaLabel?: string;
   className?: string;
+  isDark?: boolean;
 }
 
 export interface FilterTabOption<T extends string> {
@@ -83,6 +84,7 @@ export interface FilterTabsProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   className?: string;
+  isDark?: boolean;
 }
 
 export interface PaymentListProps {

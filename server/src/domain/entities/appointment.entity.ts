@@ -1,3 +1,4 @@
+import { BadRequestError } from "../errors/bad-request.error.ts";
 import type {
   AppointmentPaymentStatus,
   AppointmentProps,
@@ -106,20 +107,48 @@ export class Appointment {
   }
 
   confirm(paymentId?: string | null): void {
-    if (this.status !== "PENDING") {
-      throw new Error("Only pending appointments can be confirmed");
+    const allowedStatuses: AppointmentStatus[] = ["PENDING", "PENDING_PAYMENT"];
+
+    if (!allowedStatuses.includes(this.status)) {
+      throw new BadRequestError("Only pending appointments can be confirmed");
     }
 
-    this.status = "CONFIRMED";
     this.paymentStatus = "PAID";
     if (paymentId !== undefined) {
       this.paymentId = paymentId;
     }
   }
 
+  confirmByDoctor(): void {
+    if (this.status !== "PENDING_CONFIRMATION") {
+      throw new Error(
+        "Only appointments awaiting doctor confirmation can be confirmed",
+      );
+    }
+
+    this.status = "CONFIRMED";
+  }
+
+  reject(reason?: string | null): void {
+    if (this.status !== "PENDING_CONFIRMATION") {
+      throw new Error(
+        "Only appointments awaiting doctor confirmation can be rejected",
+      );
+    }
+
+    const trimmedReason = reason?.trim();
+    this.status = "CANCELLED";
+    this.cancelledAt = new Date();
+    this.cancellationReason = trimmedReason
+      ? `Rejected by doctor: ${trimmedReason}`
+      : "Rejected by doctor";
+  }
+
   failPayment(): void {
     if (this.status !== "PENDING") {
-      throw new Error("Only pending appointments can be marked as payment failed");
+      throw new Error(
+        "Only pending appointments can be marked as payment failed",
+      );
     }
 
     this.paymentStatus = "FAILED";
@@ -147,6 +176,48 @@ export class Appointment {
     this.completedAt = new Date();
   }
 
+  makePendingPayment(): void {
+    if (this.paymentSource !== "RAZORPAY") {
+      throw new BadRequestError(
+        "Pending payment is only available for Razorpay payments",
+      );
+    }
+
+    if (this.status !== "PENDING_PAYMENT") {
+      throw new BadRequestError(
+        `Cannot initiate payment for appointment in status ${this.status}`,
+      );
+    }
+
+    if (this.paymentStatus !== "PENDING") {
+      throw new BadRequestError(
+        "Only appointments with pending payment can enter pending payment status",
+      );
+    }
+
+    this.status = "PENDING_PAYMENT";
+  }
+
+  confirmPendingPayment(isAutoConfirm: boolean): void {
+    console.log(`Status of the Appointment: `);
+    console.log(this.status);
+
+    if (this.status !== "PENDING_PAYMENT") {
+      throw new BadRequestError(
+        "Only appointments awaiting payment can move to payment confirmation",
+      );
+    }
+
+    if (this.paymentStatus !== "PAID") {
+      throw new BadRequestError(
+        "Payment must be completed before appointment confirmation",
+      );
+    }
+
+    if (!isAutoConfirm) this.status = "PENDING_CONFIRMATION";
+    else this.status = "CONFIRMED";
+  }
+
   markNoShow(): void {
     if (this.status !== "CONFIRMED") {
       throw new Error("Only confirmed appointments can be marked as no-show");
@@ -154,4 +225,5 @@ export class Appointment {
 
     this.status = "NO_SHOW";
   }
+  
 }

@@ -49,6 +49,8 @@ import PatientWalletPage from "./pages/patient/wallet.page";
 import DoctorWalletPage from "./pages/doctor/wallet.page";
 import DoctorSubscriptionPage from "./pages/doctor/subscription.page";
 import DoctorDashboardPage from "./pages/doctor/dashboard.page";
+import DoctorAppointmentsPage from "./pages/doctor/appointments.page";
+import DoctorAppointmentDetailsPage from "./pages/doctor/appointment-details.page";
 import DoctorSettingsPage from "./pages/doctor/settings.page";
 import AdminSettingsPage from "./pages/admin/settings.page";
 import PlatformConfigInitializer from "./components/layout/platform-config-initializer.layout";
@@ -233,13 +235,11 @@ const router = createBrowserRouter([
                   },
                   {
                     path: "/doctor/appointments",
-                    element: (
-                      <UnderConstruction
-                        title="Appointments"
-                        backTo="/doctor/dashboard"
-                        backLabel={"Back to Dashboard"}
-                      />
-                    ),
+                    element: <DoctorAppointmentsPage />,
+                  },
+                  {
+                    path: "/doctor/appointments/:appointmentId",
+                    element: <DoctorAppointmentDetailsPage />,
                   },
                   {
                     path: "/doctor/schedule",

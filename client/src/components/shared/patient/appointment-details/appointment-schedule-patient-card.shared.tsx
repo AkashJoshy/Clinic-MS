@@ -12,91 +12,214 @@ import {
   formatAppointmentDate,
   formatDateTime,
 } from "./appointment-details.utils";
-import type { AppointmentCardProps } from "@/types/patient-appointment.types";
+import { cn } from "@/lib/utils";
+import type { AppointmentSchedulePatientCardProps } from "@/types/doctor-appointment.types";
 
 const AppointmentSchedulePatientCard = ({
   appointment,
-}: AppointmentCardProps) => {
+  isDark,
+}: AppointmentSchedulePatientCardProps) => {
   const isOnline = appointment.mode === "ONLINE";
 
+  const theme = {
+    container: isDark
+      ? "bg-[#111f2e] border-slate-700/70"
+      : "bg-white border-gray-200/80",
+
+    heading: isDark ? "text-white" : "text-gray-900",
+
+    description: isDark ? "text-slate-400" : "text-gray-500",
+
+    mutedText: isDark ? "text-slate-500" : "text-gray-400",
+
+    divider: isDark ? "border-slate-700/70" : "border-gray-100",
+
+    metricCard: isDark
+      ? "bg-slate-800/50 border-slate-700/70"
+      : "bg-gray-50/80 border-gray-100",
+
+    metricLabel: isDark ? "text-slate-500" : "text-gray-400",
+
+    metricValue: isDark ? "text-slate-200" : "text-gray-900",
+
+    instructionCard: isDark
+      ? "bg-primary/[0.08] border-primary/20"
+      : "bg-primary/5 border-primary/15",
+
+    instructionHeading: isDark ? "text-slate-100" : "text-gray-900",
+
+    instructionText: isDark ? "text-slate-400" : "text-gray-600",
+
+    notesCard: isDark
+      ? "bg-slate-800/40 border-slate-700/70"
+      : "bg-gray-50/40 border-gray-100",
+
+    notesHeading: isDark ? "text-slate-200" : "text-gray-800",
+
+    notesText: isDark ? "text-slate-400" : "text-gray-600",
+
+    notesIcon: isDark ? "text-slate-500" : "text-gray-400",
+  };
+
   return (
-    <section className="bg-white border border-gray-200/80 rounded-xl p-5 sm:p-6 space-y-5 shadow-xs">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+    <section
+      className={cn(
+        "space-y-5 rounded-xl border p-5 shadow-xs transition-colors sm:p-6",
+        theme.container,
+      )}
+    >
+      {/* Header */}
+      <div
+        className={cn(
+          "flex items-center justify-between border-b pb-3",
+          theme.divider,
+        )}
+      >
         <div>
-          <h2 className="text-sm font-semibold text-gray-900">
+          <h2 className={cn("text-sm font-semibold", theme.heading)}>
             Consultation & Clinical Intake
           </h2>
-          <p className="text-xs text-gray-500">
+
+          <p className={cn("text-xs", theme.description)}>
             Scheduled slot, consultation mode, and clinical notes
           </p>
         </div>
-        <span className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">
+
+        <span
+          className={cn(
+            "text-[11px] font-medium uppercase tracking-wider",
+            theme.mutedText,
+          )}
+        >
           Visit Overview
         </span>
       </div>
 
       {/* 4-Tile Key Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-lg bg-gray-50/80 border border-gray-100 space-y-1">
-          <p className="text-[11px] text-gray-400 font-medium uppercase tracking-wider">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Visit Date */}
+        <div
+          className={cn("space-y-1 rounded-lg border p-3.5", theme.metricCard)}
+        >
+          <p
+            className={cn(
+              "text-[11px] font-medium uppercase tracking-wider",
+              theme.metricLabel,
+            )}
+          >
             Visit Date
           </p>
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
-            <Calendar size={13} className="text-primary shrink-0" />
+
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.metricValue,
+            )}
+          >
+            <Calendar size={13} className="shrink-0 text-primary" />
             {formatAppointmentDate(appointment.date)}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-gray-50/80 border border-gray-100 space-y-1">
-          <p className="text-[11px] text-gray-400 font-medium uppercase tracking-wider">
+        {/* Token Number */}
+        <div
+          className={cn("space-y-1 rounded-lg border p-3.5", theme.metricCard)}
+        >
+          <p
+            className={cn(
+              "text-[11px] font-medium uppercase tracking-wider",
+              theme.metricLabel,
+            )}
+          >
             Token Number
           </p>
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
-            <Ticket size={13} className="text-primary shrink-0" />
+
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.metricValue,
+            )}
+          >
+            <Ticket size={13} className="shrink-0 text-primary" />
             Token #{appointment.tokenNumber}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-gray-50/80 border border-gray-100 space-y-1">
-          <p className="text-[11px] text-gray-400 font-medium uppercase tracking-wider">
+        {/* Consultation Mode */}
+        <div
+          className={cn("space-y-1 rounded-lg border p-3.5", theme.metricCard)}
+        >
+          <p
+            className={cn(
+              "text-[11px] font-medium uppercase tracking-wider",
+              theme.metricLabel,
+            )}
+          >
             Consultation Mode
           </p>
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
+
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.metricValue,
+            )}
+          >
             {isOnline ? (
               <>
-                <Video size={13} className="text-primary shrink-0" />
+                <Video size={13} className="shrink-0 text-primary" />
                 Online Video
               </>
             ) : (
               <>
-                <Building2 size={13} className="text-primary shrink-0" />
+                <Building2 size={13} className="shrink-0 text-primary" />
                 In-Clinic Visit
               </>
             )}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-gray-50/80 border border-gray-100 space-y-1">
-          <p className="text-[11px] text-gray-400 font-medium uppercase tracking-wider">
+        {/* Booked On */}
+        <div
+          className={cn("space-y-1 rounded-lg border p-3.5", theme.metricCard)}
+        >
+          <p
+            className={cn(
+              "text-[11px] font-medium uppercase tracking-wider",
+              theme.metricLabel,
+            )}
+          >
             Booked On
           </p>
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
-            <Clock size={13} className="text-primary shrink-0" />
+
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.metricValue,
+            )}
+          >
+            <Clock size={13} className="shrink-0 text-primary" />
             {formatDateTime(appointment.createdAt) ?? "—"}
           </p>
         </div>
       </div>
 
       {/* Pre-Visit Instructions */}
-      <div className="p-3.5 rounded-lg bg-primary/5 border border-primary/15 flex items-start gap-2.5 text-xs text-gray-700">
-        <Info size={15} className="text-primary mt-0.5 shrink-0" />
+      <div
+        className={cn(
+          "flex items-start gap-2.5 rounded-lg border p-3.5 text-xs",
+          theme.instructionCard,
+        )}
+      >
+        <Info size={15} className="mt-0.5 shrink-0 text-primary" />
+
         <div className="space-y-0.5">
-          <p className="font-semibold text-gray-900">
+          <p className={cn("font-semibold", theme.instructionHeading)}>
             {isOnline
               ? "Online Consultation Preparation"
               : "In-Clinic Visit Preparation"}
           </p>
-          <p className="text-gray-600 leading-relaxed">
+
+          <p className={cn("leading-relaxed", theme.instructionText)}>
             {isOnline
               ? "Please join the session 10 minutes before your token turn. Keep previous prescriptions, lab reports, and a stable internet connection ready."
               : "Please arrive at the clinic reception 15 minutes prior to your token turn with a valid photo ID and any relevant medical records."}
@@ -105,23 +228,41 @@ const AppointmentSchedulePatientCard = ({
       </div>
 
       {/* Clinical Reason & Notes */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        <div className="p-3.5 rounded-lg border border-gray-100 bg-gray-50/40 space-y-1.5">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-800">
-            <FileText size={13} className="text-gray-400" />
+      <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+        {/* Reason for Visit */}
+        <div
+          className={cn("space-y-1.5 rounded-lg border p-3.5", theme.notesCard)}
+        >
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.notesHeading,
+            )}
+          >
+            <FileText size={13} className={theme.notesIcon} />
             Reason for Visit
           </p>
-          <p className="text-xs text-gray-600 leading-relaxed">
+
+          <p className={cn("text-xs leading-relaxed", theme.notesText)}>
             {appointment.reason || "No specific reason provided."}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-lg border border-gray-100 bg-gray-50/40 space-y-1.5">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-800">
-            <StickyNote size={13} className="text-gray-400" />
+        {/* Additional Notes */}
+        <div
+          className={cn("space-y-1.5 rounded-lg border p-3.5", theme.notesCard)}
+        >
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-semibold",
+              theme.notesHeading,
+            )}
+          >
+            <StickyNote size={13} className={theme.notesIcon} />
             Additional Notes
           </p>
-          <p className="text-xs text-gray-600 leading-relaxed">
+
+          <p className={cn("text-xs leading-relaxed", theme.notesText)}>
             {appointment.notes || "No additional notes added."}
           </p>
         </div>

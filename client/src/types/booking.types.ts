@@ -1,8 +1,4 @@
 import type { ServiceMode } from "./common";
-import type {
-  DoctorBasicBookingInfoResponse,
-  PatientDoctorDetailsCard,
-} from "./patient";
 
 export interface BookingDoctorClinic {
   id: string;

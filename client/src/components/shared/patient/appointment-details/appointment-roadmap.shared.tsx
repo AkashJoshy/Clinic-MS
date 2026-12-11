@@ -15,9 +15,19 @@ import {
   formatAppointmentDate,
   formatDateTime,
 } from "./appointment-details.utils";
-import type { AppointmentRoadmapProps, RoadmapStep, StepState } from "@/types/patient-appointment.types";
+import type {
+  AppointmentRoadmapProps,
+  RoadmapStep,
+  StepState,
+} from "@/types/patient-appointment.types";
 
-function buildRoadmapSteps(appointment: PatientAppointmentDetails): RoadmapStep[] {
+interface AppointmentRoadmapComponentProps extends AppointmentRoadmapProps {
+  isDark: boolean;
+}
+
+function buildRoadmapSteps(
+  appointment: PatientAppointmentDetails,
+): RoadmapStep[] {
   const { status, paymentStatus } = appointment;
   const isPaid = paymentStatus === "PAID";
   const isCancelled = status === "CANCELLED";
@@ -38,6 +48,7 @@ function buildRoadmapSteps(appointment: PatientAppointmentDetails): RoadmapStep[
 
   let step2State: StepState = "current";
   let step2Tag = "Action Needed";
+
   if (isPaid || isConfirmed || isCompleted) {
     step2State = "completed";
     step2Tag = "Verified";
@@ -62,6 +73,7 @@ function buildRoadmapSteps(appointment: PatientAppointmentDetails): RoadmapStep[
 
   let step3State: StepState = "upcoming";
   let step3Tag = "Scheduled";
+
   if (isCompleted || isNoShow) {
     step3State = "completed";
     step3Tag = "Arrived";
@@ -135,7 +147,8 @@ const NODE_STYLES: Record<StepState, string> = {
   current:
     "bg-primary border-primary text-white ring-4 ring-primary/15 shadow-sm",
   upcoming: "bg-white border-gray-300 text-gray-400",
-  error: "bg-rose-600 border-rose-600 text-white ring-4 ring-rose-100 shadow-sm",
+  error:
+    "bg-rose-600 border-rose-600 text-white ring-4 ring-rose-100 shadow-sm",
 };
 
 const TAG_STYLES: Record<StepState, string> = {
@@ -145,8 +158,93 @@ const TAG_STYLES: Record<StepState, string> = {
   error: "bg-rose-50 text-rose-700 border-rose-200",
 };
 
-const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
+const AppointmentRoadmap = ({
+  appointment,
+  isDark,
+}: AppointmentRoadmapComponentProps) => {
   const steps = buildRoadmapSteps(appointment);
+
+  const theme = {
+    container: isDark
+      ? "bg-[#111f2e] border-slate-700/70 shadow-black/10"
+      : "bg-white border-gray-200/80 shadow-xs",
+
+    heading: isDark ? "text-white" : "text-gray-900",
+
+    description: isDark ? "text-slate-400" : "text-gray-500",
+
+    scheduledBadge: isDark
+      ? "bg-slate-800 border-slate-600/70 text-slate-300"
+      : "bg-gray-50 border-gray-200/70 text-gray-600",
+
+    scheduledDate: isDark ? "text-white" : "text-gray-900",
+
+    divider: isDark ? "border-slate-700/70" : "border-gray-100",
+
+    upcomingNode: isDark
+      ? "bg-slate-800 border-slate-600 text-slate-500"
+      : "bg-white border-gray-300 text-gray-400",
+
+    upcomingTitle: isDark ? "text-slate-500" : "text-gray-400",
+
+    normalTitle: isDark ? "text-slate-200" : "text-gray-900",
+
+    errorTitle: isDark ? "text-rose-400" : "text-rose-700",
+
+    subtitle: isDark ? "text-slate-400" : "text-gray-500",
+
+    timestamp: isDark ? "text-slate-500" : "text-gray-400",
+
+    pendingConnector: isDark ? "bg-slate-700" : "bg-gray-200",
+
+    upcomingTag: isDark
+      ? "bg-slate-800 text-slate-400 border-slate-700"
+      : TAG_STYLES.upcoming,
+
+    completedTag: isDark
+      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+      : TAG_STYLES.completed,
+
+    currentTag: isDark
+      ? "bg-primary/15 text-primary border-primary/25"
+      : TAG_STYLES.current,
+
+    errorTag: isDark
+      ? "bg-rose-500/10 text-rose-400 border-rose-500/20"
+      : TAG_STYLES.error,
+  };
+
+  const getNodeStyle = (state: StepState) => {
+    if (state === "upcoming" && isDark) {
+      return theme.upcomingNode;
+    }
+
+    return NODE_STYLES[state];
+  };
+
+  const getTagStyle = (state: StepState) => {
+    switch (state) {
+      case "completed":
+        return theme.completedTag;
+      case "current":
+        return theme.currentTag;
+      case "error":
+        return theme.errorTag;
+      default:
+        return theme.upcomingTag;
+    }
+  };
+
+  const getTitleStyle = (state: StepState) => {
+    switch (state) {
+      case "upcoming":
+        return theme.upcomingTitle;
+      case "error":
+        return theme.errorTitle;
+      default:
+        return theme.normalTitle;
+    }
+  };
 
   return (
     <motion.section
@@ -154,35 +252,53 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-label="Appointment progress roadmap"
-      className="bg-white border border-gray-200/80 rounded-xl p-5 sm:p-6 shadow-xs"
+      className={cn(
+        "rounded-xl border p-5 shadow-xs transition-colors sm:p-6",
+        theme.container,
+      )}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-5 border-b border-gray-100">
+      {/* Header */}
+      <div
+        className={cn(
+          "mb-5 flex flex-col justify-between gap-2 border-b pb-5 sm:flex-row sm:items-center",
+          theme.divider,
+        )}
+      >
         <div>
-          <h2 className="text-sm font-semibold text-gray-900">
+          <h2 className={cn("text-sm font-semibold", theme.heading)}>
             Appointment Tracking Roadmap
           </h2>
-          <p className="text-xs text-gray-500">
+
+          <p className={cn("text-xs", theme.description)}>
             Real-time lifecycle from reservation to consultation completion
           </p>
         </div>
 
-        <span className="text-xs font-medium text-gray-600 bg-gray-50 px-3 py-1 rounded-lg border border-gray-200/70 self-start sm:self-auto">
+        <span
+          className={cn(
+            "self-start rounded-lg border px-3 py-1 text-xs font-medium sm:self-auto",
+            theme.scheduledBadge,
+          )}
+        >
           Scheduled Date:{" "}
-          <span className="font-semibold text-gray-900">
+          <span className={cn("font-semibold", theme.scheduledDate)}>
             {formatAppointmentDate(appointment.date)}
           </span>
         </span>
       </div>
 
-      <div className="hidden md:grid grid-cols-4 gap-4 relative">
+      {/* Desktop Horizontal Roadmap */}
+      <div className="relative hidden grid-cols-4 gap-4 md:grid">
         {steps.map((step, idx) => {
           const Icon = step.icon;
           const isLast = idx === steps.length - 1;
           const nextStep = steps[idx + 1];
+
           const connectorDone =
             step.state === "completed" &&
             nextStep &&
             (nextStep.state === "completed" || nextStep.state === "current");
+
           const connectorError =
             nextStep && nextStep.state === "error" && step.state !== "upcoming";
 
@@ -192,20 +308,20 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-5 left-10 right-[-16px] h-0.5 rounded-full transition-colors",
+                    "absolute top-5 right-[-16px] left-10 h-0.5 rounded-full transition-colors",
                     connectorDone
                       ? "bg-emerald-500"
                       : connectorError
-                        ? "bg-rose-300"
-                        : "bg-gray-200",
+                        ? "bg-rose-400"
+                        : theme.pendingConnector,
                   )}
                 />
               )}
 
               <div
                 className={cn(
-                  "relative z-10 w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all",
-                  NODE_STYLES[step.state],
+                  "relative z-10 flex size-10 items-center justify-center rounded-full border-2 transition-all",
+                  getNodeStyle(step.state),
                 )}
               >
                 {step.state === "completed" ? (
@@ -215,35 +331,33 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
                 )}
               </div>
 
-              <div className="mt-3 pr-2 space-y-1.5">
-                <div className="flex items-center gap-2 flex-wrap">
+              <div className="mt-3 space-y-1.5 pr-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <p
                     className={cn(
                       "text-xs font-semibold",
-                      step.state === "upcoming"
-                        ? "text-gray-400"
-                        : step.state === "error"
-                          ? "text-rose-700"
-                          : "text-gray-900",
+                      getTitleStyle(step.state),
                     )}
                   >
                     {step.title}
                   </p>
+
                   <span
                     className={cn(
-                      "text-[10px] font-semibold px-1.5 py-0.5 rounded border",
-                      TAG_STYLES[step.state],
+                      "rounded border px-1.5 py-0.5 text-[10px] font-semibold",
+                      getTagStyle(step.state),
                     )}
                   >
                     {step.statusTag}
                   </span>
                 </div>
 
-                <p className="text-xs text-gray-500 leading-snug">
+                <p className={cn("text-xs leading-snug", theme.subtitle)}>
                   {step.subtitle}
                 </p>
+
                 {step.timestamp && (
-                  <p className="text-[11px] font-medium text-gray-400">
+                  <p className={cn("text-[11px] font-medium", theme.timestamp)}>
                     {step.timestamp}
                   </p>
                 )}
@@ -253,8 +367,8 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
         })}
       </div>
 
-      {/* Mobile Vertical Route-Map */}
-      <div className="md:hidden space-y-0">
+      {/* Mobile Vertical Roadmap */}
+      <div className="space-y-0 md:hidden">
         {steps.map((step, idx) => {
           const Icon = step.icon;
           const isLast = idx === steps.length - 1;
@@ -265,18 +379,18 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "absolute left-[18px] top-9 bottom-0 w-0.5",
+                    "absolute top-9 bottom-0 left-[18px] w-0.5",
                     step.state === "completed"
                       ? "bg-emerald-500"
-                      : "bg-gray-200",
+                      : theme.pendingConnector,
                   )}
                 />
               )}
 
               <div
                 className={cn(
-                  "relative z-10 w-9 h-9 rounded-full border-2 flex items-center justify-center shrink-0",
-                  NODE_STYLES[step.state],
+                  "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border-2",
+                  getNodeStyle(step.state),
                 )}
               >
                 {step.state === "completed" ? (
@@ -286,32 +400,33 @@ const AppointmentRoadmap = ({ appointment }: AppointmentRoadmapProps) => {
                 )}
               </div>
 
-              <div className="pt-0.5 space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
+              <div className="space-y-1 pt-0.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <p
                     className={cn(
                       "text-xs font-semibold",
-                      step.state === "upcoming"
-                        ? "text-gray-400"
-                        : step.state === "error"
-                          ? "text-rose-700"
-                          : "text-gray-900",
+                      getTitleStyle(step.state),
                     )}
                   >
                     {step.title}
                   </p>
+
                   <span
                     className={cn(
-                      "text-[10px] font-semibold px-1.5 py-0.5 rounded border",
-                      TAG_STYLES[step.state],
+                      "rounded border px-1.5 py-0.5 text-[10px] font-semibold",
+                      getTagStyle(step.state),
                     )}
                   >
                     {step.statusTag}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500">{step.subtitle}</p>
+
+                <p className={cn("text-xs", theme.subtitle)}>{step.subtitle}</p>
+
                 {step.timestamp && (
-                  <p className="text-[11px] text-gray-400">{step.timestamp}</p>
+                  <p className={cn("text-[11px]", theme.timestamp)}>
+                    {step.timestamp}
+                  </p>
                 )}
               </div>
             </div>

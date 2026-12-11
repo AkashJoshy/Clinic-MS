@@ -89,12 +89,10 @@ export const useBookAppointment = () => {
 
         if (res?.data) {
           setTimeout(() => {
-            document
-              .getElementById("all-available-patients")
-              ?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
+            document.getElementById("all-available-patients")?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
           }, 100);
 
           return mapApiDoctorToBookingDoctor(res.data);
@@ -139,7 +137,6 @@ export const useBookAppointment = () => {
     return previewDoctors;
   }, [doctorId, singleDoctor, previewDoctors]);
 
-  //
   const selectedDoctor: BookingDoctor | null = useMemo(() => {
     if (!selectedDoctorId) return null;
 
@@ -215,7 +212,7 @@ export const useBookAppointment = () => {
 
         if (options) {
           setSelectedDoctorClinic(options);
-          
+
           setTimeout(() => {
             document
               .getElementById("all-available-clinic-options")
@@ -236,13 +233,11 @@ export const useBookAppointment = () => {
         if (response?.availability) {
           setAvailabilityData(response.availability);
 
-           setTimeout(() => {
-            document
-              .getElementById("all-clinic-slots")
-              ?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
+          setTimeout(() => {
+            document.getElementById("all-clinic-slots")?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
           }, 100);
         } else {
           setAvailabilityData([]);
@@ -260,7 +255,7 @@ export const useBookAppointment = () => {
           if (response.slotRules)
             setTotalTokenCount(response.slotRules.maxTokensPerDay);
 
-            setTimeout(() => {
+          setTimeout(() => {
             document
               .getElementById("appointment-consulation-details")
               ?.scrollIntoView({
@@ -277,7 +272,6 @@ export const useBookAppointment = () => {
   const { mutate: executeReserveToken, isPending: isReservingToken } =
     useMutate(reserveAppointmentToken, {
       onSuccess(res) {
-
         if (res?.data) {
           setReservedToken(res.data);
           setIsTokenExpired(false);
@@ -287,13 +281,15 @@ export const useBookAppointment = () => {
       },
     });
 
-  // Mutation 3: Verify payment
   const { mutate: executeVerifyPayment, isPending: isVerifyingPayment } =
     useMutate(verifyAppointmentPayment, {
       onSuccess(res) {
         const selectedDateObj = upcomingDates.find(
           (date) => date.dateStr === selectedDate,
         );
+
+        console.log(`Data from verify Appointment: `)
+        console.log(res)
 
         setBookingConfirmation({
           appointmentId:
@@ -308,7 +304,7 @@ export const useBookAppointment = () => {
           mode: consultationMode || "ONLINE",
           fee: totalPayableFee,
           paymentId: res?.data?.paymentId || `pay_${Date.now()}`,
-          status: "CONFIRMED",
+          status: res?.data?.status,
           bookingTime: new Date().toLocaleTimeString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
@@ -327,7 +323,7 @@ export const useBookAppointment = () => {
         console.log(res);
 
         console.log(res?.data);
-        
+
         if (res?.data && reservedToken && selectedDoctor) {
           const orderData = res.data;
 
@@ -599,4 +595,3 @@ export const useBookAppointment = () => {
     totalTokenCount,
   };
 };
-

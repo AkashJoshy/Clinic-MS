@@ -14,6 +14,19 @@ export class DoctorClinicTokenSlotRepository
     super(DoctorClinicTokenSlotModel);
   }
 
+  async isPatientLimit(patientId: string): Promise<boolean> {
+    let now = new Date()
+
+    const slots = await DoctorClinicTokenSlotModel.find({
+      patientId,
+      createdAt: now
+    }).lean()
+
+    if (slots.length < 2) return false
+
+    return true
+  }
+
   async findByTokenId(
     doctorClinicTokenId: string,
   ): Promise<DoctorClinicTokenSlot[]> {

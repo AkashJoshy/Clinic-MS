@@ -89,6 +89,12 @@ export class HoldAppointmentUseCase implements IHoldAppointmentUseCase {
       );
     }
 
+    // const isSlotLimitPerPatient = await this._doctorClinicTokenSlotRepository.isPatientLimit(patientId)
+
+    // if (!isSlotLimitPerPatient) {
+    //   throw new BadRequestError("Patient Cant book more than twice")
+    // }
+
     const tokenSlot = DoctorClinicTokenSlot.create({
       appointmentId: null,
       doctorClinicTokenId: doctorClinicToken.id,

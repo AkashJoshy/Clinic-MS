@@ -3,7 +3,6 @@ import { persist } from "zustand/middleware";
 import type { AuthStateDTO, PlatformData } from "@/types/auth";
 import type { AuthActions } from "./auth.actions";
 import { initialAuthState } from "@/constants/user.constants";
-import type { User } from "@/types/user";
 import { initialPlatformState } from "@/constants/admin-settings.constant";
 
 type AuthStore = AuthActions & AuthStateDTO;

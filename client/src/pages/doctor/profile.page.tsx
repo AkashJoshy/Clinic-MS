@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { UserRound } from "lucide-react";
 import DoctorBioDetails from "@/components/shared/doctor/profile/bio-details.shared";
-import DoctorAddressDetails from "@/components/shared/doctor/profile/address-details.shared";
 import DoctorAvatarCard from "@/components/shared/doctor/profile/avatar-card.shared";
 import DoctorAccountInfo from "@/components/shared/doctor/profile/account-info.shared";
 import type { DoctorProfileData } from "@/types/doctor";

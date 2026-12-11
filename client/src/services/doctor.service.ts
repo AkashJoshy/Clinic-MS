@@ -18,6 +18,7 @@ import type {
 import type { CalendarDateRange } from "@/types/doctor-dashboard";
 import type { BankAccountData, PanFormValues } from "@/schemas/doctor/settings";
 import type { UpdateDoctorSettingsData } from "@/types/doctor-settings";
+import type { GetDoctorAppointmentsQueryParams } from "@/types/doctor-appointment.types";
 
 export const registerDoctor = async (doctorData: FormData) => {
   try {
@@ -538,6 +539,120 @@ export const updateDoctorSchedule = async (scheduleData: UpdateScheduleData) => 
     const res = await api.put(ENDPOINTS.DOCTOR.UPDATE_SCHEDULE, scheduleData, {
       authRole: ROLE_VALUES.lower.DOCTOR,
     });
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchDoctorAppointments = async (
+  params: GetDoctorAppointmentsQueryParams,
+) => {
+  try {
+    const res = await api.get(ENDPOINTS.DOCTOR.APPOINTMENTS, {
+      params,
+      authRole: ROLE_VALUES.lower.DOCTOR,
+    });
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const fetchDoctorAppointmentById = async (appointmentId: string) => {
+  try {
+    const res = await api.get(
+      ENDPOINTS.DOCTOR.APPOINTMENT_DETAILS(appointmentId),
+      {
+        authRole: ROLE_VALUES.lower.DOCTOR,
+      },
+    );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const confirmDoctorAppointment = async (appointmentId: string) => {
+  try {
+    const res = await api.patch(
+      ENDPOINTS.DOCTOR.CONFIRM_APPOINTMENT(appointmentId),
+      {},
+      {
+        authRole: ROLE_VALUES.lower.DOCTOR,
+      },
+    );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const rejectDoctorAppointment = async (
+  appointmentId: string,
+  reason?: string,
+) => {
+  try {
+    const res = await api.patch(
+      ENDPOINTS.DOCTOR.REJECT_APPOINTMENT(appointmentId),
+      reason ? { reason } : {},
+      {
+        authRole: ROLE_VALUES.lower.DOCTOR,
+      },
+    );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const cancelDoctorAppointment = async (
+  appointmentId: string,
+  reason?: string,
+) => {
+  try {
+    const res = await api.patch(
+      ENDPOINTS.DOCTOR.CANCEL_APPOINTMENT(appointmentId),
+      reason ? { reason } : {},
+      {
+        authRole: ROLE_VALUES.lower.DOCTOR,
+      },
+    );
     return res.data;
   } catch (error: any) {
     if (error.response) {

@@ -1,6 +1,6 @@
 import { Appointment } from "../../../domain/entities/appointment.entity.ts";
 import type { DoctorClinicToken } from "../../../domain/entities/doctor-clinic-token.entity.ts";
-import type { AppointmentPaymentStatus } from "../../../domain/types/appointment.types.ts";
+import type { AppointmentPaymentStatus, AppointmentStatus } from "../../../domain/types/appointment.types.ts";
 import type { BasePatient } from "../../../domain/types/patient.types.ts";
 import type { PaginationMetaData, ServiceMode } from "../../../domain/types/shared.types.ts";
 import type {
@@ -41,7 +41,7 @@ export class AppointmentMapper {
       amount,
       currency,
       {
-        status: "PENDING",
+        status: "PENDING_PAYMENT",
         paymentStatus: "PENDING",
         source: "RAZORPAY",
         orderId: orderId,
@@ -99,7 +99,7 @@ export class AppointmentMapper {
     amount: number,
     currency: string,
     payment: {
-      status: "PENDING" | "CONFIRMED";
+      status: AppointmentStatus,
       paymentStatus: AppointmentPaymentStatus;
       source: "WALLET" | "RAZORPAY";
       orderId: string | null;
@@ -148,7 +148,7 @@ export class AppointmentMapper {
     return {
       appointmentId: appointment.id!,
       tokenNumber: appointment.tokenNumber,
-      status: "CONFIRMED",
+      status: appointment?.status,
       paymentId,
       orderId,
     };
@@ -162,7 +162,7 @@ export class AppointmentMapper {
     return {
       appointmentId: appointment.id!,
       tokenNumber: appointment.tokenNumber,
-      status: "FAILED",
+      status: "PENDING",
       paymentId,
       orderId,
     };
