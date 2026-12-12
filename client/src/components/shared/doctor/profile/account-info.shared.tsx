@@ -32,10 +32,10 @@ const DoctorAccountInfo: React.FC<DoctorAccountInfoProps> = ({
 
   return (
     <div
-      className={`rounded-2xl border p-6 shadow-lg transition-shadow duration-200 ${
+      className={`rounded-2xl border p-6 transition-shadow duration-200 ${
         isDark
-          ? "border-none bg-[#0d1a27] shadow-black/20"
-          : "border-none bg-white shadow-slate-200/70"
+          ? "border-white/10 bg-[#0d1a27] shadow-lg shadow-black/20"
+          : "border-slate-200/80 bg-white shadow-lg shadow-slate-200/60"
       }`}
     >
       <h3
@@ -44,7 +44,7 @@ const DoctorAccountInfo: React.FC<DoctorAccountInfoProps> = ({
         }`}
       >
         <ShieldCheck className="h-5 w-5" style={{ color: primaryColor }} />
-        Account info
+        Account Overview
       </h3>
 
       <div className="space-y-4">
@@ -112,7 +112,13 @@ const DoctorAccountInfo: React.FC<DoctorAccountInfoProps> = ({
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            {lastUpdated !== null ? `${lastUpdated} days ago` : "—"}
+            {lastUpdated !== null
+              ? lastUpdated <= 0
+                ? "Today"
+                : lastUpdated === 1
+                  ? "1 day ago"
+                  : `${lastUpdated} days ago`
+              : "—"}
           </span>
         </div>
       </div>

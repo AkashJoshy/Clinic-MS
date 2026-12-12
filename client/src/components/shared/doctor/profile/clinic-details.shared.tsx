@@ -196,32 +196,48 @@ const DoctorClinicDetails: React.FC<ThemeProps> = ({ isDark }) => {
         return (
           <div
             key={details.id}
-            className={`rounded-2xl border p-6 shadow-lg transition-shadow duration-200 ${
+            className={`rounded-2xl border p-6 transition-shadow duration-200 ${
               isDark
-                ? "border-white/10 bg-[#0d1a27] shadow-black/20"
-                : "border-slate-200 bg-white shadow-slate-200/70"
+                ? "border-white/10 bg-[#0d1a27] shadow-lg shadow-black/20"
+                : "border-slate-200/80 bg-white shadow-lg shadow-slate-200/60"
             }`}
           >
             <div>
-              <div className="mb-5 flex items-center justify-between">
-                <h3
-                  className={`flex items-center gap-2 text-base font-semibold ${
-                    isDark ? "text-white" : "text-slate-900"
-                  }`}
-                >
-                  <Building
-                    className="h-4 w-4"
-                    style={{ color: primaryColor }}
-                  />
-                  Clinic details
-                </h3>
+              <div
+                className={`mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-4 ${
+                  isDark ? "border-white/10" : "border-slate-200"
+                }`}
+              >
+                <div>
+                  <h3
+                    className={`flex items-center gap-2 text-base font-semibold ${
+                      isDark ? "text-white" : "text-slate-900"
+                    }`}
+                  >
+                    <Building
+                      className="h-4.5 w-4.5"
+                      style={{ color: primaryColor }}
+                    />
+                    Clinic details
+                  </h3>
+                  <p
+                    className={`mt-0.5 text-xs ${
+                      isDark ? "text-[#8b9ab0]" : "text-slate-500"
+                    }`}
+                  >
+                    Consultation fee, mode, timezone, and clinic address
+                  </p>
+                </div>
 
                 {!isEditing ? (
                   <button
                     type="button"
                     onClick={() => startEdit(details)}
-                    className="flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors hover:opacity-80"
-                    style={{ color: primaryColor }}
+                    className="flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: primaryTint,
+                      color: primaryColor,
+                    }}
                   >
                     <Pencil size={13} />
                     Edit

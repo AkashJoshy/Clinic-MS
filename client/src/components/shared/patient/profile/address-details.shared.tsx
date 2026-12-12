@@ -7,6 +7,7 @@ import {
   Home,
   Info,
   MapPin,
+  Navigation,
   Pencil,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -75,7 +76,7 @@ const AddressDetails: React.FC<AddressDetailsProps> = ({
   const errorText = "text-xs text-red-600 mt-1";
 
   const primaryTint = {
-    backgroundColor: `color-mix(in srgb, ${primaryColor} 10%, white)`,
+    backgroundColor: `color-mix(in srgb, ${primaryColor} 12%, transparent)`,
     color: primaryColor,
   };
 
@@ -85,21 +86,26 @@ const AddressDetails: React.FC<AddressDetailsProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-[10px] shadow-lg border border-gray-100 p-6 md:p-8">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
-        <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
-          <MapPin className="w-5 h-5" style={{ color: primaryColor }} />
-          Address
-        </h3>
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-lg shadow-slate-200/60 md:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+            <MapPin className="h-5 w-5" style={{ color: primaryColor }} />
+            Address Details
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Your residential and correspondence location
+          </p>
+        </div>
 
         {!isEditing && (
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-2 px-4 py-2 font-medium rounded-lg transition-colors duration-200 text-sm"
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
             style={primaryTint}
           >
-            <Pencil className="w-4 h-4" />
+            <Pencil className="h-3.5 w-3.5" />
             Edit
           </button>
         )}
@@ -263,49 +269,90 @@ const AddressDetails: React.FC<AddressDetailsProps> = ({
             address.city ||
             address.state ||
             address.country ? (
-              <div className="flex items-start gap-4 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-                <div
-                  className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                  style={primaryTint}
-                >
-                  <MapPin className="h-5 w-5" />
+              <div className="space-y-4">
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <Home className="h-3.5 w-3.5" />
+                    Address Line
+                  </span>
+                  <p className="mt-1 text-sm font-semibold text-slate-900">
+                    {address.addressLine || "—"}
+                  </p>
                 </div>
-                <div className="space-y-0.5">
-                  <p className="font-medium text-gray-900">
-                    {address.addressLine || "Address line not set"}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {[address.city, address.state].filter(Boolean).join(", ") ||
-                      "—"}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {[address.country, address.pincode]
-                      .filter(Boolean)
-                      .join(" - ") || "—"}
-                  </p>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <Globe className="h-3.5 w-3.5" />
+                      Country
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                      {address.country || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <MapPin className="h-3.5 w-3.5" />
+                      State
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                      {address.state || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <Building2 className="h-3.5 w-3.5" />
+                      City
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                      {address.city || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <Hash className="h-3.5 w-3.5" />
+                      Pincode
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                      {address.pincode || "—"}
+                    </p>
+                  </div>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-3 rounded-xl border border-dashed border-gray-200 p-4 text-gray-500">
-                <MapPin className="h-5 w-5 text-gray-300" />
-                <p className="text-sm italic">No address on file.</p>
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 px-6 py-8 text-center">
+                <div
+                  className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl"
+                  style={primaryTint}
+                >
+                  <Navigation className="h-5 w-5" />
+                </div>
+                <p className="text-sm font-semibold text-slate-900">
+                  No address added yet
+                </p>
+                <p className="mt-1 max-w-sm text-xs text-slate-500">
+                  Add your residential address so your patient profile is complete.
+                </p>
               </div>
             )}
           </>
         )}
 
         {isEditing && (
-          <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-end gap-3">
+          <div className="mt-8 flex flex-col justify-end gap-3 border-t border-slate-200 pt-6 sm:flex-row">
             <button
               type="button"
               onClick={handleCancel}
-              className="px-6 cursor-pointer py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-colors w-full sm:w-auto"
+              className="w-full cursor-pointer rounded-xl border border-slate-300 px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 sm:w-auto"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 cursor-pointer py-2.5 rounded-lg font-medium transition-colors w-full sm:w-auto shadow-sm"
+              className="w-full cursor-pointer rounded-xl px-5 py-2.5 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
               style={primaryButtonStyle}
             >
               Save Changes

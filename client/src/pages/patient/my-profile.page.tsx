@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, UserRound } from "lucide-react";
+import { Camera, Eye, UserRound, X } from "lucide-react";
 import { useAuthStore } from "@/store";
 import type {
   EmergencyContactDetails,
@@ -60,6 +60,7 @@ const MyProfilePage: React.FC = () => {
     useState<ProfileEmergency>(emptyEmergency);
 
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { patient: user } = useAuthStore((state) => state.users);
   const updateUser = useAuthStore((state) => state.updateUser);
@@ -319,19 +320,19 @@ const MyProfilePage: React.FC = () => {
   const inputClass = inputClasses(isEditing);
 
   return (
-    <div className="min-h-screen">
-      <div className="space-y-6 bg-white p-6 border border-gray-200 shadow-sm">
+    <div className="min-h-full">
+      <div className="space-y-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs sm:p-6 lg:p-8">
         <PatientPageHeader
-        icon={UserRound}
-        title="My Profile"
-        description="Manage your personal information and account settings."
-      />
+          icon={UserRound}
+          title="My Profile"
+          description="Manage your personal information, emergency contact, and address details."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1 space-y-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-1">
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="bg-white rounded-[10px] shadow-lg border border-gray-100 p-6 flex flex-col items-center text-center"
+              className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/60"
             >
               <input
                 type="file"
@@ -344,57 +345,92 @@ const MyProfilePage: React.FC = () => {
                 }}
                 onChange={handleFileChange}
               />
+
               <div
-                role="button"
-                tabIndex={0}
-                onClick={handleAvatarClick}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") handleAvatarClick();
-                }}
-                className="relative group cursor-pointer mb-4"
-                aria-label="Change profile photo"
-              >
-                <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg">
-                  <img
-                    src={avatarSrc}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <Camera className="w-8 h-8 text-white" />
-                </div>
-                <div
-                  className="absolute bottom-0 right-2 p-2 rounded-full shadow-md border-2 border-white pointer-events-none"
-                  style={{ backgroundColor: primaryColor }}
-                >
-                  <Camera
-                    className="w-4 h-4"
-                    style={{ color: getContrastTextColor(primaryColor) }}
-                  />
-                </div>
-              </div>
-              {errors?.profilePicture?.message && (
-                <h2>{String(errors.profilePicture.message)}</h2>
-              )}
-              <h2 className="text-xl font-semibold text-gray-900">
-                {activePatient?.patient?.displayName}
-              </h2>
-              <p className="text-gray-500 text-sm mb-4">Patient</p>
-              <button
-                type="button"
-                disabled={profilePictureIsPending}
-                onClick={handleAvatarClick}
-                className={`px-4 py-2 cursor-pointer font-medium rounded-lg transition-colors duration-200 text-sm w-full ${
-                  profilePictureIsPending ? "opacity-50 cursor-not-allowed" : ""
-                }`}
+                className="relative h-24 w-full"
                 style={{
-                  backgroundColor: `color-mix(in srgb, ${primaryColor} 10%, white)`,
-                  color: primaryColor,
+                  background: `linear-gradient(135deg, ${primaryColor} 0%, color-mix(in srgb, ${primaryColor} 65%, #0f172a) 100%)`,
                 }}
               >
-                {!profilePictureIsPending ? "Change Photo" : "Changing..."}
-              </button>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_60%)]" />
+              </div>
+
+              <div className="flex flex-col items-center px-6 pb-6 text-center">
+                <div className="relative -mt-14 mb-4">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setIsAvatarModalOpen(true)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setIsAvatarModalOpen(true);
+                      }
+                    }}
+                    className="group relative h-28 w-28 cursor-pointer overflow-hidden rounded-full border-4 border-white bg-slate-100 shadow-lg ring-1 ring-slate-200/80"
+                    aria-label="View profile photo"
+                  >
+                    <img
+                      src={avatarSrc}
+                      alt="Profile"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      <Eye className="h-7 w-7 text-white" />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={profilePictureIsPending}
+                    onClick={handleAvatarClick}
+                    aria-label="Change profile photo"
+                    className="absolute right-1 bottom-0 cursor-pointer rounded-full border-2 border-white p-2 shadow-md transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    <Camera
+                      className="h-3.5 w-3.5"
+                      style={{ color: getContrastTextColor(primaryColor) }}
+                    />
+                  </button>
+                </div>
+
+                {errors?.profilePicture?.message && (
+                  <p className="mb-2 text-xs font-medium text-red-600">
+                    {String(errors.profilePicture.message)}
+                  </p>
+                )}
+
+                <h2 className="text-xl font-bold tracking-tight text-slate-900">
+                  {activePatient?.patient?.displayName || "Patient"}
+                </h2>
+
+                <span
+                  className="mt-1.5 inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wide"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${primaryColor} 12%, transparent)`,
+                    color: primaryColor,
+                  }}
+                >
+                  Patient
+                </span>
+
+                <button
+                  type="button"
+                  disabled={profilePictureIsPending}
+                  onClick={handleAvatarClick}
+                  className={`mt-5 w-full cursor-pointer rounded-xl px-4 py-2.5 text-xs font-semibold transition-opacity duration-200 hover:opacity-90 ${
+                    profilePictureIsPending
+                      ? "cursor-not-allowed opacity-50"
+                      : ""
+                  }`}
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${primaryColor} 12%, transparent)`,
+                    color: primaryColor,
+                  }}
+                >
+                  {!profilePictureIsPending ? "Change Photo" : "Changing..."}
+                </button>
+              </div>
             </form>
 
             <PatientInfo />
@@ -439,6 +475,35 @@ const MyProfilePage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {isAvatarModalOpen && avatarSrc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Profile photo preview"
+          onClick={() => setIsAvatarModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl"
+          >
+            <button
+              type="button"
+              aria-label="Close preview"
+              onClick={() => setIsAvatarModalOpen(false)}
+              className="absolute top-4 right-4 z-10 cursor-pointer rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <img
+              src={avatarSrc}
+              alt={activePatient?.patient?.displayName || "Profile"}
+              className="max-h-[75vh] w-full rounded-xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -54,6 +54,7 @@ import {
   mongooseAppointmentRepository,
   mongoosePatientRepository,
   mongooseDoctorClinicTokenSlotRepository,
+  appointmentListService,
 } from "../index.ts";
 import { UpdateReapplicationDetailsUseCase } from "../../application/use-cases/doctor/reapplication/update-doctor-reapplication.use-case.ts";
 import { GetSubscriptionOverview } from "../../application/use-cases/doctor/subscription/get-subscription-overview.usecase.ts";
@@ -342,6 +343,7 @@ export const getDoctorAppointmentsUseCase = new GetDoctorAppointmentsUseCase(
   mongoosePatientRepository,
   mongooseClinicRepository,
   mongooseAppointmentRepository,
+  appointmentListService
 );
 
 export const getDoctorAppointmentUseCase = new GetDoctorAppointmentUseCase(

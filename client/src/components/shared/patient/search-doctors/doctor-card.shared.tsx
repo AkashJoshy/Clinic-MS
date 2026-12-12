@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import type { PatientDoctorDetailsCard } from "@/types/patient";
+import { Link } from "react-router-dom";
 
 function DoctorAvatar({ src, name }: { src: string; name: string }) {
   return (
@@ -203,8 +204,9 @@ function DoctorSchedule({
   );
 }
 
-function BookAppointmentButton() {
+function BookAppointmentButton({doctorId}:{ doctorId: string}) {
   return (
+    <Link to={`/patient/book-appointment/${doctorId}`} >
     <Button
       variant="default"
       size="sm"
@@ -223,6 +225,7 @@ function BookAppointmentButton() {
     >
       Book Appointment
     </Button>
+    </Link>
   );
 }
 
@@ -306,7 +309,7 @@ const DoctorCard = ({ doctorProfile, index }: DoctorCardProps) => {
       </div>
 
       <div className="flex sm:flex-col sm:items-end sm:justify-end shrink-0">
-        <BookAppointmentButton />
+        <BookAppointmentButton doctorId={doctor.id!} />
       </div>
     </motion.div>
   );

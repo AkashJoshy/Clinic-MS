@@ -8,12 +8,12 @@ import { initialData } from "@/constants/doctor.constant";
 import DoctorClinicDetails from "@/components/shared/doctor/profile/clinic-details.shared";
 import { useAuthStore } from "@/store";
 import DoctorPageHeader from "@/components/shared/page-header.shared";
+import { Button } from "@/components/ui/button";
 
 const DoctorProfilePage: React.FC = () => {
   const [data, setData] = useState<DoctorProfileData>(initialData);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
-  const { primaryColor } = useAuthStore((state) => state.platform);
   const doctor = useAuthStore((state) => state.users.doctor);
 
   const isDark = doctor?.theme === "DARK";
@@ -30,12 +30,12 @@ const DoctorProfilePage: React.FC = () => {
   return (
     <div
       className={`
-        relative min-h-full space-y-6 border p-6 shadow-2xs
-        lg:p-8
+        relative min-h-full space-y-6 border p-4 shadow-2xs
+        sm:p-6 lg:p-8
         ${
           isDark
             ? "border-white/10 bg-white/[0.02]"
-            : "border-slate-200 bg-white"
+            : "border-slate-200/80 bg-white"
         }
       `}
     >
@@ -60,7 +60,6 @@ const DoctorProfilePage: React.FC = () => {
           <DoctorClinicDetails isDark={isDark} />
         </div>
       </div>
-      
     </div>
   );
 };

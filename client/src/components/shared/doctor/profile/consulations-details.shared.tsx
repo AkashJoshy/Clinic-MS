@@ -1,30 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Globe } from "lucide-react";
-import type {
-  FieldErrors,
-  UseFormRegister,
-  UseFormReset,
-  UseFormSetValue,
-  UseFormWatch,
-} from "react-hook-form";
-
 import { cn } from "@/lib/utils";
 import type { ConsulationDetailsSchema } from "@/schemas/doctor/doctor.schema";
 import { LABEL_CLASSES, SETTING_FIELDS } from "./clinic-details.shared";
-
-interface ConsultationDetailsProps {
-  details: ConsulationDetailsSchema;
-  isEditing: boolean;
-  primaryColor: string;
-  primaryStyle: React.CSSProperties;
-  fieldClasses: string;
-  errors: FieldErrors<ConsulationDetailsSchema>;
-  register: UseFormRegister<ConsulationDetailsSchema>;
-  watch: UseFormWatch<ConsulationDetailsSchema>;
-  setValue: UseFormSetValue<ConsulationDetailsSchema>;
-  consultationTypeIcon: React.ElementType;
-  isDark: boolean;
-}
+import type { ConsultationDetailsProps } from "@/types/doctor/profile.types";
 
 const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
   details,
@@ -65,7 +44,7 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
   return (
     <div>
       <h3
-        className={`mb-5 text-base font-semibold ${
+        className={`mb-5 mt-2 text-base font-semibold ${
           isDark ? "text-white" : "text-slate-900"
         }`}
       >
@@ -114,7 +93,6 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
           );
         })}
 
-        {/* Time zone */}
         <div>
           <label className={labelClasses}>
             <span className="inline-flex items-center gap-1.5">
@@ -135,7 +113,6 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
           )}
         </div>
 
-        {/* Consultation type */}
         <div>
           <label className={labelClasses}>
             <span className="inline-flex items-center gap-1.5">
@@ -165,9 +142,7 @@ const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
               )}
             </>
           ) : (
-            <p className={cn(valueClasses, "capitalize")}>
-              {details.mode}
-            </p>
+            <p className={cn(valueClasses, "capitalize")}>{details.mode}</p>
           )}
         </div>
       </div>

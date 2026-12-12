@@ -1,8 +1,9 @@
+import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { formatDateDisplay, normalizeGender } from "@/helpers/profile.helper";
 import { usePatientProfile } from "@/hooks/use-patient-profile.hook";
 import { useAuthStore } from "@/store";
 import type { PersonalDetailsProps } from "@/types/patient";
-import { Info, Mail, Pencil, Phone, User } from "lucide-react";
+import { Info, Lock, Mail, Pencil, Phone, User, UserRound } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import PersonalDetailsSkeleton from "../../skeletons/personal-details.skeleton";
@@ -57,30 +58,36 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
   const errorText = "text-xs text-red-600 mt-1";
 
   const primaryTint = {
-    backgroundColor: `color-mix(in srgb, ${primaryColor} 10%, white)`,
+    backgroundColor: `color-mix(in srgb, ${primaryColor} 12%, transparent)`,
     color: primaryColor,
   };
 
   const primaryButtonStyle = {
     backgroundColor: primaryColor,
-    color: "#ffffff",
+    color: getContrastTextColor(primaryColor),
   };
 
   return (
     <>
-      <div className="bg-white rounded-[10px] shadow-lg border border-gray-100 p-6 md:p-8">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">
-            Personal Details
-          </h3>
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-lg shadow-slate-200/60 md:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+              <UserRound className="h-5 w-5" style={{ color: primaryColor }} />
+              Personal Details
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Manage your personal and medical profile information
+            </p>
+          </div>
           {!isEditing && (
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="flex items-center gap-2 px-4 py-2 font-medium rounded-lg transition-colors duration-200 text-sm"
+              className="flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
               style={primaryTint}
             >
-              <Pencil className="w-4 h-4" />
+              <Pencil className="h-3.5 w-3.5" />
               Edit
             </button>
           )}
@@ -113,20 +120,22 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
             }
           })}
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
-            <div className="md:col-span-2">
-              <label className={labelClasses}>Full Name</label>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Full Name
+              </label>
 
               {isEditing ? (
                 <>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <User className="h-5 w-5 text-gray-400" />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                      <User className="h-4.5 w-4.5 text-slate-400" />
                     </div>
 
                     <input
                       type="text"
-                      className={`${inputClasses} pl-10`}
+                      className={`${inputClasses} rounded-xl pl-10`}
                       placeholder="Enter your full name"
                       {...register("displayName")}
                     />
@@ -137,50 +146,62 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   )}
                 </>
               ) : (
-                <div className={displayClasses}>
+                <p className="mt-1 text-sm font-semibold text-slate-900">
                   {patientProfile.displayName || "Not set"}
-                </div>
+                </p>
               )}
             </div>
 
-            <div>
-              <label className={labelClasses}>Email Address</label>
+            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
+              <div className="flex items-center justify-between gap-2">
+                <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                  Email Address
+                </label>
+                {!isEditing && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
+                    <Lock className="h-3 w-3" />
+                    Read-only
+                  </span>
+                )}
+              </div>
 
               {isEditing ? (
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                    <Mail className="h-4.5 w-4.5 text-slate-400" />
                   </div>
 
                   <input
                     type="email"
                     disabled
                     value={patientProfile.email}
-                    className={`${inputClasses} pl-10 cursor-not-allowed`}
+                    className={`${inputClasses} cursor-not-allowed rounded-xl pl-10`}
                   />
                 </div>
               ) : (
-                <div className={displayClasses}>
+                <p className="mt-1 truncate text-sm font-semibold text-slate-900">
                   {patientProfile.email || "Not set"}
-                </div>
+                </p>
               )}
             </div>
 
-            <div>
-              <label className={labelClasses}>Phone Number</label>
+            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Phone Number
+              </label>
 
               {isEditing ? (
                 <>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <Phone className="h-5 w-5 text-gray-400" />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                      <Phone className="h-4.5 w-4.5 text-slate-400" />
                     </div>
 
                     <input
                       type="tel"
                       disabled={patientProfile.phone !== ""}
                       value={patientProfile.phone}
-                      className={`${inputClasses} pl-10 cursor-not-allowed`}
+                      className={`${inputClasses} cursor-not-allowed rounded-xl pl-10`}
                     />
                   </div>
 
@@ -189,35 +210,39 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   )}
                 </>
               ) : (
-                <div className={displayClasses}>
+                <p className="mt-1 text-sm font-semibold text-slate-900">
                   {patientProfile.phone || "Not set"}
-                </div>
+                </p>
               )}
             </div>
 
-            <div>
-              <label className={labelClasses}>Date of Birth</label>
+            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Date of Birth
+              </label>
               {isEditing ? (
                 <input
                   {...register("dateOfBirth")}
                   type="date"
                   max={new Date().toISOString().split("T")[0]}
-                  className={inputClasses}
+                  className={`${inputClasses} rounded-xl`}
                 />
               ) : (
-                <div className={displayClasses}>
+                <p className="mt-1 text-sm font-semibold text-slate-900">
                   {formatDateDisplay(patientProfile.dateOfBirth)}
-                </div>
+                </p>
               )}
               {errors.dateOfBirth && (
                 <p className={errorText}>{errors.dateOfBirth.message}</p>
               )}
             </div>
 
-            <div>
-              <label className={labelClasses}>Gender</label>
+            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Gender
+              </label>
               {isEditing ? (
-                <select {...register("gender")} className={inputClasses}>
+                <select {...register("gender")} className={`${inputClasses} rounded-xl`}>
                   <option value="">Select Gender</option>
                   <option value="MALE">Male</option>
                   <option value="FEMALE">Female</option>
@@ -225,19 +250,21 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   <option value="PREFER NOT TO SAY">Prefer not to say</option>
                 </select>
               ) : (
-                <div className={displayClasses}>
+                <p className="mt-1 text-sm font-semibold text-slate-900">
                   {normalizeGender(patientProfile.gender) ?? "Not set"}
-                </div>
+                </p>
               )}
               {errors.gender && (
                 <p className={errorText}>{errors.gender.message}</p>
               )}
             </div>
 
-            <div>
-              <label className={labelClasses}>Blood Group</label>
+            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Blood Group
+              </label>
               {isEditing ? (
-                <select {...register("bloodGroup")} className={inputClasses}>
+                <select {...register("bloodGroup")} className={`${inputClasses} rounded-xl`}>
                   <option value="">Select Blood Group</option>
                   <option value="A+">A+</option>
                   <option value="A-">A-</option>
@@ -249,8 +276,17 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   <option value="O-">O-</option>
                 </select>
               ) : (
-                <div className={displayClasses}>
-                  {patientProfile.bloodGroup || "Not set"}
+                <div className="mt-1.5">
+                  {patientProfile.bloodGroup ? (
+                    <span
+                      className="inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-bold"
+                      style={primaryTint}
+                    >
+                      {patientProfile.bloodGroup}
+                    </span>
+                  ) : (
+                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                  )}
                 </div>
               )}
               {errors.bloodGroup && (
@@ -258,8 +294,10 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className="md:col-span-2">
-              <label className={labelClasses}>Allergies</label>
+            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Allergies
+              </label>
               {isEditing ? (
                 <>
                   <div className="flex gap-2">
@@ -274,19 +312,19 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                         }
                       }}
                       placeholder="Type an allergy and press Enter"
-                      className={inputClasses}
+                      className={`${inputClasses} rounded-xl`}
                     />
                     <button
                       type="button"
                       onClick={addAllergy}
-                      className="px-4 cursor-pointer py-2 text-white text-sm font-semibold rounded-lg"
+                      className="cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
                       style={primaryButtonStyle}
                     >
                       Add
                     </button>
                   </div>
                   {allergies.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
+                    <div className="flex flex-wrap gap-2 pt-2.5">
                       {allergies.map((item) => (
                         <span
                           key={item}
@@ -306,10 +344,21 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   )}
                 </>
               ) : (
-                <div className={displayClasses}>
-                  {patientProfile.allergies?.length
-                    ? patientProfile.allergies.join(", ")
-                    : "Not set"}
+                <div className="mt-1.5">
+                  {patientProfile.allergies?.length ? (
+                    <div className="flex flex-wrap gap-2">
+                      {patientProfile.allergies.map((item) => (
+                        <span
+                          key={item}
+                          className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                  )}
                 </div>
               )}
               {errors.allergies && (
@@ -319,8 +368,10 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className="md:col-span-2">
-              <label className={labelClasses}>Chronic Conditions</label>
+            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
+              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                Chronic Conditions
+              </label>
               {isEditing ? (
                 <>
                   <div className="flex gap-2">
@@ -335,19 +386,19 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                         }
                       }}
                       placeholder="Type a condition and press Enter"
-                      className={inputClasses}
+                      className={`${inputClasses} rounded-xl`}
                     />
                     <button
                       type="button"
                       onClick={addChronic}
-                      className="px-4 cursor-pointer py-2 text-white text-sm font-semibold rounded-lg"
+                      className="cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
                       style={primaryButtonStyle}
                     >
                       Add
                     </button>
                   </div>
                   {chronicConditions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
+                    <div className="flex flex-wrap gap-2 pt-2.5">
                       {chronicConditions.map((item) => (
                         <span
                           key={item}
@@ -367,10 +418,21 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                   )}
                 </>
               ) : (
-                <div className={displayClasses}>
-                  {patientProfile.chronicConditions?.length
-                    ? patientProfile.chronicConditions.join(", ")
-                    : "Not set"}
+                <div className="mt-1.5">
+                  {patientProfile.chronicConditions?.length ? (
+                    <div className="flex flex-wrap gap-2">
+                      {patientProfile.chronicConditions.map((item) => (
+                        <span
+                          key={item}
+                          className="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                  )}
                 </div>
               )}
               {errors.chronicConditions && (
@@ -382,17 +444,17 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
           </div>
 
           {isEditing && (
-            <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-end gap-3">
+            <div className="mt-8 flex flex-col justify-end gap-3 border-t border-slate-200 pt-6 sm:flex-row">
               <button
                 type="button"
                 onClick={handleCancel}
-                className="px-6 cursor-pointer py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-colors w-full sm:w-auto"
+                className="w-full cursor-pointer rounded-xl border border-slate-300 px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 sm:w-auto"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 cursor-pointer py-2.5 rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors w-full sm:w-auto shadow-sm"
+                className="w-full cursor-pointer rounded-xl px-5 py-2.5 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:w-auto"
                 style={primaryButtonStyle}
               >
                 Save Changes
