@@ -51,6 +51,8 @@ export class WalletController {
   ): Promise<void> {
     try {
       const { amount, transactionType } = req.body;
+      console.log(`Req.Body: `)
+      console.log(req.body)
 
       const result = await this._createWalletTopupOrderUseCase.execute({
         ownerId: (req.user as User)?.id!,

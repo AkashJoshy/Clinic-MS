@@ -158,6 +158,7 @@ export interface CurrentPlanCardProps {
   onToggleAutoRenew: () => void;
   onOpenCancelModal: () => void;
   onOpenPaymentMethods: () => void;
+  isLoading: boolean
   isDark: boolean
 }
 

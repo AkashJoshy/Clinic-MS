@@ -74,20 +74,18 @@ export class CreateWalletTopupOrderUseCase implements ICreateWalletTopupOrderUse
       });
 
     const walletTransaction =
-      await this._createWalletTransactionService.execute({
-        transactionType: data.transactionType,
+      await this._createWalletTransactionService.execute(
+        data.transactionType,
+        data.ownerId,
         orderId,
-        ownerId: data.ownerId,
-        walletId: wallet.id!,
-        role: user.role,
-        amount: data.amount,
+        wallet.id!,
+        user.role,
+        data.amount,
         currency,
-        paymentMethod: walletPaymentMethod.RAZORPAY,
-        source: walletTransactionSource.WALLET_TOPUP,
-        status: walletStatus.PENDING,
-        description:
-          "Wallet top-up initiated via Razorpay. Awaiting payment confirmation.",
-      });
+        walletPaymentMethod.RAZORPAY,
+        walletTransactionSource.WALLET_TOPUP,
+        walletStatus.PENDING,
+      );
 
     if (!walletTransaction) {
       throw new DatabaseError("Failed to create wallet transaction.");
@@ -113,7 +111,6 @@ export class CreateWalletTopupOrderUseCase implements ICreateWalletTopupOrderUse
       currency,
       orderId,
       status,
-    }
-    
+    };
   }
 }

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useDoctorSubscription } from "@/hooks/use-doctor-subscription.hook";
 import {
@@ -57,7 +56,6 @@ const DoctorSubscriptionPage = (roleOverride: {
     handleCloseInvoiceModal,
     handleOpenUpgradeModal,
     handleCloseUpgradeModal,
-    handleToggleAutoRenew,
     handleConfirmUpgrade,
     handleCancelSubscription,
     handleUpdatePaymentMethod,
@@ -69,10 +67,9 @@ const DoctorSubscriptionPage = (roleOverride: {
     creditAmount,
     payableAmount,
     currentPlanName,
+    isOverviewPending,
+    handleToggleAutoRenew
   } = useDoctorSubscription("doctor");
-
-  console.log(`History: `)
-  console.log(history)
 
   const user = useAuthStore((state) => state.users.doctor);
   const isDark = user?.theme === "DARK";
@@ -117,58 +114,54 @@ const DoctorSubscriptionPage = (roleOverride: {
     });
   };
 
-  const {
-    mutate: verifyRazorpayPayment,
-    isPending: isVerifyingRazorpay,
-  } = useMutate(verifySubscriptionRazorpay, {
-    onSuccess(data) {
-      const res = data?.data;
+  const { mutate: verifyRazorpayPayment, isPending: isVerifyingRazorpay } =
+    useMutate(verifySubscriptionRazorpay, {
+      onSuccess(data) {
+        const res = data?.data;
 
-      if (res) setSubscription(res);
-      refetchHistory();
+        if (res) setSubscription(res);
+        refetchHistory();
 
-      handleCloseUpgradeModal();
+        handleCloseUpgradeModal();
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    },
-  });
-
-  const {
-    mutate: createRazorpayOrder,
-    isPending: isCreatingRazorpayOrder,
-  } = useMutate(buySubscriptionWithRazorpay, {
-    onSuccess(data) {
-      if (data?.data) {
-        const order = data.data;
-        const { status, ...rest } = order;
-
-        openRazorpayCheckout({
-          order: rest,
-          description: `Subscription - ${upgradeTargetPlan?.name || "Plan"}`,
-          onSuccess: (response) => {
-            if (response && upgradeTargetPlan && doctor?.doctor?.id) {
-              verifyRazorpayPayment({
-                doctorId: doctor.doctor.id,
-                planId: upgradeTargetPlan.id,
-                status: "SUCCESS",
-                orderDetails: response,
-              });
-            }
-          },
-          onFailure: (error: any) => {
-            console.error("Subscription payment failed:", error);
-            toast.error(error?.description || "Payment failed");
-          },
-          onDismiss: () => {
-            // Dismissed by doctor
-          },
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
         });
-      }
-    },
-  });
+      },
+    });
+
+  const { mutate: createRazorpayOrder, isPending: isCreatingRazorpayOrder } =
+    useMutate(buySubscriptionWithRazorpay, {
+      onSuccess(data) {
+        if (data?.data) {
+          const order = data.data;
+          const { status, ...rest } = order;
+
+          openRazorpayCheckout({
+            order: rest,
+            description: `Subscription - ${upgradeTargetPlan?.name || "Plan"}`,
+            onSuccess: (response) => {
+              if (response && upgradeTargetPlan && doctor?.doctor?.id) {
+                verifyRazorpayPayment({
+                  doctorId: doctor.doctor.id,
+                  planId: upgradeTargetPlan.id,
+                  status: "SUCCESS",
+                  orderDetails: response,
+                });
+              }
+            },
+            onFailure: (error: any) => {
+              console.error("Subscription payment failed:", error);
+              toast.error(error?.description || "Payment failed");
+            },
+            onDismiss: () => {
+              // Dismissed by doctor
+            },
+          });
+        }
+      },
+    });
 
   const handleRazorpayPayment = () => {
     if (!upgradeTargetPlan) return;
@@ -186,9 +179,7 @@ const DoctorSubscriptionPage = (roleOverride: {
   return (
     <div
       className={`min-h-full space-y-7 rounded border p-4 shadow-2xs sm:p-6 lg:p-8 ${
-        isDark
-          ? "border-white/10 bg-white/[0.02]"
-          : "border-slate-200 bg-white"
+        isDark ? "border-white/10 bg-white/[0.02]" : "border-slate-200 bg-white"
       }`}
     >
       <SubscriptionHeader
@@ -203,6 +194,7 @@ const DoctorSubscriptionPage = (roleOverride: {
         onToggleAutoRenew={handleToggleAutoRenew}
         onOpenCancelModal={() => setIsCancelModalOpen(true)}
         onOpenPaymentMethods={() => setIsPaymentMethodModalOpen(true)}
+        isLoading={isOverviewPending}
         isDark={isDark}
       />
 
