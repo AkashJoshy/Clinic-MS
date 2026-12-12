@@ -54,6 +54,7 @@ import DoctorAppointmentDetailsPage from "./pages/doctor/appointment-details.pag
 import DoctorSettingsPage from "./pages/doctor/settings.page";
 import AdminSettingsPage from "./pages/admin/settings.page";
 import PlatformConfigInitializer from "./components/layout/platform-config-initializer.layout";
+import AdminProfilePage from "./pages/admin/profile.page";
 
 const router = createBrowserRouter([
   {
@@ -390,13 +391,7 @@ const router = createBrowserRouter([
                   },
                   {
                     path: "/admin/my-profile",
-                    element: (
-                      <UnderConstruction
-                        title="My Profile"
-                        backTo="/admin/dashboard"
-                        backLabel="Back to Dashboard"
-                      />
-                    ),
+                    element: <AdminProfilePage />
                   },
                   {
                     path: "/admin/settings",

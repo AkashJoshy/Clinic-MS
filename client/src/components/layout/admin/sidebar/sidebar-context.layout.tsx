@@ -5,6 +5,7 @@ import {
 } from "@/constants/sidebar.constant";
 import NavSection from "./nav-section.layout";
 import { ROLE_VALUES } from "@/constants/role.constants";
+import { useAuthStore } from "@/store";
 
 interface Props {
   collapsed: boolean;
@@ -12,9 +13,13 @@ interface Props {
 }
 
 const SidebarContent: React.FC<Props> = ({ collapsed, setCollapsed }) => {
+
+  const admin = useAuthStore(state => state.users.admin)
+  const isDark = admin?.theme === "DARK"
+
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar">
+      <div className={`flex-1 overflow-y-auto overflow-x-hidden no-scrollbar ${isDark ? "custom-scrollbar scrollbar-dark" : "custom-scrollbar scrollbar-light"} `}>
         <NavSection
           title="Main Menu"
           items={ADMIN_TOP_NAV_ITEMS}

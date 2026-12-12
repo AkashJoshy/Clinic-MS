@@ -5,6 +5,8 @@ const PATIENTS_BASE = "/patients";
 const SUBSCRIPTIONS_BASE = "/subscriptions";
 const PLATFORM_SETTINGS_BASE = "/platform-settings";
 const COLOR_PALETTE_BASE = "/color-palette";
+const PROFILE_BASE = "/profile";
+const ADDRESSES_BASE = "/addresses";
 
 export const ADMIN_ENDPOINTS = {
   DASHBOARD: {
@@ -62,5 +64,13 @@ export const ADMIN_ENDPOINTS = {
   },
   USERS: {
     BASE: "/users",
+  },
+  PROFILE: {
+    BASE: PROFILE_BASE,
+    UPDATE: PROFILE_BASE,
+  },
+  ADDRESSES: {
+    BASE: ADDRESSES_BASE,
+    UPDATE_ONE: `${ADDRESSES_BASE}/:ownerId`,
   },
 };

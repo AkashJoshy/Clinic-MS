@@ -14,11 +14,14 @@ import {
   adminDepartmentController,
   adminDoctorController,
   adminPatientController,
+  adminProfileController,
   adminSubscriptionPlanController,
   colorPaletteController,
   platformSettingsController,
 } from "../../container/index.ts";
 import { validateAdminAccess } from "../middlewares/validate-admin-access.middleware.ts";
+import { updateAdminProfileSchema } from "../schemas/admin/profile.schema.ts";
+import { updateAddressSchema } from "../schemas/shared/address.schema.ts";
 
 const router = Router();
 
@@ -279,6 +282,28 @@ router.get(
   validateAdminAccess,
   async (req, res, next) => {
      await adminDashboardController.getDashboardStats(req, res, next)
+  },
+);
+
+router.patch(
+  ADMIN_ENDPOINTS["PROFILE"]["UPDATE"],
+  authenticateUser,
+  authorizeUser,
+  validateAdminAccess,
+  validate(updateAdminProfileSchema),
+  async (req, res, next) => {
+    await adminProfileController.updateProfile(req, res, next);
+  },
+);
+
+router.put(
+  ADMIN_ENDPOINTS["ADDRESSES"]["UPDATE_ONE"],
+  authenticateUser,
+  authorizeUser,
+  validateAdminAccess,
+  validate(updateAddressSchema),
+  async (req, res, next) => {
+    await adminProfileController.updateAddress(req, res, next);
   },
 );
 

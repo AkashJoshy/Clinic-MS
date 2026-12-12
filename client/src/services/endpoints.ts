@@ -19,6 +19,7 @@ export const ENDPOINTS = {
     GOOGLE_CALLBACK: "/auth/google/callback",
   },
   ADMIN: {
+    UPDATE_USER_DETAILS: "/admin/profile",
     ADD_DEPARTMENT: "/admin/departments",
     DEPARTMENTS: "/admin/departments",
     DOCTORS: "/admin/doctors",
@@ -29,6 +30,7 @@ export const ENDPOINTS = {
     GET_ALL_COLOR_PALETTES: "/admin/color-palette",
     DEPARTMENT_DISTRIBUTION: "/admin/dashboard/department-distribution",
     DASHBOARD_STATS: "/admin/dashboard/stats",
+    UPDATE_ADDRESS: (ownerId: string) => `/admin/addresses/${ownerId}`,
     EDIT_COLOR_PALETTE: (id: string) => `/admin/color-palette/${id}`,
     TOGGLE_COLOR_PALETTE: (id: string) => `/admin/color-palette/${id}/status`,
     UPDATE_SUBSCRIPTION: (planId: string) => `/admin/subscriptions/${planId}`,

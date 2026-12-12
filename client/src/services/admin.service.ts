@@ -22,7 +22,8 @@ import type {
   UpdateSubscriptionStatusData,
 } from "@/types/subscription";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
+import type { AdminUserDetailsForm, ColorPaletteFormData } from "@/schemas/admin/admin.schema";
+import type { AddressForm } from "@/schemas/patient/address.schema";
 
 export const addDepartment = async (data: Omit<DepartmentData, "id">) => {
   try {
@@ -600,6 +601,47 @@ export const dashboardStats = async () => {
     }
 
     return {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const updateAdminUserDetails = async (payload: AdminUserDetailsForm) => {
+  try {
+    const res = await api.patch(
+      ENDPOINTS.ADMIN.UPDATE_USER_DETAILS,
+      payload,
+      { authRole: ROLE_VALUES.lower.ADMIN },
+    );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    throw {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
+export const updateAdminAddress = async (addressData: AddressForm) => {
+  try {
+    const { ownerId, ...data } = addressData;
+    const res = await api.put(
+      ENDPOINTS.ADMIN.UPDATE_ADDRESS(ownerId),
+      data,
+      { authRole: ROLE_VALUES.lower.ADMIN },
+    );
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    throw {
       success: false,
       message: error.message || "Network Error",
     };

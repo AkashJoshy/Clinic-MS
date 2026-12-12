@@ -52,6 +52,9 @@ import { ToggleColorPaletteStatusUseCase } from "../../application/use-cases/adm
 import { AdminDashboardController } from "../../presentation/controllers/admin/dashboard.controller.ts";
 import { GetDepartmentDistributionUseCase } from "../../application/use-cases/admin/dashboard/get-department-distribution.usecase.ts";
 import { GetDashboardStatsUseCase } from "../../application/use-cases/admin/dashboard/get-dashboard-stats.usecase.ts";
+import { UpdateAdminProfileUseCase } from "../../application/use-cases/admin/profile/update-admin-profile.usecase.ts";
+import { UpdateAdminAddressUseCase } from "../../application/use-cases/admin/profile/update-admin-address.usecase.ts";
+import { AdminProfileController } from "../../presentation/controllers/admin/profile.controller.ts";
 
 // Service-Usecase
 
@@ -201,6 +204,15 @@ const getDashboardStatsUseCase = new GetDashboardStatsUseCase(
   mongooseSubscriptionPlanRepository,
 );
 
+const updateAdminProfileUseCase = new UpdateAdminProfileUseCase(
+  mongooseUserRepository,
+);
+
+const updateAdminAddressUseCase = new UpdateAdminAddressUseCase(
+  mongooseUserRepository,
+  mongooseAddressRepository,
+);
+
 // Controllers
 export const adminDepartmentController = new DepartmentController(
   addDepartmentUseCase,
@@ -249,4 +261,9 @@ export const colorPaletteController = new ColorPaletteController(
 export const adminDashboardController = new AdminDashboardController(
   getDepartmentDistributionUseCase,
   getDashboardStatsUseCase,
+);
+
+export const adminProfileController = new AdminProfileController(
+  updateAdminProfileUseCase,
+  updateAdminAddressUseCase,
 );
