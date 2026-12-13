@@ -9,6 +9,7 @@ export class ColorPalettePersistenceMapper {
       name: doc.name,
       colors: { ...doc.colors },
       isActive: doc.isActive,
+      isDefault: doc.isDefault,
       createdAt: doc.createdAt ?? null,
       updatedAt: doc.updatedAt ?? null,
     });
@@ -20,6 +21,7 @@ export class ColorPalettePersistenceMapper {
       name: entity.name,
       colors: { ...entity.colors },
       isActive: entity.isActive,
+      isDefault: entity.isDefault,
       createdAt: entity.createdAt ?? null,
       updatedAt: entity.updatedAt ?? null,
     };

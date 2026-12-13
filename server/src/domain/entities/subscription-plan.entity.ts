@@ -21,6 +21,7 @@ export class SubscriptionPlan {
     public status: SubscriptionPlanStatus,
     public features: SubscriptionFeature[],
     public activeSubscribersCount: number,
+    public paletteIds: string[],
     public readonly createdAt: Date | null,
     public updatedAt: Date | null,
   ) {}
@@ -40,6 +41,7 @@ export class SubscriptionPlan {
       props.status,
       props.features,
       props.activeSubscribersCount,
+      props.paletteIds,
       props.createdAt,
       props.updatedAt,
     );
@@ -118,9 +120,11 @@ export class SubscriptionPlan {
 
   updateActiveSubscribersCount(count: number): void {
     if (!Number.isSafeInteger(count) || count < 0) {
-      throw new Error("Active subscribers count must be a non-negative integer.");
+      throw new Error(
+        "Active subscribers count must be a non-negative integer.",
+      );
     }
-   
+
     this.activeSubscribersCount = count;
   }
 }

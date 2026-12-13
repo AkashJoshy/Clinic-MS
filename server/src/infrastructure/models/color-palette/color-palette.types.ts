@@ -6,6 +6,7 @@ export interface IPersistenceColorPalette extends Document {
   name: string;
   colors: PaletteColors;
   isActive: boolean;
+  isDefault: boolean;
   createdAt: Date | null;
   updatedAt: Date | null;
 }

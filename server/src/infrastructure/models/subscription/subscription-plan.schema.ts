@@ -1,9 +1,11 @@
 import { Schema } from "mongoose";
 import type { SubscriptionFeature } from "../../../domain/types/subscription-plan.types.ts";
 import type { ISubscriptionPlanPersistence } from "./subscription-plan.types.ts";
-import { BILLING_CYCLE, ENTITY_STATUS } from "../../../domain/constants/status.constants.ts";
+import {
+  BILLING_CYCLE,
+  ENTITY_STATUS,
+} from "../../../domain/constants/status.constants.ts";
 import { subscriptionFeatureSchema } from "../shared/shared.schema.ts";
-
 
 export const subscriptionPlanSchema = new Schema<ISubscriptionPlanPersistence>(
   {
@@ -75,6 +77,12 @@ export const subscriptionPlanSchema = new Schema<ISubscriptionPlanPersistence>(
         validator: Number.isSafeInteger,
         message: "Active subscribers count must be a non-negative integer.",
       },
+    },
+    paletteIds: {
+      type: [Schema.Types.ObjectId],
+      required: true,
+      ref: "ColorPalette",
+      default: [],
     },
   },
   {

@@ -43,13 +43,15 @@ export const ColorPaletteSchema = new Schema<IColorPalette>(
       trim: true,
       unique: true,
     },
-
     colors: {
       type: PaletteColorsSchema,
       required: true,
     },
-
     isActive: {
+      type: Boolean,
+      required: true,
+    },
+    isDefault: {
       type: Boolean,
       required: true,
     },

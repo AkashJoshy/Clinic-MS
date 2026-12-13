@@ -1,17 +1,10 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Star, Trash2 } from "lucide-react";
 
 import ColorPalettePreview from "./color-palette-preview.component";
-import type { ColorPalette } from "@/types/admin/color-palette.types";
 import { getColorPaletteCardTheme } from "@/helpers/admin/subscription.helper";
-
-interface ColorPaletteCardProps {
-  palette: ColorPalette;
-  isDark: boolean;
-  onEdit: (palette: ColorPalette) => void;
-  onDelete: (palette: ColorPalette) => void;
-}
+import type { ColorPaletteCardProps } from "@/types/subscription";
 
 const humanize = (key: string) => {
   const spaced = key
@@ -28,6 +21,8 @@ const ColorPaletteCard: React.FC<ColorPaletteCardProps> = ({
   isDark,
   onEdit,
   onDelete,
+  onMakeDefault,
+  isMakingDefault = false,
 }) => {
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
@@ -80,6 +75,13 @@ const ColorPaletteCard: React.FC<ColorPaletteCardProps> = ({
             >
               {palette.isActive ? "Active" : "Inactive"}
             </span>
+
+            {palette.isDefault && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold text-primary">
+                <Star size={9} className="fill-current" />
+                Default
+              </span>
+            )}
           </div>
 
           <p
@@ -130,6 +132,27 @@ const ColorPaletteCard: React.FC<ColorPaletteCardProps> = ({
 
       <div className={`mt-3 rounded-xl border p-3 ${theme.preview}`}>
         <ColorPalettePreview colors={palette.colors} isDark={isDark} compact />
+      </div>
+
+      <div className="mt-3 flex items-center justify-end">
+        <button
+          type="button"
+          disabled={Boolean(palette.isDefault) || isMakingDefault}
+          onClick={() => onMakeDefault(palette.id)}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+            palette.isDefault
+              ? "cursor-default bg-primary/15 text-primary"
+              : isDark
+                ? "cursor-pointer border border-white/10 bg-white/5 text-slate-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                : "cursor-pointer border border-slate-200 bg-slate-50 text-slate-700 hover:border-primary/40 hover:bg-primary/10 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+          }`}
+        >
+          <Star
+            size={12}
+            className={palette.isDefault ? "fill-current" : ""}
+          />
+          <span>{palette.isDefault ? "Default Palette" : "Make Default"}</span>
+        </button>
       </div>
     </motion.div>
   );

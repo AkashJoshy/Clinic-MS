@@ -34,6 +34,12 @@ export class ColorPaletteRepository
     return docs.map((doc) => this.toDomain(doc));
   }
 
+  async findDefaultPalette(): Promise<ColorPalette | null> {
+    const doc = await ColorPaletteModel.findOne({ isDefault: true }).lean();
+
+    return doc ? this.toDomain(doc) : null;
+  }
+
   async existsByPaletteName(name: string): Promise<boolean> {
     const exists = await ColorPaletteModel.exists({ name }).lean();
 

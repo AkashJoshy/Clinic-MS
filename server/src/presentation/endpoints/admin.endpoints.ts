@@ -60,6 +60,7 @@ export const ADMIN_ENDPOINTS = {
     UPDATE: {
       UPDATE_ONE: `${COLOR_PALETTE_BASE}/:paletteId`,
       TOGGLE_STATUS: `${COLOR_PALETTE_BASE}/:paletteId/status`,
+      MAKE_DEFAULT: `${COLOR_PALETTE_BASE}/:paletteId/default`,
     },
   },
   USERS: {

@@ -34,6 +34,7 @@ export const subscriptionSchema = z.object({
     .max(30, "Badge text cannot exceed 30 characters.")
     .optional(),
   colorTheme: z.string(),
+  paletteIds: z.array(z.string()).default([]),
   features: z
     .array(featureSchema)
     .min(1, "Please add at least one feature to this plan."),

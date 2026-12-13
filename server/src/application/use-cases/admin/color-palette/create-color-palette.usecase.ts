@@ -32,6 +32,12 @@ export class CreateColorPaletteUseCase implements ICreateColorPaletteUseCase {
       updatedAt: null,
     });
 
+    const isDefaultPalette = await this._colorPaletteRepository.findDefaultPalette()
+
+    if (!isDefaultPalette) {
+      palette.makeDefault()
+    }
+
     const savedColorPalette = await this._colorPaletteRepository.save(palette);
 
     if (!savedColorPalette) {

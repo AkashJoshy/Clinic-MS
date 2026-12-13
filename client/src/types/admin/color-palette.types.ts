@@ -7,6 +7,7 @@ export interface ColorPalette {
   name: string;
   colors: PaletteColors;
   isActive: boolean;
+  isDefault?: boolean;
 }
 
 export type CalendarStatus = (typeof CALENDAR_STATUSES)[number];

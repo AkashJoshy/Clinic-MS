@@ -569,6 +569,30 @@ export const toggleColorPaletteStatus = async (id: string) => {
   }
 };
 
+export const makeDefaultColorPalette = async (id: string) => {
+  try {
+    console.log(`Id of the ColorPalette" ${id}`)
+    const res = await api.patch(
+      ENDPOINTS.ADMIN.MAKE_DEFAULT_COLOR_PALETTE(id),
+      {},
+      {
+        authRole: ROLE_VALUES.lower.ADMIN,
+      },
+    );
+
+    return res.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw error.response.data;
+    }
+
+    throw {
+      success: false,
+      message: error.message || "Network Error",
+    };
+  }
+};
+
 export const departmentDistribution = async () => {
   try {
     const res = await api.get(ENDPOINTS.ADMIN.DEPARTMENT_DISTRIBUTION, {

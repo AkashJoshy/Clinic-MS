@@ -1,4 +1,4 @@
-import type { Document } from "mongoose";
+import type { Document, Types } from "mongoose";
 import type { BillingCycle, SubscriptionFeature, SubscriptionPlanStatus } from "../../../domain/types/subscription-plan.types.ts";
 
 export interface ISubscriptionPlanPersistence extends Document {
@@ -14,6 +14,7 @@ export interface ISubscriptionPlanPersistence extends Document {
   status: SubscriptionPlanStatus;
   features: SubscriptionFeature[];
   activeSubscribersCount: number;
+  paletteIds: Types.ObjectId[];
   createdAt?: Date;
   updatedAt?: Date;
 }

@@ -1,15 +1,8 @@
 import React from "react";
 import { Pencil, Users, Power, Flame } from "lucide-react";
-import type { SubscriptionPlan } from "@/types/subscription";
 import SubscriptionFeatureItem from "./subscription-feature-item.component";
 import { getSubscriptionCardTheme } from "@/helpers/admin/subscription.helper";
-
-interface SubscriptionCardProps {
-  plan: SubscriptionPlan;
-  onEdit: (plan: SubscriptionPlan) => void;
-  onToggleStatus: (plan: SubscriptionPlan) => void;
-  isDark: boolean;
-}
+import type { SubscriptionCardProps } from "@/types/subscription";
 
 const DEFAULT_COLOR = "#10B981";
 
@@ -48,13 +41,11 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
     <article
       className={`relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border p-4 transition-all duration-300 sm:p-5 lg:p-6 ${theme.card}`}
     >
-      {/* Plan color top bar */}
       <div
         className="absolute inset-x-0 top-0 h-1"
         style={{ backgroundColor: planColor }}
       />
 
-      {/* Status and badges */}
       <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span
@@ -91,7 +82,6 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         )}
       </div>
 
-      {/* Plan details */}
       <div className="min-w-0 space-y-1.5">
         <h3
           className={`break-words text-lg font-bold tracking-tight sm:text-xl ${theme.heading}`}
@@ -112,7 +102,6 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         </p>
       </div>
 
-      {/* Pricing and subscribers */}
       <div
         className={`my-4 grid min-w-0 grid-cols-1 gap-4 border-y py-4 sm:my-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center ${theme.divider}`}
       >
@@ -159,7 +148,6 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         </div>
       </div>
 
-      {/* Included features */}
       <div className="mb-5 min-w-0 flex-1 space-y-2.5 sm:mb-6">
         <div
           className={`flex min-w-0 items-center justify-between gap-2 text-xs font-semibold ${theme.featureHeading}`}
@@ -184,7 +172,6 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         </ul>
       </div>
 
-      {/* Actions */}
       <div
         className={`mt-auto flex min-w-0 items-center gap-2 border-t pt-4 ${theme.divider}`}
       >

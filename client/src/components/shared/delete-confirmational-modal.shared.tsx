@@ -13,6 +13,7 @@ export interface DeleteModelProps {
   status: "ACTIVE" | "INACTIVE";
   service: () => void;
   closeDeleteBox: () => void;
+  isLoading: boolean;
   isDark: boolean;
 }
 
@@ -22,6 +23,7 @@ function DeleteConfirmationalModal({
   action,
   service,
   closeDeleteBox,
+  isLoading,
   isDark,
 }: DeleteModelProps) {
   const firstLetter = action[0];
@@ -29,7 +31,7 @@ function DeleteConfirmationalModal({
 
   const isDanger = action === "DELETE" || action === "BLOCK";
 
-  const theme = getDeleteConfirmationalModalTheme(isDark)
+  const theme = getDeleteConfirmationalModalTheme(isDark);
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
@@ -99,18 +101,22 @@ function DeleteConfirmationalModal({
           <Button
             type="button"
             onClick={service}
-            className={
-              isDanger
-                ? "bg-rose-500 text-white hover:bg-rose-600"
-                : "bg-primary/75 text-black hover:bg-primary"
-            }
+            disabled={isLoading}
+            className={`
+    ${
+      isDanger
+        ? "bg-rose-500 text-white hover:bg-rose-600"
+        : "bg-primary/75 text-black hover:bg-primary"
+    }
+    ${isLoading ? "cursor-not-allowed opacity-70" : "cursor-pointer"}
+  `}
           >
-            {updatedAction}
+            {isLoading ? "Processing..." : updatedAction}
           </Button>
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
 

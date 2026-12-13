@@ -33,6 +33,8 @@ export const ENDPOINTS = {
     UPDATE_ADDRESS: (ownerId: string) => `/admin/addresses/${ownerId}`,
     EDIT_COLOR_PALETTE: (id: string) => `/admin/color-palette/${id}`,
     TOGGLE_COLOR_PALETTE: (id: string) => `/admin/color-palette/${id}/status`,
+    MAKE_DEFAULT_COLOR_PALETTE: (id: string) =>
+      `/admin/color-palette/${id}/default`,
     UPDATE_SUBSCRIPTION: (planId: string) => `/admin/subscriptions/${planId}`,
     UPDATE_SUBSCRIPTION_STATUS: (planId: string) =>
       `/admin/subscriptions/${planId}/status`,

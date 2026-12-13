@@ -12,19 +12,11 @@ import {
 import type {
   SubscriptionPlan,
   SubscriptionFeature,
+  SubscriptionFormModalProps,
 } from "@/types/subscription";
-
 import SubscriptionFeaturesManager from "./subscription-features-manager.component";
+import { SubscriptionPaletteSelector } from "./subscription-palette-selector.component";
 import { getSubscriptionFormModalTheme } from "@/helpers/admin/subscription.helper";
-
-interface SubscriptionFormModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSubmit: (values: SubscriptionFormValues) => void;
-  initialData?: SubscriptionPlan | null;
-  isSubmitting?: boolean;
-  isDark: boolean;
-}
 
 const DEFAULT_COLOR = "#10B981";
 
@@ -47,6 +39,7 @@ const getDefaultValues = (
   isPopular: data?.isPopular ?? false,
   badgeText: data?.badgeText ?? "",
   colorTheme: getPlanColor(data?.colorTheme),
+  paletteIds: data?.paletteIds ?? [],
   features: data?.features ?? [],
 });
 
@@ -55,6 +48,7 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
   onClose,
   onSubmit,
   initialData,
+  palettes = [],
   isSubmitting = false,
   isDark,
 }) => {
@@ -337,7 +331,20 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
             }}
           />
 
-          {/* Popular Plan */}
+          <Controller
+            name="paletteIds"
+            control={control}
+            render={({ field }) => (
+              <SubscriptionPaletteSelector
+                value={field.value ?? []}
+                onChange={field.onChange}
+                palettes={palettes}
+                isDark={isDark}
+                error={errors.paletteIds?.message}
+              />
+            )}
+          />
+
           <div className={`p-4 rounded-xl border space-y-3 ${theme.section}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <label className="flex items-center gap-2 cursor-pointer select-none">

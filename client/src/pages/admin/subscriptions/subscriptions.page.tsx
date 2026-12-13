@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, SearchX, RotateCcw, Layers, Palette } from "lucide-react";
 import { useAuthStore } from "@/store";
@@ -49,6 +49,8 @@ const SubscriptionsPage = () => {
     currentTotalItems,
     handlePageChange,
     itemsPerPage,
+    palettes,
+    fetchColorPalettes,
   } = useSubscriptions();
 
   const theme = getSubscriptionsPageTheme(isDark);
@@ -69,7 +71,10 @@ const SubscriptionsPage = () => {
       >
         <button
           type="button"
-          onClick={() => setActiveTab("PLANS")}
+          onClick={() => {
+            setActiveTab("PLANS");
+            void fetchColorPalettes();
+          }}
           className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-all duration-200 ${
             activeTab === "PLANS" ? theme.activeTab : theme.inactiveTab
           }`}
@@ -202,6 +207,7 @@ const SubscriptionsPage = () => {
             onClose={handleCloseFormModal}
             onSubmit={handleSubmitForm}
             initialData={editingPlan}
+            palettes={palettes}
             isDark={isDark}
           />
 

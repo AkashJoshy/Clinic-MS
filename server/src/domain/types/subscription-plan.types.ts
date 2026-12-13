@@ -24,6 +24,7 @@ export interface SubscriptionPlanProps {
   status: SubscriptionPlanStatus;
   features: SubscriptionFeature[];
   activeSubscribersCount: number;
+  paletteIds: string[];
   createdAt: Date | null;
   updatedAt: Date | null;
 }

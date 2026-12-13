@@ -15,7 +15,7 @@ export type PaletteColors = Record<CalendarStatus, string>;
 
 export type BaseColorPalette = Omit<
   ColorPalette,
-  "activate" | "updateDetails" | "deactivate"
+  "activate" | "updateDetails" | "deactivate" | "makeDefault" | "isDefaultpalette"
 >;
 
 export type SafeColorPalette = Omit<BaseColorPalette, "createdAt">;
@@ -25,6 +25,7 @@ export interface ColorPaletteProps {
   name: string;
   colors: PaletteColors;
   isActive: boolean;
+  isDefault: boolean;
   createdAt: Date | null;
   updatedAt: Date | null;
 }

@@ -22,6 +22,7 @@ export class SubscriptionPlanPersistenceMapper {
         isIncluded: feature.isIncluded,
       })),
       activeSubscribersCount: doc.activeSubscribersCount,
+      paletteIds: doc.paletteIds.map((paletteId) => paletteId.toString()),
       createdAt: doc.createdAt ?? null,
       updatedAt: doc.updatedAt ?? null,
     });
@@ -48,6 +49,9 @@ export class SubscriptionPlanPersistenceMapper {
         isIncluded: feature.isIncluded,
       })),
       activeSubscribersCount: entity.activeSubscribersCount,
+      paletteIds: entity.paletteIds.map(
+        (paletteId) => new Types.ObjectId(paletteId),
+      ),
       ...(entity.createdAt && { createdAt: entity.createdAt ?? null }),
       ...(entity.updatedAt && { updatedAt: entity.updatedAt ?? null }),
     };

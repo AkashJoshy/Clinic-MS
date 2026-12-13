@@ -3,14 +3,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Palette, Layers, Trash2, AlertTriangle, X } from "lucide-react";
 import ColorPaletteCard from "./color-palette-card.component";
 import ColorPaletteFormModal from "./color-palette-form-modal.component";
+import ColorPaletteCardSkeleton from "@/components/shared/skeletons/color-palette-card.skeleton";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import { INITIAL_PALETTES } from "@/constants/color-palette.constant";
 import type { SkeletonCardProps } from "@/types/common";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import {
   createColorPalette,
   editColorPalette,
   getAllColorPalettes,
+  makeDefaultColorPalette,
   toggleColorPaletteStatus,
 } from "@/services/admin.service";
 import toast from "react-hot-toast";
@@ -19,7 +20,8 @@ import DeleteConfirmationalModal from "@/components/shared/delete-confirmational
 import { getColorPaletteManagementTheme } from "@/helpers/admin/subscription.helper";
 
 const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
-  const [palettes, setPalettes] = useState<ColorPalette[]>(INITIAL_PALETTES);
+  const [palettes, setPalettes] = useState<ColorPalette[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingPalette, setEditingPalette] = useState<ColorPalette | null>(
     null,
@@ -30,6 +32,7 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
 
   const fetchColorPalettes = async () => {
     try {
+      setIsLoading(true);
       const res = await getAllColorPalettes();
 
       console.log("Response from Color Palette API:", res);
@@ -41,6 +44,8 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
       }
     } catch (error) {
       toast.error("Error while fetching color palettes");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -97,6 +102,21 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
       },
     },
   );
+
+  const { mutate: makeDefaultMutate, isPending: isMakeDefaultMutate } =
+    useMutate(makeDefaultColorPalette, {
+      onSuccess(data) {
+        if (data?.data) {
+          setPalettes((previous) =>
+            previous.map((palette) =>
+              palette.id === data.data.id
+                ? { ...palette, ...data.data, isDefault: true }
+                : palette,
+            ),
+          );
+        }
+      },
+    });
 
   const theme = getColorPaletteManagementTheme(isDark)
 
@@ -193,7 +213,13 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
         </div>
       </div>
 
-      {palettes.length === 0 ? (
+      {isLoading ? (
+        <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, idx) => (
+            <ColorPaletteCardSkeleton key={idx} isDark={isDark} />
+          ))}
+        </div>
+      ) : palettes.length === 0 ? (
         <div
           className={`flex flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-16 text-center ${theme.section}`}
         >
@@ -233,6 +259,8 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
                 isDark={isDark}
                 onEdit={handleOpenEdit}
                 onDelete={handleRequestDelete}
+                onMakeDefault={(target) => makeDefaultMutate(target)}
+                isMakingDefault={isMakeDefaultMutate}
               />
             ))}
           </motion.div>
@@ -257,6 +285,7 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
             status={deletingPalette.isActive === true ? "ACTIVE" : "INACTIVE"}
             service={handleConfirmDelete}
             closeDeleteBox={() => setDeletingPalette(null)}
+            isLoading={isToggleMutate}
             isDark={isDark}
           />
         )}

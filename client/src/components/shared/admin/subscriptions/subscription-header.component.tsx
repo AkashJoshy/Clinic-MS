@@ -1,22 +1,8 @@
 import React from "react";
 import { CreditCard, Plus, Search } from "lucide-react";
-import type { PlanStatus } from "@/types/subscription";
+import type { SubscriptionHeaderProps } from "@/types/subscription";
 import AdminPageHeader from "../../page-header.shared";
 import { getSubscriptionHeaderTheme } from "@/helpers/admin/subscription.helper";
-
-interface SubscriptionHeaderProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-  statusFilter: "ALL" | PlanStatus;
-  onStatusFilterChange: (status: "ALL" | PlanStatus) => void;
-  onOpenCreateModal: () => void;
-  counts: {
-    all: number;
-    active: number;
-    inactive: number;
-  };
-  isDark: boolean;
-}
 
 const FILTERS = [
   { value: "ALL", label: "All" },

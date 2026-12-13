@@ -49,6 +49,7 @@ import { EditColorPaletteUseCase } from "../../application/use-cases/admin/color
 import { GetAllColorPaletteUseCase } from "../../application/use-cases/admin/color-palette/get-all-color-palette.usecase.ts";
 import { GetColorPaletteUseCase } from "../../application/use-cases/admin/color-palette/get-color-palette.usecase.ts";
 import { ToggleColorPaletteStatusUseCase } from "../../application/use-cases/admin/color-palette/toggle-color-palette-status.usecase.ts";
+import { MakeDefaultColorPaletteUseCase } from "../../application/use-cases/admin/color-palette/make-default-color-palette.usecase.ts";
 import { AdminDashboardController } from "../../presentation/controllers/admin/dashboard.controller.ts";
 import { GetDepartmentDistributionUseCase } from "../../application/use-cases/admin/dashboard/get-department-distribution.usecase.ts";
 import { GetDashboardStatsUseCase } from "../../application/use-cases/admin/dashboard/get-dashboard-stats.usecase.ts";
@@ -191,6 +192,10 @@ const toggleColorPaletteStatusUseCase = new ToggleColorPaletteStatusUseCase(
   mongooseColorPaletteRepository,
 );
 
+const makeDefaultColorPaletteUseCase = new MakeDefaultColorPaletteUseCase(
+  mongooseColorPaletteRepository,
+);
+
 const getDepartmentDistributionUseCase = new GetDepartmentDistributionUseCase(
   mongooseDepartmentRepository,
   mongooseDoctorRepository,
@@ -256,6 +261,7 @@ export const colorPaletteController = new ColorPaletteController(
   getColorPaletteUseCase,
   editColorPaletteUseCase,
   toggleColorPaletteStatusUseCase,
+  makeDefaultColorPaletteUseCase,
 );
 
 export const adminDashboardController = new AdminDashboardController(

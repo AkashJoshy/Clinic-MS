@@ -1,3 +1,4 @@
+import { BadRequestError } from "../errors/bad-request.error.ts";
 import { ConflictError } from "../errors/conflict.error.ts";
 import type {
   ColorPaletteProps,
@@ -11,6 +12,7 @@ export class ColorPalette {
     public name: string,
     public colors: PaletteColors,
     public isActive: boolean,
+    public isDefault: boolean,
     public readonly createdAt: Date | null,
     public updatedAt: Date | null,
   ) {}
@@ -21,21 +23,22 @@ export class ColorPalette {
       props.name,
       { ...props.colors },
       props.isActive,
+      props.isDefault,
       props.createdAt,
       props.updatedAt,
     );
   }
 
   static createActive(
-    props: Omit<ColorPaletteProps, "isActive">,
+    props: Omit<ColorPaletteProps, "isActive" | "isDefault">,
   ): ColorPalette {
-    return ColorPalette.create({ ...props, isActive: true });
+    return ColorPalette.create({ ...props, isActive: true, isDefault: false });
   }
 
   static createInactive(
-    props: Omit<ColorPaletteProps, "isActive">,
+    props: Omit<ColorPaletteProps, "isActive" | "isDefault">,
   ): ColorPalette {
-    return ColorPalette.create({ ...props, isActive: false });
+    return ColorPalette.create({ ...props, isActive: false, isDefault: false });
   }
 
   updateDetails(data: UpdatePaletteProps): void {
@@ -63,4 +66,21 @@ export class ColorPalette {
 
     this.isActive = false;
   }
+
+  makeDefault() {
+    if (this.isDefault) {
+      throw new ConflictError("Color palette is already default");
+    }
+
+    this.isDefault = true;
+  }
+
+  isDefaultpalette() {
+    if (this.isDefault) {
+      throw new BadRequestError(
+        "The default color palette cannot be deactivated. Please assign another palette as the default first.",
+      );
+    }
+  }
+  
 }

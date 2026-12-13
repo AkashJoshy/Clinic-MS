@@ -7,12 +7,14 @@ import type {
   SubscriptionStats,
 } from "@/types/subscription";
 import type { SubscriptionFormValues } from "@/schemas/admin/subscription.schema";
+import type { ColorPalette } from "@/types/admin/color-palette.types";
 import type { PaginatedData } from "@/types/common";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
 import {
   createNewSubscriptionPlan,
   editSubscriptionPlan,
+  getAllColorPalettes,
   getAllSubscriptionPlans,
   updateSubscriptionPlanStatus,
 } from "@/services/admin.service";
@@ -42,6 +44,7 @@ export const useSubscriptions = () => {
   const [active, setActive] = useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
   const [inactive, setInactive] = useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
   const [serverStats, setServerStats] = useState<SubscriptionStats>(initialStats);
+  const [palettes, setPalettes] = useState<ColorPalette[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -105,9 +108,24 @@ export const useSubscriptions = () => {
     }
   }, [queryParams]);
 
+  const fetchColorPalettes = useCallback(async () => {
+    try {
+      const response = await getAllColorPalettes();
+      if (response?.data) {
+        setPalettes(response.data);
+      }
+    } catch {
+      // Palettes are optional metadata for the multi-select; keep existing list on error
+    }
+  }, []);
+
   useEffect(() => {
     void fetchSubscriptionPlans();
   }, [fetchSubscriptionPlans]);
+
+  useEffect(() => {
+    void fetchColorPalettes();
+  }, [fetchColorPalettes]);
 
   const { mutate: createPlan, isPending: isCreating } = useMutate(
     createNewSubscriptionPlan,
@@ -300,5 +318,7 @@ export const useSubscriptions = () => {
     handlePageChange,
     itemsPerPage: ITEMS_PER_PAGE,
     fetchSubscriptionPlans,
+    palettes,
+    fetchColorPalettes,
   };
 };

@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, RotateCcw, Save, Palette } from "lucide-react";
@@ -18,14 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { colorPaletteSchema } from "@/schemas/admin/color-palette.schema";
 import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
 import { getColorPaletteFormModalTheme } from "@/helpers/admin/subscription.helper";
-
-interface ColorPaletteFormModalProps {
-  isOpen: boolean;
-  isDark: boolean;
-  initialData: ColorPalette | null;
-  onClose: () => void;
-  onSubmit: (data: ColorPaletteFormData) => void;
-}
+import type { ColorPaletteFormModalProps } from "@/types/subscription";
 
 const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
   isOpen,
@@ -68,10 +60,7 @@ const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
     });
   }, [isOpen, initialData, reset]);
 
-  const handleColorChange = (
-    status: keyof PaletteColors,
-    value: string,
-  ) => {
+  const handleColorChange = (status: keyof PaletteColors, value: string) => {
     setValue(`colors.${status}`, value, {
       shouldDirty: true,
       shouldValidate: true,
@@ -213,10 +202,7 @@ const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
                   </div>
 
                   <div className={`rounded-xl border p-4 ${theme.section}`}>
-                    <ColorPalettePreview
-                      colors={colors}
-                      isDark={isDark}
-                    />
+                    <ColorPalettePreview colors={colors} isDark={isDark} />
                   </div>
                 </div>
               </div>

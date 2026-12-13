@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   AlertTriangle,
@@ -10,26 +9,12 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import type { SubscriptionPlan } from "@/types/subscription";
+import type { SubscriptionStatusModalProps } from "@/types/subscription";
 import { getSubscriptionStatusModalTheme } from "@/helpers/admin/subscription.helper";
-
-interface SubscriptionStatusModalProps {
-  plan: SubscriptionPlan;
-  onConfirm: () => void;
-  onClose: () => void;
-  isUpdating?: boolean;
-  isDark: boolean;
-}
 
 export const SubscriptionStatusModal: React.FC<
   SubscriptionStatusModalProps
-> = ({
-  plan,
-  onConfirm,
-  onClose,
-  isUpdating = false,
-  isDark,
-}) => {
+> = ({ plan, onConfirm, onClose, isUpdating = false, isDark }) => {
   const isActive = plan.status === "ACTIVE";
   const nextStatus = isActive ? "INACTIVE" : "ACTIVE";
 
@@ -37,7 +22,7 @@ export const SubscriptionStatusModal: React.FC<
     .toLowerCase()
     .replace(/^./, (char) => char.toUpperCase());
 
-  const theme = getSubscriptionStatusModalTheme(isDark)
+  const theme = getSubscriptionStatusModalTheme(isDark);
 
   const handleConfirm = () => {
     if (!isUpdating) {
@@ -113,9 +98,7 @@ export const SubscriptionStatusModal: React.FC<
 
         {/* Plan Summary */}
         <div className="space-y-5 p-5">
-          <div
-            className={`rounded-xl border p-4 ${theme.summary}`}
-          >
+          <div className={`rounded-xl border p-4 ${theme.summary}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p
@@ -155,7 +138,9 @@ export const SubscriptionStatusModal: React.FC<
               className={`grid grid-cols-2 gap-3 border-t pt-3 ${theme.summaryBorder}`}
             >
               <div>
-                <div className={`mb-1 flex items-center gap-1.5 ${theme.label}`}>
+                <div
+                  className={`mb-1 flex items-center gap-1.5 ${theme.label}`}
+                >
                   <IndianRupee size={13} />
                   <span className="text-[11px]">Plan price</span>
                 </div>
@@ -166,14 +151,18 @@ export const SubscriptionStatusModal: React.FC<
               </div>
 
               <div>
-                <div className={`mb-1 flex items-center gap-1.5 ${theme.label}`}>
+                <div
+                  className={`mb-1 flex items-center gap-1.5 ${theme.label}`}
+                >
                   <Users size={13} />
                   <span className="text-[11px]">Subscribers</span>
                 </div>
 
                 <p className={`text-sm font-bold ${theme.price}`}>
                   {plan.activeSubscribersCount}
-                  <span className={`ml-1 text-xs font-normal ${theme.secondaryText}`}>
+                  <span
+                    className={`ml-1 text-xs font-normal ${theme.secondaryText}`}
+                  >
                     doctors
                   </span>
                 </p>
@@ -208,7 +197,9 @@ export const SubscriptionStatusModal: React.FC<
                     : "What happens when you activate?"}
                 </p>
 
-                <p className={`mt-1.5 text-xs leading-relaxed ${theme.explanationText}`}>
+                <p
+                  className={`mt-1.5 text-xs leading-relaxed ${theme.explanationText}`}
+                >
                   {isActive
                     ? "This plan will no longer be available for new purchases. Existing subscribers will retain their current subscription benefits according to your subscription and billing policies."
                     : "This plan will become available for new purchases again. Eligible doctors will be able to subscribe under the configured plan price and features."}

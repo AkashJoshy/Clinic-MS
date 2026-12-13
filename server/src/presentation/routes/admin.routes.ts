@@ -265,6 +265,16 @@ router.patch(
   },
 );
 
+router.patch(
+  ADMIN_ENDPOINTS["COLOR_PALETTE"]["UPDATE"]["MAKE_DEFAULT"],
+  authenticateUser,
+  authorizeUser,
+  validateAdminAccess,
+  async (req, res, next) => {
+    await colorPaletteController.makeDefault(req, res, next);
+  },
+);
+
 router.get(
   ADMIN_ENDPOINTS["DASHBOARD"]["DEPARTMENT_DISTRIBUTION"],
   authenticateUser,
