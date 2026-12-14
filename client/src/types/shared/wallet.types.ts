@@ -1,6 +1,6 @@
-import type { RouteRoleProps } from "./auth";
-import type { PaymentStatus } from "./common";
-import type { RazorpaySuccessResponse } from "./razorpay";
+import type { RouteRoleProps } from "./auth.types";
+import type { PaymentStatus } from "./common.types";
+import type { RazorpaySuccessResponse } from "../razorpay";
 
 export interface WalletOwnerParams {
   ownerRole: RouteRoleProps;
@@ -29,15 +29,18 @@ export interface WalletTransactionsPaginatedResponse {
 export interface AddMoneyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onBalanceUpdate: (newBalance: string, walletTransaction: WalletTransaction) => void;
+  onBalanceUpdate: (
+    newBalance: string,
+    walletTransaction: WalletTransaction,
+  ) => void;
   availableBalance: number;
-  roleOverride: RouteRoleProps
+  roleOverride: RouteRoleProps;
 }
 
 export interface CreateWalletTopUpOrderParams {
   amount: number;
   authRole: RouteRoleProps;
-  transactionType: TransactionType
+  transactionType: TransactionType;
 }
 
 export interface verifyPaymentMutationParams {
@@ -107,10 +110,19 @@ export interface WalletSummaryCardsProps {
   wallet: Wallet;
 }
 
+export type WalletTransactionType = "CREDIT" | "DEBIT";
 
-export type WalletTransactionType =
-  | "CREDIT"
-  | "DEBIT";
+export interface WalletSummaryCardWithTheme extends WalletSummaryCardsProps {
+  isDark?: boolean;
+}
+
+export interface WalletBalanceChartProps {
+  isDark?: boolean;
+}
+
+export interface AddMoneyProps extends AddMoneyModalProps {
+  isDark?: boolean;
+}
 
 export type WalletTransactionStatus =
   | "PENDING"
@@ -126,12 +138,7 @@ export type WalletTransactionSource =
   | "PAYOUT"
   | "ADMIN_ADJUSTMENT";
 
-export type PaymentMethod =
-  | "WALLET"
-  | "RAZORPAY"
-  | "BANK_TRANSFER"
-  | "SYSTEM";
-
+export type PaymentMethod = "WALLET" | "RAZORPAY" | "BANK_TRANSFER" | "SYSTEM";
 
 export type WalletTransaction = {
   id: string | null;
@@ -167,4 +174,52 @@ export interface WalletBalanceCardProps {
   walletHolder?: string;
   maskedId?: string;
   trendPercent?: number;
+}
+
+export interface WalletBalance {
+  balance: Wallet["balance"];
+  currency: Wallet["currency"];
+  status: Wallet["status"];
+}
+
+export interface WalletBalanceCardProps {
+  balance: number;
+  unavailable: boolean;
+  isDark: boolean;
+}
+
+export interface WalletQuickActionsProps {
+  onAddMoney: () => void;
+  onWithdraw: () => void;
+  onViewTransactions: () => void;
+  onOpenStatements: () => void;
+  onOpenPaymentMethods: () => void;
+  isDark?: boolean;
+}
+
+export interface WithdrawModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  availableBalance: number;
+  onSuccessWithdraw: (newTxn: WalletTransaction, amount: number) => void;
+  isDark?: boolean;
+}
+
+export interface TransactionDetailsModalProps {
+  transaction: WalletTransaction | null;
+  onClose: () => void;
+  onDownloadReceipt: (txn: WalletTransaction) => void;
+  isDark?: boolean;
+}
+
+export interface StatementModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  isDark?: boolean;
+}
+
+export interface PaymentMethodsModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  isDark?: boolean;
 }

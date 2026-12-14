@@ -76,6 +76,7 @@ const MyAppointmentsPage = () => {
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
                 ariaLabel="Appointments pagination"
+                isDark={false}
               />
             </div>
         </div>

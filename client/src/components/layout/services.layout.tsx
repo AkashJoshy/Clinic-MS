@@ -1,4 +1,3 @@
-import React from "react";
 import { SERVICES } from "@/data/home.data";
 
 const ServiceCard = ({ s }: { s: (typeof SERVICES)[0] }) => (
@@ -23,14 +22,12 @@ const Services = () => {
         experience.
       </p>
 
-      {/* Row 1 */}
       <div className="flex flex-wrap gap-5 max-w-275 mx-auto mb-5">
         {SERVICES.slice(0, 3).map((s) => (
           <ServiceCard key={s.title} s={s} />
         ))}
       </div>
 
-      {/* Row 2 */}
       <div className="flex flex-wrap gap-5 max-w-275 mx-auto">
         {SERVICES.slice(3).map((s) => (
           <ServiceCard key={s.title} s={s} />

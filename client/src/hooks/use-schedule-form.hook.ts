@@ -1,11 +1,12 @@
 import type { ScheduleFormSchemaFormData } from "@/schemas/doctor/doctor.schema";
 import { scheduleFormSchema } from "@/schemas/doctor/schedule-form.schema";
 import { useAuthStore } from "@/store";
-import type { MutateFn } from "@/types/common";
 import type {
   UseScheduleFormReturn,
   WeeklySchedule,
-} from "@/types/doctor-clinic";
+} from "@/types/doctor/schedule.types";
+
+import type { MutateFn } from "@/types/shared/common.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";

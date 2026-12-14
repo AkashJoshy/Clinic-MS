@@ -3,7 +3,7 @@ import type {
   GetWalletTransactionsParams,
   verifyPaymentMutationParams,
   WalletOwnerParams,
-} from "@/types/wallet";
+} from "@/types/shared/wallet.types";
 import api from "../api/interceptors";
 import { ENDPOINTS } from "./endpoints";
 import type {

@@ -1,4 +1,9 @@
-import type { EmergencyContactDetails, PersonalProfile, ProfileAddress, ProfileEmergency } from "@/types/patient";
+import type {
+  EmergencyContactDetails,
+  PersonalProfile,
+  ProfileAddress,
+  ProfileEmergency,
+} from "@/types/patient/patient.types";
 
 export const emptyAddress: ProfileAddress = {
   ownerId: "",

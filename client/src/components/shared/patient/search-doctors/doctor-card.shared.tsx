@@ -8,12 +8,17 @@ import {
   Clock,
   CalendarCheck,
 } from "lucide-react";
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-import type { PatientDoctorDetailsCard } from "@/types/patient";
 import { Link } from "react-router-dom";
+import type {
+  ClinicFeesProps,
+  DoctorCardProps,
+  DoctorClinicScheduleProps,
+  DoctorMetaProps,
+  DoctorRatingProps,
+  PatientDoctorDetailsCard,
+} from "@/types/patient/search-doctor.types";
 
 function DoctorAvatar({ src, name }: { src: string; name: string }) {
   return (
@@ -28,13 +33,7 @@ function DoctorAvatar({ src, name }: { src: string; name: string }) {
   );
 }
 
-function DoctorRating({
-  rating,
-  reviewCount,
-}: {
-  rating: number;
-  reviewCount: number;
-}) {
+function DoctorRating({ rating, reviewCount }: DoctorRatingProps) {
   return (
     <div className="flex items-center gap-1.5">
       <Star size={13} className="fill-amber-400 text-amber-400" />
@@ -66,13 +65,7 @@ function ConsultationInfo({ modes }: { modes: string[] }) {
   );
 }
 
-function DoctorMeta({
-  experience,
-  location,
-}: {
-  experience: number;
-  location: string;
-}) {
+function DoctorMeta({ experience, location }: DoctorMetaProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
       <span className="flex items-center gap-1">
@@ -88,11 +81,7 @@ function DoctorMeta({
   );
 }
 
-function ClinicFees({
-  clinics,
-}: {
-  clinics: PatientDoctorDetailsCard["doctorClinicDetails"];
-}) {
+function ClinicFees({ clinics }: ClinicFeesProps) {
   const clinicsWithFees = clinics.filter(
     (clinic) => clinic.consultationFee !== undefined,
   );
@@ -151,11 +140,7 @@ function ClinicFees({
   );
 }
 
-function DoctorSchedule({
-  clinics,
-}: {
-  clinics: PatientDoctorDetailsCard["doctorClinicDetails"];
-}) {
+function DoctorSchedule({ clinics }: DoctorClinicScheduleProps) {
   const schedules = clinics.flatMap((clinic) =>
     (clinic.weeklySchedule ?? []).flatMap((weeklySchedule) =>
       weeklySchedule.shifts.map((session) => ({
@@ -204,13 +189,13 @@ function DoctorSchedule({
   );
 }
 
-function BookAppointmentButton({doctorId}:{ doctorId: string}) {
+function BookAppointmentButton({ doctorId }: { doctorId: string }) {
   return (
-    <Link to={`/patient/book-appointment/${doctorId}`} >
-    <Button
-      variant="default"
-      size="sm"
-      className="
+    <Link to={`/patient/book-appointment/${doctorId}`}>
+      <Button
+        variant="default"
+        size="sm"
+        className="
         bg-primary
         hover:bg-primary/90
         text-white
@@ -222,16 +207,11 @@ function BookAppointmentButton({doctorId}:{ doctorId: string}) {
         cursor-pointer
         whitespace-nowrap
       "
-    >
-      Book Appointment
-    </Button>
+      >
+        Book Appointment
+      </Button>
     </Link>
   );
-}
-
-interface DoctorCardProps {
-  doctorProfile: PatientDoctorDetailsCard;
-  index: number;
 }
 
 const DoctorCard = ({ doctorProfile, index }: DoctorCardProps) => {

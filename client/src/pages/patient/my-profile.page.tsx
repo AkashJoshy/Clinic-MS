@@ -1,13 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Camera, Eye, UserRound, X } from "lucide-react";
 import { useAuthStore } from "@/store";
-import type {
-  EmergencyContactDetails,
-  PatientProfile,
-  PersonalProfile,
-  ProfileAddress,
-  ProfileEmergency,
-} from "@/types/patient";
 import {
   updateAddressProfile,
   updateEmergencyContact,
@@ -35,9 +28,10 @@ import {
   inputClasses,
   labelClasses,
 } from "@/data/shared.data";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import PatientPageHeader from "@/components/shared/page-header.shared";
+import type { EmergencyContactDetails, PatientProfile, PersonalProfile, ProfileAddress, ProfileEmergency } from "@/types/patient/profile.types";
 
 const toDateInputValue = (value?: string) => {
   if (!value) return "";

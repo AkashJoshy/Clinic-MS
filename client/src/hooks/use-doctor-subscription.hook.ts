@@ -1,28 +1,28 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import type {
-  DoctorSubscription,
-  SubscriptionHistory,
-  AvailablePlanOption,
-  HistoryItemStatus,
-  WalletBalance,
-  SubscriptionChangeOption,
-  GetSubscriptionHistoryQueryParams,
-  SubscriptionHistoryPaginatedResponse,
-} from "@/types/doctor-subscription";
-import type { BaseApiResponse } from "@/types/common";
 import {
   cancelSubscription,
   fetchSubscriptionHistory,
   fetchSubscriptionOverview,
   getSubscriptionUpgardeOptions,
 } from "@/services/doctor.service";
-import type { BillingCycle } from "@/types/subscription";
+import type { BillingCycle } from "@/types/admin/subscription.types";
 import { getWalletBalance } from "@/services/shared.service";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { useAuthStore } from "@/store";
 import { useMutate } from "./use-mutate.hook";
+import type { BaseApiResponse } from "@/types/shared/common.types";
+import type {
+  AvailablePlanOption,
+  DoctorSubscription,
+  GetSubscriptionHistoryQueryParams,
+  HistoryItemStatus,
+  SubscriptionChangeOption,
+  SubscriptionHistory,
+  SubscriptionHistoryPaginatedResponse,
+} from "@/types/doctor/subscription/doctor-subscription.types";
+import type { WalletBalance } from "@/types/shared/wallet.types";
 
 const HISTORY_ITEMS_PER_PAGE = 5;
 const HISTORY_SEARCH_DEBOUNCE_MS = 400;
@@ -31,30 +31,21 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
   const [subscription, setSubscription] = useState<DoctorSubscription | null>(
     null,
   );
-
   const [walletBalance, setWalletBalance] = useState<WalletBalance | null>(
     null,
   );
-
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("MONTHLY");
-
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-
   const [statusFilter, setStatusFilter] = useState<"ALL" | HistoryItemStatus>(
     "ALL",
   );
-
   const [currentPage, setCurrentPage] = useState(1);
-
   const [selectedInvoice, setSelectedInvoice] =
     useState<SubscriptionHistory | null>(null);
-
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
-
   const [upgradeTargetPlan, setUpgradeTargetPlan] =
     useState<AvailablePlanOption | null>(null);
-
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
 
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
@@ -419,6 +410,6 @@ export function useDoctorSubscription(roleOverride: RouteRoleProps) {
     walletBalance,
     paymentMethod,
     setPaymentMethod,
-    handleToggleAutoRenew
+    handleToggleAutoRenew,
   };
 }

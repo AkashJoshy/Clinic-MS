@@ -1,5 +1,8 @@
-import { GENDER_API_TO_LABEL, RELATION_API_TO_LABEL } from "@/constants/patient.constant";
-import type { Gender, RelationToPatient } from "@/types/patient";
+import {
+  GENDER_API_TO_LABEL,
+  RELATION_API_TO_LABEL,
+} from "@/constants/patient.constant";
+import type { Gender, RelationToPatient } from "@/types/patient/patient.types";
 
 export const formatDateDisplay = (value?: string) => {
   if (!value) return "Not set";
@@ -20,10 +23,11 @@ export const normalizeGender = (value?: Gender): Gender => {
   );
 };
 
-export const normalizeRelation = (value?: RelationToPatient | undefined): RelationToPatient => {
-  if (!value) return ""
+export const normalizeRelation = (
+  value?: RelationToPatient | undefined,
+): RelationToPatient => {
+  if (!value) return "";
   return (
-    (RELATION_API_TO_LABEL[value.toUpperCase()] as RelationToPatient ?? "")
+    (RELATION_API_TO_LABEL[value.toUpperCase()] as RelationToPatient) ?? ""
   );
-}
-
+};

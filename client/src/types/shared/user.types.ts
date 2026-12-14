@@ -1,8 +1,5 @@
-import type {
-  AuthProvider,
-  Role,
-} from "./auth";
-import type { ThemeMode } from "./common";
+import type { AuthProvider, Role } from "./auth.types";
+import type { ThemeMode } from "./common.types";
 
 export type ModeRoleRef = "Patient" | "Admin" | "Clinic" | "Doctor";
 
@@ -14,11 +11,11 @@ export interface UserWithTheme {
   role: Role;
   provider: AuthProvider;
   isEmailVerified: boolean;
-  isBlocked: boolean
-  isActive: boolean,
-  theme: ThemeMode
-  createdAt: Date
-  updatedAt: Date
+  isBlocked: boolean;
+  isActive: boolean;
+  theme: ThemeMode;
+  createdAt: Date;
+  updatedAt: Date;
 }
 export interface User {
   id: string | null;
@@ -28,16 +25,25 @@ export interface User {
   role: Role;
   provider: AuthProvider;
   isEmailVerified: boolean;
-  isBlocked: boolean
-  isActive: boolean,
-  createdAt: Date
-  updatedAt: Date
+  isBlocked: boolean;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-export type RegisterUser = Omit<AuthUser, "id" | "isBlocked" | "isActive" | "isTwoFactorEnabled" | "isEmailVerified" | "imageUrl" | "createdAt" | "updatedAt">
+export type RegisterUser = Omit<
+  AuthUser,
+  | "id"
+  | "isBlocked"
+  | "isActive"
+  | "isTwoFactorEnabled"
+  | "isEmailVerified"
+  | "imageUrl"
+  | "createdAt"
+  | "updatedAt"
+>;
 
-export interface AuthUser
-  extends User {
+export interface AuthUser extends User {
   password: string;
   isBlocked: boolean;
   isActive: boolean;
@@ -55,4 +61,16 @@ export interface Address {
   pincode: string;
   createdAt: Date | null;
   updatedAt: Date | null;
+}
+
+export interface LogoutAlertProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+  isDark: boolean
+}
+
+export interface PublicHeaderProps {
+  websiteName: string;
+  primaryColor: string;
 }

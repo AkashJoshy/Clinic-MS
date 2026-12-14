@@ -1,7 +1,6 @@
-
 import React from "react";
 import { Sparkles, CreditCard } from "lucide-react";
-import type { SubscriptionHeaderProps } from "@/types/doctor-subscription";
+import type { SubscriptionHeaderProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionHeader: React.FC<SubscriptionHeaderProps> = ({
   subscription,

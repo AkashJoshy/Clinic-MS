@@ -16,7 +16,7 @@ import {
   forgotPassword,
 } from "@/services/auth.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import type { Role } from "@/types/auth";
+import type { Role } from "@/types/shared/auth.types";
 
 const ForgotPasswordForm = ({ role }: { role: Role }) => {
   const navigate = useNavigate();

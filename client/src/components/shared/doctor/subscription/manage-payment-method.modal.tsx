@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-
 import { X, CreditCard, ShieldCheck, Lock, AlertCircle } from "lucide-react";
-
-import type { ManagePaymentMethodModalProps } from "@/types/doctor-subscription";
+import type { ManagePaymentMethodModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
 
 export const ManagePaymentMethodModal: React.FC<
   ManagePaymentMethodModalProps
@@ -137,7 +135,6 @@ export const ManagePaymentMethodModal: React.FC<
         aria-labelledby="payment-method-title"
         className={`flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl border ${borderColor} ${modalBg} shadow-2xl`}
       >
-        {/* Header */}
         <div
           className={`flex shrink-0 items-center justify-between border-b ${borderColor} ${headerBg} px-6 py-4`}
         >
@@ -170,12 +167,10 @@ export const ManagePaymentMethodModal: React.FC<
           </button>
         </div>
 
-        {/* Form */}
         <form
           onSubmit={handleSubmit}
           className={`flex-1 space-y-4 overflow-y-auto p-6 text-xs ${secondaryText}`}
         >
-          {/* Card Preview */}
           <div className="relative overflow-hidden rounded-xl border border-white/15 bg-gradient-to-tr from-[#0a1b24] via-[#0e2a33] to-[#123e3e] p-4 text-white shadow-lg">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
@@ -215,7 +210,6 @@ export const ManagePaymentMethodModal: React.FC<
               : "No saved card details are available. Enter your card details to add a payment method."}
           </p>
 
-          {/* Card Number */}
           <div className="space-y-1.5">
             <label htmlFor="payment-card-number" className={labelClass}>
               Card Number
@@ -235,7 +229,6 @@ export const ManagePaymentMethodModal: React.FC<
             />
           </div>
 
-          {/* Expiry and CVV */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label htmlFor="payment-card-expiry" className={labelClass}>
@@ -279,7 +272,6 @@ export const ManagePaymentMethodModal: React.FC<
             </div>
           </div>
 
-          {/* Cardholder */}
           <div className="space-y-1.5">
             <label htmlFor="payment-cardholder" className={labelClass}>
               Name on Card
@@ -307,7 +299,6 @@ export const ManagePaymentMethodModal: React.FC<
             </div>
           )}
 
-          {/* Security Notice */}
           <div
             className={`flex items-start gap-2 rounded-lg border p-2.5 text-[11px] ${subtlePanel} ${mutedText}`}
           >
@@ -319,7 +310,6 @@ export const ManagePaymentMethodModal: React.FC<
             </span>
           </div>
 
-          {/* Footer */}
           <div
             className={`flex items-center justify-end gap-2.5 border-t ${borderColor} pt-3`}
           >

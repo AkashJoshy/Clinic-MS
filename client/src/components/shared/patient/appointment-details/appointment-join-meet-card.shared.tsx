@@ -4,7 +4,7 @@ import { Copy, ShieldCheck, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pad, splitDuration } from "@/helpers/appointment.helper";
 import { TimeUnit } from "../../time-unit.shared";
-import type { AppointmentJoinMeetCardComponentProps, AppointmentJoinMeetCardProps } from "@/types/patient-appointment.types";
+import type { AppointmentJoinMeetCardComponentProps } from "@/types/patient/patient-appointment.types";
 
 const JOIN_EARLY_MINUTES = 10;
 const JOIN_WINDOW_MS = JOIN_EARLY_MINUTES * 60 * 1000;
@@ -19,8 +19,6 @@ const useNow = (intervalMs = 1000) => {
 
   return now;
 };
-
-
 
 const AppointmentJoinMeetCard = ({
   appointment,
@@ -96,7 +94,6 @@ const AppointmentJoinMeetCard = ({
       className={`w-full min-w-0 rounded-xl border p-3.5 shadow-xs transition-colors sm:rounded-2xl sm:p-5 lg:p-6 ${theme.container}`}
     >
       <div className="flex min-w-0 flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-        {/* Consultation information */}
         <div className="flex min-w-0 items-start gap-3 sm:gap-4">
           <div
             className={`flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 sm:rounded-2xl ${theme.iconWrapper}`}
@@ -145,7 +142,6 @@ const AppointmentJoinMeetCard = ({
           </div>
         </div>
 
-        {/* Countdown and actions */}
         <div
           className={`flex min-w-0 flex-col gap-3 border-t pt-4 sm:gap-4 sm:pt-4 xl:shrink-0 xl:border-0 xl:pt-0 ${theme.divider}`}
         >

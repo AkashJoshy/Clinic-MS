@@ -4,26 +4,32 @@ import type {
   DepartmentDto,
   GetAllDepartmentsQueryParams,
   UpdatePlatformSettingsData,
-} from "@/types/admin";
+} from "@/types/admin/admin.types";
 import type {
   DoctorRejectDto,
   DoctorStatusUpdateDto,
   DocumentDto,
   GetAllDoctorsQueryParams,
-} from "@/types/doctor";
+} from "@/types/doctor/doctor.types";
 import { ENDPOINTS } from "./endpoints";
-import type { DeletePatientDto, GetAllPatientsQueryParams } from "@/types/patient";
-import type { UpdateMethods } from "@/types/common";
+import type {
+  DeletePatientDto,
+  GetAllPatientsQueryParams,
+} from "@/types/patient/patient.types";
 import { ROLE_VALUES } from "@/constants/role.constants";
 import type {
   BaseSubscriptionData,
   GetAllSubscriptionPlansQueryParams,
   SubscriptionPlan,
   UpdateSubscriptionStatusData,
-} from "@/types/subscription";
+} from "@/types/admin/subscription.types";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import type { AdminUserDetailsForm, ColorPaletteFormData } from "@/schemas/admin/admin.schema";
+import type {
+  AdminUserDetailsForm,
+  ColorPaletteFormData,
+} from "@/schemas/admin/admin.schema";
 import type { AddressForm } from "@/schemas/patient/address.schema";
+import type { UpdateMethods } from "@/types/shared/common.types";
 
 export const addDepartment = async (data: Omit<DepartmentData, "id">) => {
   try {
@@ -571,7 +577,7 @@ export const toggleColorPaletteStatus = async (id: string) => {
 
 export const makeDefaultColorPalette = async (id: string) => {
   try {
-    console.log(`Id of the ColorPalette" ${id}`)
+    console.log(`Id of the ColorPalette" ${id}`);
     const res = await api.patch(
       ENDPOINTS.ADMIN.MAKE_DEFAULT_COLOR_PALETTE(id),
       {},
@@ -633,11 +639,9 @@ export const dashboardStats = async () => {
 
 export const updateAdminUserDetails = async (payload: AdminUserDetailsForm) => {
   try {
-    const res = await api.patch(
-      ENDPOINTS.ADMIN.UPDATE_USER_DETAILS,
-      payload,
-      { authRole: ROLE_VALUES.lower.ADMIN },
-    );
+    const res = await api.patch(ENDPOINTS.ADMIN.UPDATE_USER_DETAILS, payload, {
+      authRole: ROLE_VALUES.lower.ADMIN,
+    });
     return res.data;
   } catch (error: any) {
     if (error.response) {
@@ -654,11 +658,9 @@ export const updateAdminUserDetails = async (payload: AdminUserDetailsForm) => {
 export const updateAdminAddress = async (addressData: AddressForm) => {
   try {
     const { ownerId, ...data } = addressData;
-    const res = await api.put(
-      ENDPOINTS.ADMIN.UPDATE_ADDRESS(ownerId),
-      data,
-      { authRole: ROLE_VALUES.lower.ADMIN },
-    );
+    const res = await api.put(ENDPOINTS.ADMIN.UPDATE_ADDRESS(ownerId), data, {
+      authRole: ROLE_VALUES.lower.ADMIN,
+    });
     return res.data;
   } catch (error: any) {
     if (error.response) {

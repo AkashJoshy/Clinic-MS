@@ -1,16 +1,12 @@
+import type { UseMedicalConditionsProps } from "@/types/patient/profile.types";
 import { useState } from "react";
-import type {
-  FieldValues,
-  Path,
-  PathValue,
-  UseFormSetValue,
-} from "react-hook-form";
+import type { FieldValues, Path, PathValue } from "react-hook-form";
 
-export function useMedicalConditions<T extends FieldValues>(
-  setValue: UseFormSetValue<T>,
-  allergies: string[],
-  chronicConditions: string[],
-) {
+export function useMedicalConditions<T extends FieldValues>({
+  setValue,
+  allergies,
+  chronicConditions,
+}: UseMedicalConditionsProps<T>) {
   const [allergyInput, setAllergyInput] = useState("");
   const [chronicInput, setChronicInput] = useState("");
 

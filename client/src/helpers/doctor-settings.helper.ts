@@ -1,7 +1,7 @@
 import type {
   DoctorSettingsResponse,
   DoctorSettingsValues,
-} from "@/types/doctor-settings";
+} from "@/types/doctor/doctor-settings.types";
 import { initialDoctorSettings } from "@/constants/doctor-settings.constant";
 
 export const mapDoctorSettingsResponse = (

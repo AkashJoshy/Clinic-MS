@@ -1,14 +1,7 @@
 import { AlertTriangle, CalendarX2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-interface DoctorAppointmentEmptyStateProps {
-  hasActiveFilters: boolean;
-  isError?: boolean;
-  isDark: boolean;
-  onClearFilters: () => void;
-  onRetry?: () => void;
-}
+import type { DoctorAppointmentEmptyStateProps } from "@/types/doctor/appointment.types";
 
 const DoctorAppointmentEmptyState = ({
   hasActiveFilters,
@@ -22,7 +15,7 @@ const DoctorAppointmentEmptyState = ({
       className={cn(
         "flex flex-col items-center justify-center py-20 px-4 text-center rounded-xl border border-dashed",
         isDark
-          ? "bg-white/[0.02] border-white/10"
+          ? "bg-white/2 border-white/10"
           : "bg-slate-50/70 border-slate-200",
       )}
     >

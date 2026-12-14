@@ -4,7 +4,7 @@ import { SettingsNavigation } from "./settings-navigation.component";
 import type {
   SettingsSection,
   SettingsKey,
-} from "../../../../types/admin-settings";
+} from "../../../../types/admin/admin-settings.types";
 import { createPortal } from "react-dom";
 
 export interface SettingsMobileDrawerProps {
@@ -41,10 +41,8 @@ export const SettingsMobileDrawer: React.FC<SettingsMobileDrawerProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Settings navigation"
-        className={`custom-scrollbar ${isDark ? 'scrollbar-dark' : 'scrollbar-light'}  scrollbar-none absolute inset-y-0 left-0 w-[min(320px,85vw)] border-r shadow-2xl overflow-y-auto animate-in slide-in-from-left duration-200 ${
-          isDark
-            ? "bg-[#0b1622] border-white/10"
-            : "bg-white border-gray-200"
+        className={`custom-scrollbar ${isDark ? "scrollbar-dark" : "scrollbar-light"}  scrollbar-none absolute inset-y-0 left-0 w-[min(320px,85vw)] border-r shadow-2xl overflow-y-auto animate-in slide-in-from-left duration-200 ${
+          isDark ? "bg-[#0b1622] border-white/10" : "bg-white border-gray-200"
         }`}
       >
         <div
@@ -52,11 +50,7 @@ export const SettingsMobileDrawer: React.FC<SettingsMobileDrawerProps> = ({
             isDark ? "border-white/8" : "border-gray-200"
           }`}
         >
-          <p
-            className={`font-bold ${
-              isDark ? "text-white" : "text-gray-900"
-            }`}
-          >
+          <p className={`font-bold ${isDark ? "text-white" : "text-gray-900"}`}>
             Settings
           </p>
 
@@ -85,7 +79,7 @@ export const SettingsMobileDrawer: React.FC<SettingsMobileDrawerProps> = ({
         </div>
       </aside>
     </div>,
-    document.body
+    document.body,
   );
 };
 

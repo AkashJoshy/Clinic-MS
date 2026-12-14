@@ -1,4 +1,4 @@
-import type { UnderConstructionProps } from "@/types/common";
+import type { UnderConstructionProps } from "@/types/shared/common.types";
 import { Construction, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 

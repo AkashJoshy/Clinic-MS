@@ -4,7 +4,7 @@ import { DoctorSettingsNavigation } from "./doctor-settings-navigation.component
 import type {
   DoctorSettingsSection,
   DoctorSettingsKey,
-} from "@/types/doctor-settings";
+} from "@/types/doctor/doctor-settings.types";
 
 export interface DoctorSettingsMobileDrawerProps {
   isOpen: boolean;
@@ -12,11 +12,16 @@ export interface DoctorSettingsMobileDrawerProps {
   activeSection: DoctorSettingsSection;
   activeSetting: DoctorSettingsKey;
   isChanged: (key: DoctorSettingsKey) => boolean;
-  onNavigate: (section: DoctorSettingsSection, setting: DoctorSettingsKey) => void;
+  onNavigate: (
+    section: DoctorSettingsSection,
+    setting: DoctorSettingsKey,
+  ) => void;
   isDark: boolean;
 }
 
-export const DoctorSettingsMobileDrawer: React.FC<DoctorSettingsMobileDrawerProps> = ({
+export const DoctorSettingsMobileDrawer: React.FC<
+  DoctorSettingsMobileDrawerProps
+> = ({
   isOpen,
   onClose,
   activeSection,

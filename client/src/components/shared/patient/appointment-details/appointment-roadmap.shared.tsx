@@ -10,20 +10,16 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PatientAppointmentDetails } from "@/types/patient";
 import {
   formatAppointmentDate,
   formatDateTime,
 } from "./appointment-details.utils";
 import type {
-  AppointmentRoadmapProps,
+  PatientAppointmentDetails,
   RoadmapStep,
   StepState,
-} from "@/types/patient-appointment.types";
-
-interface AppointmentRoadmapComponentProps extends AppointmentRoadmapProps {
-  isDark: boolean;
-}
+} from "@/types/patient/patient-appointment.types";
+import type { AppointmentRoadmapComponentProps } from "@/types/shared/appointment-details.types";
 
 function buildRoadmapSteps(
   appointment: PatientAppointmentDetails,

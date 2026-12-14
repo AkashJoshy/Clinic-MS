@@ -1,10 +1,10 @@
 import React, { useState, useRef } from "react";
 import { Controller, type FieldValues, type Path } from "react-hook-form";
 import type { Control } from "react-hook-form";
-import type { FormFieldsProps, OptionItem } from "@/types/common";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Upload, FileText } from "lucide-react";
 import Select from "react-select";
+import type { FormFieldsProps, OptionItem } from "@/types/shared/common.types";
 
 const normalizeOptions = (
   options: string[] | OptionItem[] | undefined,

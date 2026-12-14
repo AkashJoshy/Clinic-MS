@@ -1,10 +1,9 @@
-
 import React from "react";
 import { navigation } from "../../../../constants/admin-settings.constant";
 import type {
   SettingsSection,
   SettingsKey,
-} from "../../../../types/admin-settings";
+} from "../../../../types/admin/admin-settings.types";
 
 export interface SettingsNavigationProps {
   activeSection: SettingsSection;
@@ -69,9 +68,7 @@ export const SettingsNavigation: React.FC<SettingsNavigationProps> = ({
 
                   <ItemIcon size={16} className="shrink-0" />
 
-                  <span className="flex-1 min-w-0 truncate">
-                    {item.label}
-                  </span>
+                  <span className="flex-1 min-w-0 truncate">{item.label}</span>
 
                   {changed && (
                     <span

@@ -1,17 +1,10 @@
 import React from "react";
 import { Check, X } from "lucide-react";
-import type { SubscriptionFeature } from "@/types/subscription";
+import type { SubscriptionFeatureItemProps } from "@/types/admin/subscription.types";
 
-interface SubscriptionFeatureItemProps {
-  feature: SubscriptionFeature;
-  isDark: boolean
-}
-
-export const SubscriptionFeatureItem: React.FC<SubscriptionFeatureItemProps> = ({
-  feature,
-  isDark
-}) => {
-
+export const SubscriptionFeatureItem: React.FC<
+  SubscriptionFeatureItemProps
+> = ({ feature, isDark }) => {
   return (
     <li
       className={`flex items-start gap-2.5 text-xs leading-relaxed ${
@@ -25,9 +18,7 @@ export const SubscriptionFeatureItem: React.FC<SubscriptionFeatureItemProps> = (
       ) : (
         <span
           className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full ${
-            isDark
-              ? "bg-white/5 text-gray-500"
-              : "bg-gray-100 text-gray-400"
+            isDark ? "bg-white/5 text-gray-500" : "bg-gray-100 text-gray-400"
           }`}
         >
           <X size={11} strokeWidth={2.5} />

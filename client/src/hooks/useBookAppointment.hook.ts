@@ -19,20 +19,16 @@ import {
   mapApiDoctorToBookingDoctor,
   mapAvailabilityToUpcomingDates,
 } from "@/mappers/patient/doctor.mapper";
-import type {
-  AppointmentConfirmationData,
-  ReservedTokenData,
-} from "@/types/patient";
 import {
   COMMON_VISIT_REASONS,
-  FALLBACK_DOCTORS,
   type BookingDoctor,
   type BookingDoctorClinic,
   type BookingDoctorClinicOptions,
   type DoctorClinicAvailabilityItem,
-} from "@/types/booking.types";
-import type { Shift } from "@/types/doctor-clinic";
-import type { ServiceMode } from "@/types/common";
+} from "@/types/patient/booking.types";
+import type { ServiceMode } from "@/types/shared/common.types";
+import type { Shift } from "@/types/doctor/schedule.types";
+import type { AppointmentConfirmationData, ReservedTokenData } from "@/types/patient/patient-appointment.types";
 
 export const useBookAppointment = () => {
   const navigate = useNavigate();
@@ -119,10 +115,10 @@ export const useBookAppointment = () => {
           return list.map(mapApiDoctorToBookingDoctor);
         }
       } catch {
-        return FALLBACK_DOCTORS;
+        return [];
       }
 
-      return FALLBACK_DOCTORS;
+      return [];
     },
     enabled: !doctorId,
   });
@@ -288,8 +284,8 @@ export const useBookAppointment = () => {
           (date) => date.dateStr === selectedDate,
         );
 
-        console.log(`Data from verify Appointment: `)
-        console.log(res)
+        console.log(`Data from verify Appointment: `);
+        console.log(res);
 
         setBookingConfirmation({
           appointmentId:

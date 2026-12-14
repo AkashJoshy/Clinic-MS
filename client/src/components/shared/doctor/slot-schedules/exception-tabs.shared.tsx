@@ -1,4 +1,4 @@
-import type { ExceptionTabsProps } from "@/types/doctor-clinic";
+import type { ExceptionTabsProps } from "@/types/doctor/doctor-clinic.types";
 import React from "react";
 
 export const ExceptionTabs: React.FC<ExceptionTabsProps> = ({

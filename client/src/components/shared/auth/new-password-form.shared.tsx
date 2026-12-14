@@ -14,7 +14,7 @@ import {
   resetPassword,
 } from "@/services/auth.service";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import type { ResetPasswordDto, Role } from "@/types/auth";
+import type { ResetPasswordDto, Role } from "@/types/shared/auth.types";
 
 const NewPasswordForm = ({ role }: { role: Role }) => {
   const [searchParams] = useSearchParams();

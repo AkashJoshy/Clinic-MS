@@ -10,12 +10,12 @@ import { EDIT_DEPARTMENT_FORM_INPUTS } from "@/data/admin.data";
 import { editDepartment, getDepartment } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
-import type { DepartmentData } from "@/types/admin";
 import NotFound from "@/components/shared/not-found.shared";
 import EditDepartmentSkeleton from "@/components/shared/skeletons/edit-department.skeleton";
 import AdminPageHeader from "@/components/shared/page-header.shared";
 import { useAuthStore } from "@/store";
 import { getEditDepartmentTheme } from "@/helpers/admin/departments.helper";
+import type { DepartmentData } from "@/types/admin/department.types";
 
 const EditDepartmentPage: React.FC = () => {
   const navigate = useNavigate();

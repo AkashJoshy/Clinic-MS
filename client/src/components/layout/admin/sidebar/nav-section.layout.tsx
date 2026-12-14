@@ -1,24 +1,16 @@
-import type { NavItem } from "@/types/sideNav";
+
 import React from "react";
 import RenderNavItem from "./render-nav-item.layout";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { RouteRoleProps } from "@/types/auth";
+import type { NavSectionProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  title: string;
-  items: NavItem[];
-  collapsed: boolean;
-  setCollapsed?: React.Dispatch<React.SetStateAction<boolean>>;
-  role: RouteRoleProps
-}
-
-const NavSection: React.FC<Props> = ({
+const NavSection: React.FC<NavSectionProps> = ({
   title,
   items,
   collapsed,
   setCollapsed,
-  role
+  role,
 }) => {
   return (
     <nav className="px-2 py-3 space-y-1 ">
@@ -47,7 +39,12 @@ const NavSection: React.FC<Props> = ({
       </div>
 
       {items.map((item) => (
-        <RenderNavItem role={role} key={item.label} item={item} collapsed={collapsed} />
+        <RenderNavItem
+          role={role}
+          key={item.label}
+          item={item}
+          collapsed={collapsed}
+        />
       ))}
     </nav>
   );

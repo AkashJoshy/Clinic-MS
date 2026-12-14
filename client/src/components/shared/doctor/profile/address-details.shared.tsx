@@ -11,7 +11,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { useDoctorAddress } from "@/hooks/use-doctor-address.hook";
-import type { DoctorAddressDetailsProps } from "@/types/doctor-clinic";
+import type { DoctorAddressDetailsProps } from "@/types/doctor/doctor-clinic.types";
 
 const fields = [
   { key: "country", label: "Country", icon: Globe },

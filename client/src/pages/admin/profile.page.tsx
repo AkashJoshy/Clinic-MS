@@ -12,7 +12,7 @@ import AdminUserDetailsCard from "@/components/shared/admin/profile/admin-user-d
 import AdminPageHeader from "@/components/shared/page-header.shared";
 import { ROLE_VALUES } from "@/constants/role.constants";
 import { useAuthStore } from "@/store";
-import type { UserWithTheme } from "@/types/user";
+import type { UserWithTheme } from "@/types/shared/user.types";
 import type { AdminAddressState } from "@/types/admin/profile.types";
 
 const AdminProfilePage: React.FC = () => {
@@ -52,9 +52,11 @@ const AdminProfilePage: React.FC = () => {
 
   const handleUpdateAdminOnly = (partial: Partial<UserWithTheme>) => {
     const cleanedPartial: Partial<UserWithTheme> = {};
-    if (partial.fullName !== undefined) cleanedPartial.fullName = partial.fullName;
+    if (partial.fullName !== undefined)
+      cleanedPartial.fullName = partial.fullName;
     if (partial.phone !== undefined) cleanedPartial.phone = partial.phone;
-    if (partial.updatedAt !== undefined) cleanedPartial.updatedAt = partial.updatedAt;
+    if (partial.updatedAt !== undefined)
+      cleanedPartial.updatedAt = partial.updatedAt;
 
     updateUser(cleanedPartial, ROLE_VALUES.lower.ADMIN);
   };

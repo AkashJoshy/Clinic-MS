@@ -7,7 +7,10 @@ import {
   RELATIVE_REGISTER_FORM_INPUTS,
 } from "@/data/patient.data";
 import toast from "react-hot-toast";
-import type { AddProfileProps, PatientProfile } from "@/types/patient";
+import type {
+  AddProfileProps,
+  PatientProfile,
+} from "@/types/patient/patient.types";
 import { usePatientForm } from "@/hooks/use-patient-form.hook";
 import { createPatientProfile } from "@/services/patient.service";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";

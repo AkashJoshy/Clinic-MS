@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { STATUS_BADGE_MAP } from "@/components/shared/patient/appointment-details/appointment-details.utils";
-import type { DoctorAppointmentDetailsGenericProps } from "@/types/doctor-appointment.types";
+import type { DoctorAppointmentDetailsGenericProps } from "@/types/doctor/appointment.types";
 
 const DoctorAppointmentHeaderBanner = ({
   appointment,
@@ -70,7 +70,6 @@ const DoctorAppointmentHeaderBanner = ({
         theme.container,
       )}
     >
-      {/* Breadcrumb and Status */}
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <div
           className={cn(
@@ -123,7 +122,6 @@ const DoctorAppointmentHeaderBanner = ({
         </Badge>
       </div>
 
-      {/* Appointment Information */}
       <div
         className={cn(
           "flex min-w-0 flex-col gap-4 border-t pt-4 sm:gap-5 sm:pt-5 xl:flex-row xl:items-center xl:justify-between",
@@ -131,7 +129,6 @@ const DoctorAppointmentHeaderBanner = ({
         )}
       >
         <div className="min-w-0 flex-1 space-y-3 sm:space-y-3.5">
-          {/* Heading */}
           <div className="min-w-0">
             <h1
               className={cn(
@@ -163,9 +160,7 @@ const DoctorAppointmentHeaderBanner = ({
             </p>
           </div>
 
-          {/* Appointment Badges */}
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            {/* Appointment Number */}
             <span
               className={cn(
                 "inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-semibold sm:px-2.5 sm:text-xs",
@@ -176,7 +171,6 @@ const DoctorAppointmentHeaderBanner = ({
               <span className="truncate">{appointment.appointmentNumber}</span>
             </span>
 
-            {/* Token Number */}
             <span
               className={cn(
                 "inline-flex shrink-0 items-center gap-1.5 rounded-md border border-primary/20 bg-primary/10 px-2 py-1 text-[11px] font-semibold text-primary sm:px-2.5 sm:text-xs",
@@ -186,7 +180,6 @@ const DoctorAppointmentHeaderBanner = ({
               Token #{appointment.tokenNumber}
             </span>
 
-            {/* Consultation Mode */}
             <span
               className={cn(
                 "inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium sm:px-2.5 sm:text-xs",
@@ -208,7 +201,6 @@ const DoctorAppointmentHeaderBanner = ({
           </div>
         </div>
 
-        {/* Print Button */}
         {canPrint && (
           <div className="flex items-center sm:justify-start xl:justify-end">
             <Button

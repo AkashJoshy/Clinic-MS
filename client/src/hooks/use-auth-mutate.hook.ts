@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/store/auth/index";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 
 interface UseMutateOptions<TData> {
   onSuccess?: (data: TData) => void;
@@ -36,9 +36,12 @@ export const useAuthMutate = <TData, TVariables>(
       options?.onSuccess?.(data);
     },
     onError: (error: any) => {
-      const restrictedMessage = ["rejected", "reapply", "reviewed", "submitted"].some((word) =>
-        error?.message.toLowerCase().includes(word),
-      );
+      const restrictedMessage = [
+        "rejected",
+        "reapply",
+        "reviewed",
+        "submitted",
+      ].some((word) => error?.message.toLowerCase().includes(word));
       setLoading(false);
       options?.onError?.(error);
       if (!restrictedMessage) toast.error(error.message);

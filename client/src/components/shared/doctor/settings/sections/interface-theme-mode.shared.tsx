@@ -1,4 +1,4 @@
-import type { DoctorSettingsValues } from "@/types/doctor-settings";
+import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
 import { Check, Moon, Palette, Sun } from "lucide-react";
 import React from "react";
 import { useFormContext } from "react-hook-form";

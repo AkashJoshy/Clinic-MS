@@ -15,7 +15,10 @@ import {
 import { formatCurrency } from "@/helpers/wallet.helper";
 import type { AddMoneyFormData } from "@/schemas/shared/shared.schema";
 import { addMoneySchema } from "@/schemas/shared/add-money.schema";
-import type { AddMoneyModalProps } from "@/types/wallet";
+import type {
+  AddMoneyModalProps,
+  AddMoneyProps,
+} from "@/types/shared/wallet.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import {
   createWalletTopUpOrder,
@@ -24,11 +27,7 @@ import {
 } from "@/services/shared.service";
 import toast from "react-hot-toast";
 
-interface Props extends AddMoneyModalProps {
-  isDark?: boolean;
-}
-
-export const AddMoneyModal: React.FC<Props> = ({
+export const AddMoneyModal: React.FC<AddMoneyProps> = ({
   isOpen,
   onClose,
   onBalanceUpdate,
@@ -49,7 +48,7 @@ export const AddMoneyModal: React.FC<Props> = ({
     resolver: zodResolver(addMoneySchema),
     defaultValues: {
       amount: 1000,
-      walletType: "credit"
+      walletType: "credit",
     },
   });
 
@@ -117,7 +116,7 @@ export const AddMoneyModal: React.FC<Props> = ({
     mutate({
       amount: data.amount,
       authRole: roleOverride,
-      transactionType
+      transactionType,
     });
   };
 
@@ -196,7 +195,6 @@ export const AddMoneyModal: React.FC<Props> = ({
               </p>
             </div>
 
-            {/* Amount input */}
             <div className="space-y-1.5">
               <label
                 className={`block text-xs font-semibold ${
@@ -232,7 +230,6 @@ export const AddMoneyModal: React.FC<Props> = ({
               )}
             </div>
 
-            {/* Quick Amount Chips */}
             <div className="flex items-center gap-2">
               {quickAmounts.map((amt) => (
                 <button
@@ -254,7 +251,6 @@ export const AddMoneyModal: React.FC<Props> = ({
               ))}
             </div>
 
-            {/* Payment Summary */}
             <div
               className={`p-3.5 rounded-xl border space-y-1.5 text-xs ${
                 isDark
@@ -300,7 +296,6 @@ export const AddMoneyModal: React.FC<Props> = ({
               </div>
             </div>
 
-            {/* Secure Badge & Actions */}
             <div
               className={`flex items-center gap-1.5 text-[11px] ${
                 isDark ? "text-slate-500" : "text-slate-400"

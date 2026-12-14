@@ -1,6 +1,5 @@
 import { SHOW_CASES } from "@/data/showcase.data";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
-import React from "react";
 
 const AuthShowcase = () => {
 

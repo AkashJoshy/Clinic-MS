@@ -1,5 +1,5 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
-import type { UserWithTheme } from "../user";
+import type { UserWithTheme } from "../shared/user.types";
 import type { AddressForm } from "@/schemas/patient/address.schema";
 import type { ICity, ICountry, IState } from "country-state-city";
 

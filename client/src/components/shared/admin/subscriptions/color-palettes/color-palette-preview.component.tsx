@@ -3,14 +3,8 @@ import {
   CALENDAR_STATUSES,
 } from "@/constants/color-palette.constant";
 import { getColorPalettePreviewTheme } from "@/helpers/admin/subscription.helper";
-import type { PaletteColors } from "@/types/admin/color-palette.types";
+import type { ColorPalettePreviewProps } from "@/types/admin/color-palette.types";
 import React from "react";
-
-interface ColorPalettePreviewProps {
-  colors: PaletteColors;
-  isDark: boolean;
-  compact?: boolean;
-}
 
 const ColorPalettePreview: React.FC<ColorPalettePreviewProps> = ({
   colors,

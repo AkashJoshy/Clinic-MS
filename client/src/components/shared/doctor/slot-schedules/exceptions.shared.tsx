@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import type { ExceptionsProps } from "@/types/doctor-clinic";
 import { Plus, SaveIcon, Trash2 } from "lucide-react";
 import { NumberBadge } from "../../number-badge.shared";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -10,6 +9,7 @@ import { useAuthStore } from "@/store";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useState } from "react";
 import ConfirmDialog from "../../confirm-dialog.shared";
+import type { ExceptionsProps } from "@/types/doctor/schedule.types";
 
 export const Exceptions: React.FC<ExceptionsProps> = ({
   exceptions,

@@ -5,7 +5,7 @@ import type {
   PreviewHookProps,
   SlotStatus,
   UsePreviewGeneratedSlotsReturn,
-} from "@/types/doctor-clinic";
+} from "@/types/doctor/doctor-clinic.types";
 
 const TOTAL_DAYS = 30;
 

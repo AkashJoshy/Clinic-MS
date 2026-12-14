@@ -10,15 +10,7 @@ import {
 } from "lucide-react";
 import { formatCurrency } from "@/helpers/wallet.helper";
 import toast from "react-hot-toast";
-import type { WalletTransaction } from "../types";
-
-interface WithdrawModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  availableBalance: number;
-  onSuccessWithdraw: (newTxn: WalletTransaction, amount: number) => void;
-  isDark?: boolean;
-}
+import type { WalletTransaction, WithdrawModalProps } from "@/types/shared/wallet.types";
 
 export const WithdrawModal: React.FC<WithdrawModalProps> = ({
   isOpen,
@@ -64,15 +56,15 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
         title: "Bank Withdrawal",
         description: "Payout to HDFC Bank (•••• 9842)",
         category: "Payout",
-        type: "debit",
+        mode: "debit",
         amount: num,
-        status: "completed",
+        status: "COMPLETED",
         date: "Today",
         time: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
         }),
-        paymentMethod: "NEFT / IMPS",
+        paymentMethod: "RAZORPAY",
         referenceId: `WTH-${Math.floor(1000000 + Math.random() * 9000000)}`,
         previousBalance: availableBalance,
         resultingBalance: availableBalance - num,

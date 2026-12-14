@@ -1,16 +1,7 @@
 import { Mail, Phone, Languages, MapPin } from "lucide-react";
-import type { BaseAddress } from "@/types/patient";
 import { useAuthStore } from "@/store";
-import type { RouteRoleProps } from "@/types/auth";
 import { getDoctorContactCardTheme } from "@/helpers/admin/doctors.helper";
-
-interface DoctorContactCardProps {
-  email?: string;
-  phone?: string;
-  languages?: string[];
-  address: BaseAddress | null;
-  role: RouteRoleProps;
-}
+import type { DoctorContactCardProps } from "@/types/admin/doctor.types";
 
 export const DoctorContactCard = ({
   email,

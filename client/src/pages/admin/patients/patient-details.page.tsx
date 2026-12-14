@@ -9,17 +9,20 @@ import {
 import { getPatient, updatePatient } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
-import type { PatientInfo } from "@/types/patient";
 import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
 import { PatientProfileCard } from "@/components/shared/admin/patients/patient-profile-card.shared";
 import { PatientContactCard } from "@/components/shared/admin/patients/patient-contact.card.shared";
 import { PersonalInformation } from "@/components/shared/admin/patients/personal-information.shared";
 import { PATIENT_TABS } from "@/constants/admin.constant";
 import { cn } from "@/lib/utils";
-import type { PatientDetailsTab } from "@/types/admin";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { useAuthStore } from "@/store";
 import { getPatientDetailsTheme } from "@/helpers/admin/patients.helper";
+import type {
+  PatientDetailsTab,
+  PatientInfo,
+} from "@/types/admin/patient.types";
+import type { UpdateMethods } from "@/types/shared/common.types";
 
 export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
   const { patientId } = useParams<{ patientId: string }>();
@@ -29,7 +32,7 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
   const [patientData, setPatientData] = useState<PatientInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const [actionType, setActionType] = useState<"DELETE" | "RESTORE">("DELETE");
+  const [actionType, setActionType] = useState<UpdateMethods>("DELETE");
 
   const userTheme = useAuthStore((state) => state.users[role]?.theme);
 
@@ -61,7 +64,7 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
     fetchPatientDetails();
   }, [patientId]);
 
-  const { mutate: mutateStatus } = useMutate(updatePatient, {
+  const { mutate: mutateStatus, isPending } = useMutate(updatePatient, {
     onSuccess: () => {
       setIsConfirmOpen(false);
       fetchPatientDetails();
@@ -199,7 +202,6 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
         </div>
       </div>
 
-      {/* Tabs */}
       <div className="w-full overflow-x-auto no-scrollbar">
         <div
           className={cn(
@@ -214,7 +216,7 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => setActiveTab(tab.key as PatientDetailsTab)}
                 aria-selected={isActive}
                 role="tab"
                 className={cn(
@@ -288,6 +290,7 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
           action={actionType}
           service={handleStatusUpdate}
           closeDeleteBox={() => setIsConfirmOpen(false)}
+          isLoading={isPending}
           isDark={isDark}
         />
       )}

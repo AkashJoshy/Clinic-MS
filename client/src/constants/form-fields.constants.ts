@@ -1,4 +1,4 @@
-import type { RelationToPatient } from "@/types/patient";
+import type { RelationToPatient } from "@/types/patient/patient.types";
 import { number } from "zod";
 
 export const ALLOWED_DOC_TYPES = [

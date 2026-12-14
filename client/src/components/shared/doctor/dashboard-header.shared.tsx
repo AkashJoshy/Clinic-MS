@@ -1,7 +1,7 @@
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
 import { useAuthStore } from "@/store";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { Activity, User } from "lucide-react";
 
 export function DashboardHeader({ role }: { role: RouteRoleProps }) {
@@ -22,7 +22,6 @@ export function DashboardHeader({ role }: { role: RouteRoleProps }) {
       }}
       className="sticky top-0 z-100 flex items-center justify-between border-b border-black/10 p-3.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.6)]"
     >
-
       <div className="flex items-center gap-2">
         <div
           className="flex h-10 w-10 items-center justify-center rounded-lg"

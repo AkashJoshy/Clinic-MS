@@ -9,12 +9,8 @@ import { cn } from "@/lib/utils";
 import { formatDateTime } from "./appointment-details.utils";
 import type {
   ActivityItem,
-  AppointmentActivityLogProps,
-} from "@/types/patient-appointment.types";
-
-interface AppointmentActivityLogComponentProps extends AppointmentActivityLogProps {
-  isDark: boolean;
-}
+} from "@/types/patient/patient-appointment.types";
+import type { AppointmentActivityLogComponentProps } from "@/types/shared/appointment-details.types";
 
 const TONE_CLASSES: Record<
   ActivityItem["tone"],

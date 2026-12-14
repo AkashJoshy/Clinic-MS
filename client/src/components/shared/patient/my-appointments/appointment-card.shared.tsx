@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
 import { formatDate } from "@/helpers/wallet.helper";
 import { formatCurrency } from "../appointment-details/appointment-details.utils";
 import type {
-  AppointmentCardProps,
   AppointmentPaymentStatus,
   AppointmentStatus,
-} from "@/types/patient-appointment.types";
+} from "@/types/doctor/appointment.types";
+import type { AppointmentCardProps } from "@/types/shared/appointment-details.types";
 
 const STATUS_STYLES: Record<
   AppointmentStatus,
@@ -28,6 +28,16 @@ const STATUS_STYLES: Record<
     label: "Pending",
     badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
     dotClass: "bg-amber-500",
+  },
+  PENDING_PAYMENT: {
+    label: "Pending Payment",
+    badgeClass: "bg-orange-50 text-orange-700 border-orange-200",
+    dotClass: "bg-orange-500",
+  },
+  PENDING_CONFIRMATION: {
+    label: "Awaiting Confirmation",
+    badgeClass: "bg-yellow-50 text-yellow-700 border-yellow-200",
+    dotClass: "bg-yellow-500",
   },
   CONFIRMED: {
     label: "Confirmed",
@@ -203,7 +213,6 @@ const AppointmentCard = ({ appointment, index = 0 }: AppointmentCardProps) => {
           </div>
 
           <div className="flex min-w-0 flex-col items-start gap-2.5 rounded-xl border border-gray-100 bg-gray-50/70 p-3 sm:p-3.5 lg:items-end lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0">
-            {/* Consultation Fee */}
             <div className="min-w-0">
               <p className="text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-[11px]">
                 Consultation Fee
@@ -217,7 +226,6 @@ const AppointmentCard = ({ appointment, index = 0 }: AppointmentCardProps) => {
               </p>
             </div>
 
-            {/* Payment Status and Source */}
             <div className="flex w-full min-w-0 flex-wrap items-center justify-start gap-1.5 lg:justify-end">
               <Badge
                 variant="outline"

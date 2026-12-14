@@ -1,6 +1,6 @@
 import { defaultIcons, variantStyles } from "@/data/shared.data";
-import type { StatusTickerProps } from "@/types/common";
 import { useAuthStore } from "@/store";
+import type { StatusTickerProps } from "@/types/shared/common.types";
 import { motion } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 
@@ -61,13 +61,9 @@ const StatusTicker = ({
       ? "bg-[#0d1a27] border-white/10"
       : "bg-white border-gray-200",
 
-    iconWrapper: isDark
-      ? "border-white/10"
-      : "border-gray-200",
+    iconWrapper: isDark ? "border-white/10" : "border-gray-200",
 
-    text: isDark
-      ? "text-[#c1ccd9]"
-      : "text-gray-700",
+    text: isDark ? "text-[#c1ccd9]" : "text-gray-700",
   };
 
   return (

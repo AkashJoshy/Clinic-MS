@@ -1,3 +1,4 @@
+import { COLOR_THEMES } from "@/constants/color-palette.constant";
 import * as z from "zod";
 
 export const featureSchema = z.object({
@@ -41,7 +42,7 @@ export const subscriptionSchema = z.object({
     .trim()
     .max(30, "Badge text cannot exceed 30 characters.")
     .optional(),
-  colorTheme: z.string(),
+  colorTheme: z.enum(COLOR_THEMES),
   paletteIds: z.array(z.string()).default([]),
   features: z
     .array(featureSchema)

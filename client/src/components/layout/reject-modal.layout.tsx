@@ -90,7 +90,6 @@ export const RejectModal = <T,>({
         className={`relative w-full max-w-md rounded-2xl border p-6 shadow-2xl ${theme.modal}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="mb-5 flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/20 bg-rose-500/10">
             <AlertTriangle size={18} className="text-rose-400" />
@@ -153,7 +152,6 @@ export const RejectModal = <T,>({
           )}
         </div>
 
-        {/* 2. More Information */}
         <div className="mb-5">
           <label className={`mb-2 block text-sm font-medium ${theme.text}`}>
             More Information{" "}
@@ -178,7 +176,6 @@ export const RejectModal = <T,>({
           )}
         </div>
 
-        {/* 3. Fields to Delete */}
         <div className="mb-5">
           <label className={`mb-2 block text-sm font-medium ${theme.text}`}>
             Fields to Delete{" "}
@@ -211,7 +208,6 @@ export const RejectModal = <T,>({
             )}
           </select>
 
-          {/* Selected Fields */}
           {fieldsToDelete.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {fieldsToDelete.map((field) => {
@@ -241,7 +237,6 @@ export const RejectModal = <T,>({
           )}
         </div>
 
-        {/* Actions */}
         <div className="flex justify-end gap-3">
           <button
             type="button"

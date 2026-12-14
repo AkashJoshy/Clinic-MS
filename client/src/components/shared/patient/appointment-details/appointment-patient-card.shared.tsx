@@ -1,4 +1,4 @@
-import type { AppointmentPatientCardProps } from "@/types/doctor-appointment.types";
+import type { AppointmentPatientCardProps } from "@/types/shared/appointment-details.types";
 import { ShieldCheck, User } from "lucide-react";
 
 const AppointmentPatientCard = ({

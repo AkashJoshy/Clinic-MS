@@ -2,32 +2,32 @@ import type {
   DoctorConsultationDetails,
   DoctorPersonalDetails,
   DoctorProffesionalDetails,
-} from "@/types/doctor";
+} from "@/types/doctor/doctor.types";
 import api from "../api/interceptors";
 import { ENDPOINTS } from "./endpoints";
-import type { ProfileAddress } from "@/types/patient";
+import type { ProfileAddress } from "@/types/patient/patient.types";
 import { ROLE_VALUES } from "@/constants/role.constants";
-import type { UpdateScheduleData } from "@/types/doctor-clinic";
+import type { UpdateScheduleData } from "@/types/doctor/doctor-clinic.types";
 import type {
   BuySubscriptionWithWalletData,
   CancelSubscriptionData,
   CreateSubscriptionRazorpayOrderData,
   GetSubscriptionHistoryQueryParams,
   VerifySubscriptionRazorpayData,
-} from "@/types/doctor-subscription";
-import type { CalendarDateRange } from "@/types/doctor-dashboard";
+} from "@/types/doctor/doctor-subscription.types";
+import type { CalendarDateRange } from "@/types/doctor/doctor-dashboard.types";
 import type { BankAccountData, PanFormValues } from "@/schemas/doctor/settings";
-import type { UpdateDoctorSettingsData } from "@/types/doctor-settings";
-import type { GetDoctorAppointmentsQueryParams } from "@/types/doctor-appointment.types";
+import type { UpdateDoctorSettingsData } from "@/types/doctor/doctor-settings.types";
+import type { GetDoctorAppointmentsQueryParams } from "@/types/doctor/doctor-appointment.types";
 
 export const registerDoctor = async (doctorData: FormData) => {
   try {
-    console.log(`Reaching...`)
+    console.log(`Reaching...`);
     const res = await api.post(ENDPOINTS.DOCTOR.REGISTER, doctorData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
-        timeout: 180000,
+      timeout: 180000,
       authRole: ROLE_VALUES.lower.DOCTOR,
     });
     return res.data;
@@ -135,7 +135,7 @@ export const updateDoctorConsultationDetails = async (
 ) => {
   try {
     const { userId, ...data } = doctorClinicData;
- 
+
     const res = await api.put(
       ENDPOINTS.DOCTOR.CONSULTATION_DETAILS(userId),
       data,
@@ -225,7 +225,6 @@ export const updateDoctorProfilePicture = async (personalData: FormData) => {
     };
   }
 };
-
 
 export const fetchSubscriptionOverview = async () => {
   try {
@@ -534,7 +533,9 @@ export const getDoctorSettingsDetails = async () => {
   }
 };
 
-export const updateDoctorSchedule = async (scheduleData: UpdateScheduleData) => {
+export const updateDoctorSchedule = async (
+  scheduleData: UpdateScheduleData,
+) => {
   try {
     const res = await api.put(ENDPOINTS.DOCTOR.UPDATE_SCHEDULE, scheduleData, {
       authRole: ROLE_VALUES.lower.DOCTOR,
@@ -665,4 +666,3 @@ export const cancelDoctorAppointment = async (
     };
   }
 };
-

@@ -1,6 +1,6 @@
 import React from "react";
 import { CreditCard, Plus, Search } from "lucide-react";
-import type { SubscriptionHeaderProps } from "@/types/subscription";
+import type { SubscriptionHeaderProps } from "@/types/admin/subscription.types";
 import AdminPageHeader from "../../page-header.shared";
 import { getSubscriptionHeaderTheme } from "@/helpers/admin/subscription.helper";
 

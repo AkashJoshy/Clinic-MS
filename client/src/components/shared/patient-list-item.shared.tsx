@@ -8,13 +8,13 @@ import {
   Ban,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import type { PatientListItemProps } from "@/types/patient";
 import { useState } from "react";
 import DeleteConfirmationalModal from "./delete-confirmational-modal.shared";
-import type { EntityStatus, UpdateMethods } from "@/types/common";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { updatePatient } from "@/services/admin.service";
 import { getPatientListItemTheme } from "@/helpers/admin/patients.helper";
+import type { EntityStatus, UpdateMethods } from "@/types/shared/common.types";
+import type { PatientListItemProps } from "@/types/admin/patient.types";
 
 export const PatientListItem = ({
   patientInfo,
@@ -37,7 +37,7 @@ export const PatientListItem = ({
 
   const theme = getPatientListItemTheme(isDark);
 
-  const { mutate } = useMutate(updatePatient, {
+  const { mutate, isPending } = useMutate(updatePatient, {
     onSuccess: (data) => {
       setIsOpen(false);
 
@@ -240,6 +240,7 @@ export const PatientListItem = ({
             action={selectedPatient.action}
             status={selectedPatient.status}
             closeDeleteBox={closeDeleteBox}
+            isLoading={isPending}
             isDark={isDark}
           />
         ) : null)}

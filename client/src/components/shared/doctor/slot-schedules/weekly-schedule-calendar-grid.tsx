@@ -1,31 +1,21 @@
 import { Clock3, Video, MapPin } from "lucide-react";
-
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-
 import { LegendItem } from "./legend-item.shared";
-
 import { formatTime, isSameDay } from "@/helpers/session-slot.helper";
-
 import {
   CALENDAR_STATUS_PARTS,
   STATUS_LABELS,
 } from "@/constants/doctor-dashboard.constant";
-
-import type { SlotStatus } from "@/types/doctor-clinic";
-import type { ServiceMode } from "@/types/common";
 import type {
   CalendarSlot,
   WeeklyScheduleCalendarGridProps,
-} from "@/types/doctor-dashboard";
-
+} from "@/types/doctor/doctor-dashboard.types";
 const DEFAULT_PATIENT_NAME = "No-Name";
-
 const getPatientName = (slot: CalendarSlot) =>
   slot.patientName?.trim() || DEFAULT_PATIENT_NAME;
 

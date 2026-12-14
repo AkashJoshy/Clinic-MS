@@ -1,6 +1,6 @@
 import { X, Receipt, Copy, Check } from "lucide-react";
 import { useState } from "react";
-import type { PaymentDetailsModalProps } from "@/types/patient-payment.types";
+import type { PaymentDetailsModalProps } from "@/types/patient/patient-payment.types";
 import PaymentStatusBadge from "./payment-status-badge.shared";
 import {
   formatCurrency,
@@ -109,7 +109,6 @@ const PaymentDetailsModal = ({
         className="w-full max-w-lg overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <div className="flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
@@ -138,7 +137,6 @@ const PaymentDetailsModal = ({
           </button>
         </div>
 
-        {/* Amount & Status Banner */}
         <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50/70 px-5 py-4">
           <div>
             <p className="text-xs font-medium text-gray-500">Total Amount</p>
@@ -155,7 +153,6 @@ const PaymentDetailsModal = ({
           <PaymentStatusBadge status={payment.status} />
         </div>
 
-        {/* Details List */}
         <div className="divide-y divide-gray-100 px-5 py-2">
           {rows.map((row) => (
             <div
@@ -190,7 +187,6 @@ const PaymentDetailsModal = ({
           ))}
         </div>
 
-        {/* Footer */}
         <div className="flex justify-end border-t border-gray-100 bg-gray-50/50 px-5 py-3">
           <button
             type="button"

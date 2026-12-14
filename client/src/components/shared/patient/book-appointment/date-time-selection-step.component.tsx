@@ -1,25 +1,6 @@
 import { CalendarDays, Check, ChevronRight, Clock3 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import type {
-  BookingDoctor,
-  UpcomingBookingDate,
-  DoctorClinicAvailabilityItem,
-} from "@/types/booking.types";
-import type { Shift } from "@/types/doctor-clinic";
-
-interface DateTimeSelectionStepProps {
-  doctor: BookingDoctor;
-  upcomingDates: UpcomingBookingDate[];
-  availabilityData: DoctorClinicAvailabilityItem[];
-  isLoading: boolean;
-  selectedDate: string | null;
-  shifts: Shift[];
-  selectedTimeSlot: string | null;
-  onSelectDate: (dateStr: string) => void;
-  onSelectTimeSlot: (slot: string) => void;
-  totalTokenNumber?: string;
-  primaryColor?: string;
-}
+import type { DateTimeSelectionStepProps } from "@/types/patient/booking.types";
 
 export const DateTimeSelectionStep = ({
   upcomingDates,
@@ -46,8 +27,10 @@ export const DateTimeSelectionStep = ({
   ).length;
 
   return (
-    <section id="all-clinic-slots" className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      {/* Header */}
+    <section
+      id="all-clinic-slots"
+      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+    >
       <div className="flex flex-col gap-3 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
           <div
@@ -87,7 +70,6 @@ export const DateTimeSelectionStep = ({
         )}
       </div>
 
-      {/* Date selection */}
       <div className="p-5 sm:p-6">
         <div className="mb-3 flex items-center justify-between">
           <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
@@ -215,7 +197,6 @@ export const DateTimeSelectionStep = ({
           </div>
         )}
 
-        {/* Legend */}
         {!isLoading && availabilityData.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gray-100 pt-4">
             <div className="flex items-center gap-2">
@@ -240,7 +221,6 @@ export const DateTimeSelectionStep = ({
           </div>
         )}
 
-        {/* Selected date summary */}
         {selectedDate && selectedDateObject && (
           <div
             className="mt-5 flex items-center justify-between gap-3 rounded-xl border p-4"
@@ -299,7 +279,6 @@ export const DateTimeSelectionStep = ({
                 <p className="mt-2 text-xs font-semibold text-gray-600">
                   Total Tokens: {totalTokenNumber ?? "—"}
                 </p>
-
               </div>
             </div>
 

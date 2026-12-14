@@ -2,7 +2,7 @@ import type {
   PaymentPurpose,
   PaymentSource,
   PaymentStatus,
-} from "@/types/patient-payment.types";
+} from "@/types/patient/patient-payment.types";
 
 export function formatCurrency(amount: number, currency = "INR"): string {
   try {
@@ -17,7 +17,9 @@ export function formatCurrency(amount: number, currency = "INR"): string {
   }
 }
 
-export function formatPaymentDate(dateString: string | null | undefined): string {
+export function formatPaymentDate(
+  dateString: string | null | undefined,
+): string {
   if (!dateString) return "—";
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "—";

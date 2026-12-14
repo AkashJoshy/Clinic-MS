@@ -3,11 +3,11 @@ import { UserRound } from "lucide-react";
 import DoctorBioDetails from "@/components/shared/doctor/profile/bio-details.shared";
 import DoctorAvatarCard from "@/components/shared/doctor/profile/avatar-card.shared";
 import DoctorAccountInfo from "@/components/shared/doctor/profile/account-info.shared";
-import type { DoctorProfileData } from "@/types/doctor";
 import { initialData } from "@/constants/doctor.constant";
 import DoctorClinicDetails from "@/components/shared/doctor/profile/clinic-details.shared";
 import { useAuthStore } from "@/store";
 import DoctorPageHeader from "@/components/shared/page-header.shared";
+import type { DoctorProfileData } from "@/types/doctor/profile.types";
 
 const DoctorProfilePage: React.FC = () => {
   const [data, setData] = useState<DoctorProfileData>(initialData);

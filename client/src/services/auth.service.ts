@@ -7,9 +7,9 @@ import type {
   ResendOtpDto,
   ResetPasswordDto,
   RouteRoleProps,
-} from "@/types/auth";
-import type { RegisterUserDto } from "@/types/auth";
-import type { VerifyOtpDto } from "@/types/auth";
+} from "@/types/shared/auth.types";
+import type { RegisterUserDto } from "@/types/shared/auth.types";
+import type { VerifyOtpDto } from "@/types/shared/auth.types";
 import { ENDPOINTS } from "./endpoints";
 
 export const registerUser = async (data: RegisterUserDto) => {

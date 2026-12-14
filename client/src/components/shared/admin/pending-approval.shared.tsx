@@ -1,10 +1,5 @@
+import type { PendingApprovalProps } from "@/types/admin/admin.types";
 import { CheckCircle } from "lucide-react";
-import { useAuthStore } from "@/store";
-
-interface PendingApprovalProps {
-  name: string;
-  isDark: boolean
-}
 
 export function PendingApproval({ name, isDark }: PendingApprovalProps) {
 

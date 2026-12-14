@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
-import type { Doctor, DoctorInfo } from "@/types/doctor";
+import type { Doctor, DoctorInfo } from "@/types/doctor/doctor.types";
 import { useAuthStore } from "@/store";
 import { useForm } from "react-hook-form";
 import type { UpdatePersonalProfilePictureForm } from "@/schemas/patient/patient.schema";
@@ -21,7 +21,7 @@ import { useMutate } from "@/hooks/use-mutate.hook";
 import { updateDoctorProfilePicture } from "@/services/doctor.service";
 import toast from "react-hot-toast";
 import DoctorAvatarCardSkeleton from "../../skeletons/doctor-avatar-card.skeleton";
-import type { ThemeProps } from "@/types/common";
+import type { ThemeProps } from "@/types/shared/common.types";
 
 const statusStyles: Record<
   Doctor["status"],
@@ -241,7 +241,9 @@ const DoctorAvatarCard: React.FC<ThemeProps> = ({ isDark }) => {
 
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
-              isDark ? "bg-white/5 text-[#8b9ab0]" : "bg-slate-100 text-slate-600"
+              isDark
+                ? "bg-white/5 text-[#8b9ab0]"
+                : "bg-slate-100 text-slate-600"
             }`}
           >
             <Star size={12} className="fill-amber-400 text-amber-400" />

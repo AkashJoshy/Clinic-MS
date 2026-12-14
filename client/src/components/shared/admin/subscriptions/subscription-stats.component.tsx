@@ -1,18 +1,13 @@
 import React from "react";
 import { Layers, Users, IndianRupee, ShieldCheck } from "lucide-react";
-import type { SubscriptionStats } from "@/types/subscription";
+import type { SubscriptionStatsProps } from "@/types/admin/subscription.types";
 import { getSubscriptionStatsSectionTheme } from "@/helpers/admin/subscription.helper";
-
-interface SubscriptionStatsProps {
-  stats: SubscriptionStats;
-  isDark: boolean;
-}
 
 export const SubscriptionStatsSection: React.FC<SubscriptionStatsProps> = ({
   stats,
   isDark,
 }) => {
-  const theme = getSubscriptionStatsSectionTheme(isDark)
+  const theme = getSubscriptionStatsSectionTheme(isDark);
 
   const statItems = [
     {

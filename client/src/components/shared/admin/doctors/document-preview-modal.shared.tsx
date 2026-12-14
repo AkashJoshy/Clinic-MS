@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import type { DocumentPreviewModalProps } from "@/types/admin";
+import type { DocumentPreviewModalProps } from "@/types/admin/admin.types";
 
 const DocumentPreviewModal = ({
   previewImage,
@@ -12,9 +12,7 @@ const DocumentPreviewModal = ({
 
   const theme = {
     overlay: isDark ? "bg-[#080d14]/90" : "bg-gray-900/50",
-    modal: isDark
-      ? "border-white/8 bg-[#0d1a27]"
-      : "border-gray-200 bg-white",
+    modal: isDark ? "border-white/8 bg-[#0d1a27]" : "border-gray-200 bg-white",
     documentBackground: isDark ? "bg-[#080d14]/30" : "bg-gray-100",
     closeButton: isDark
       ? "bg-[#080d14]/70 text-white hover:bg-rose-500"

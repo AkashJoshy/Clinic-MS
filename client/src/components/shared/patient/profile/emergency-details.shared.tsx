@@ -3,13 +3,13 @@ import { RELATIONS } from "@/constants/form-fields.constants";
 import { normalizeRelation } from "@/helpers/profile.helper";
 import type { EmergencyDetailsForm } from "@/schemas/patient/patient.schema";
 import { EmergencyDetailsSchema } from "@/schemas/patient/personal-details.schema";
-import type { EmergencyDetailsProps } from "@/types/patient";
 import { useAuthStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Info, Pencil, Phone, ShieldAlert, User } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import type { EmergencyDetailsProps } from "@/types/patient/profile.types";
 
 const EmergencyDetails: React.FC<EmergencyDetailsProps> = ({
   displayClasses,
@@ -127,8 +127,20 @@ const EmergencyDetails: React.FC<EmergencyDetailsProps> = ({
         )}
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
-            <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+          <div
+            className={
+              isEditing
+                ? "md:col-span-2"
+                : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"
+            }
+          >
+            <label
+              className={
+                isEditing
+                  ? labelClasses
+                  : "block text-xs font-medium text-slate-500"
+              }
+            >
               Full Name
             </label>
 
@@ -158,8 +170,20 @@ const EmergencyDetails: React.FC<EmergencyDetailsProps> = ({
             )}
           </div>
 
-          <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
-            <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+          <div
+            className={
+              isEditing
+                ? ""
+                : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+            }
+          >
+            <label
+              className={
+                isEditing
+                  ? labelClasses
+                  : "block text-xs font-medium text-slate-500"
+              }
+            >
               Phone Number
             </label>
 
@@ -188,12 +212,27 @@ const EmergencyDetails: React.FC<EmergencyDetailsProps> = ({
             )}
           </div>
 
-          <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
-            <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+          <div
+            className={
+              isEditing
+                ? ""
+                : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+            }
+          >
+            <label
+              className={
+                isEditing
+                  ? labelClasses
+                  : "block text-xs font-medium text-slate-500"
+              }
+            >
               Relation
             </label>
             {isEditing ? (
-              <select {...register("relationship")} className={`${inputClasses} rounded-xl`}>
+              <select
+                {...register("relationship")}
+                className={`${inputClasses} rounded-xl`}
+              >
                 <option value="">Select Relation</option>
                 {UPDATED_RELATIONS.map((r) => {
                   return (

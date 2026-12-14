@@ -1,18 +1,12 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-interface DoctorPaginationProps {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-}
+import type { DoctorPaginationProps } from "@/types/patient/search-doctor.types";
 
 const DoctorPagination = ({
   currentPage,
-  totalPages, 
+  totalPages,
   onPageChange,
 }: DoctorPaginationProps) => {
-
   const getPages = () => {
     const pages: (number | "...")[] = [];
     if (totalPages <= 7) {
@@ -39,7 +33,6 @@ const DoctorPagination = ({
       aria-label="Doctor results pagination"
       className="flex items-center justify-center gap-1 mt-8"
     >
-      {/* Previous */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
@@ -48,14 +41,13 @@ const DoctorPagination = ({
           "flex items-center gap-1 px-3 h-8 rounded-md text-xs font-medium border transition-colors",
           currentPage === 1
             ? "border-gray-100 text-gray-300 cursor-not-allowed"
-            : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+            : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 cursor-pointer",
         )}
       >
         <ChevronLeft size={14} />
         <span className="hidden sm:inline">Previous</span>
       </button>
 
-      {/* Page numbers */}
       <div className="flex items-center gap-1">
         {pages.map((page, i) =>
           page === "..." ? (
@@ -72,16 +64,15 @@ const DoctorPagination = ({
                 "w-8 h-8 rounded-md text-xs font-medium border transition-colors cursor-pointer",
                 currentPage === page
                   ? "bg-primary border-primary text-white"
-                  : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300"
+                  : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300",
               )}
             >
               {page}
             </button>
-          )
+          ),
         )}
       </div>
 
-      {/* Next */}
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
@@ -90,7 +81,7 @@ const DoctorPagination = ({
           "flex items-center gap-1 px-3 h-8 rounded-md text-xs font-medium border transition-colors",
           currentPage === totalPages
             ? "border-gray-100 text-gray-300 cursor-not-allowed"
-            : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+            : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 cursor-pointer",
         )}
       >
         <span className="hidden sm:inline">Next</span>

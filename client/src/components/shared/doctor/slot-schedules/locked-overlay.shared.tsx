@@ -1,6 +1,6 @@
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
-import type { LockedOverlayProps } from "@/types/doctor-clinic";
+import type { LockedOverlayProps } from "@/types/doctor/schedule.types";
 import { Lock } from "lucide-react";
 
 export function LockedOverlay({
@@ -25,7 +25,7 @@ export function LockedOverlay({
 
   const descriptionClass = isDark ? "text-[#8b9ab0]" : "text-black";
 
-  const { primaryColor } = useAuthStore(state => state.platform)
+  const { primaryColor } = useAuthStore((state) => state.platform);
 
   return (
     <div
@@ -40,9 +40,12 @@ export function LockedOverlay({
           <Lock size={22} className={iconClass} />
         </div>
 
-        <h3 
-        style={{ color: getContrastTextColor(primaryColor) }} 
-        className={`text-sm font-semibold ${titleClass}`}>{title }</h3>
+        <h3
+          style={{ color: getContrastTextColor(primaryColor) }}
+          className={`text-sm font-semibold ${titleClass}`}
+        >
+          {title}
+        </h3>
 
         <p
           className={`mt-2 max-w-sm text-xs leading-relaxed ${descriptionClass}`}

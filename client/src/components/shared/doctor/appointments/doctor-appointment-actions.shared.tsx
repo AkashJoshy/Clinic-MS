@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { AlertTriangle, Ban, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  Ban,
+  CheckCircle2,
+  Loader2,
+  XCircle,
+} from "lucide-react";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -13,20 +19,10 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store";
 import { useDoctorAppointmentActions } from "@/hooks/use-doctor-appointment-actions.hook";
-import type { AppointmentStatus } from "@/types/patient-appointment.types";
-import type { PaymentStatus } from "@/types/patient-payment.types";
-
-type ActiveDialog = "confirm" | "reject" | "cancel" | null;
-
-export interface DoctorAppointmentActionsProps {
-  appointmentId: string | null;
-  appointmentNumber: string;
-  status: AppointmentStatus;
-  paymentStatus: PaymentStatus
-  isDark: boolean;
-  variant?: "card" | "detail";
-  onActionSuccess?: () => void;
-}
+import type {
+  ActiveDialog,
+  DoctorAppointmentActionsProps,
+} from "@/types/doctor/appointment.types";
 
 const DoctorAppointmentActions = ({
   appointmentId,
@@ -57,8 +53,10 @@ const DoctorAppointmentActions = ({
     return null;
   }
 
-  const canConfirm = status === "PENDING_CONFIRMATION" && paymentStatus === "PAID"
-  const canReject = status === "PENDING_CONFIRMATION" && paymentStatus === "PAID";
+  const canConfirm =
+    status === "PENDING_CONFIRMATION" && paymentStatus === "PAID";
+  const canReject =
+    status === "PENDING_CONFIRMATION" && paymentStatus === "PAID";
   const canCancel = status === "CONFIRMED";
 
   if (!canConfirm && !canReject && !canCancel) {
@@ -221,7 +219,6 @@ const DoctorAppointmentActions = ({
         </div>
       )}
 
-      {/* Confirm Appointment Dialog */}
       <AlertDialog
         open={activeDialog === "confirm"}
         onOpenChange={(open) => !open && closeDialog()}
@@ -287,7 +284,6 @@ const DoctorAppointmentActions = ({
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Reject / Cancel Appointment Dialog */}
       <AlertDialog
         open={activeDialog === "reject" || activeDialog === "cancel"}
         onOpenChange={(open) => !open && closeDialog()}

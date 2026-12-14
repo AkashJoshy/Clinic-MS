@@ -64,7 +64,6 @@ export const BookAppointmentPage = () => {
   return (
     <main className="min-h-screen bg-gray-50/60 pb-10 font-sans sm:pb-14 lg:pb-16">
       <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-5 sm:py-6 lg:px-8">
-        {/* Page Header */}
         <header className="mb-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:mb-6 sm:rounded-2xl sm:p-5 lg:p-6">
           <PatientPageHeader
             icon={CalendarPlus}
@@ -155,7 +154,6 @@ export const BookAppointmentPage = () => {
                 )}
             </section>
 
-            {/* Right: Appointment Summary */}
             <aside className="min-w-0 lg:col-span-5 xl:col-span-4">
               <div className="lg:sticky lg:top-6">
                 {selectedDoctor &&

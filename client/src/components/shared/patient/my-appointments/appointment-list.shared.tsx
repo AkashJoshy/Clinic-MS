@@ -1,9 +1,7 @@
 import AppointmentCard from "./appointment-card.shared";
 import AppointmentEmptyState from "./appointment-empty-state.shared";
 import { AppointmentSkeletonList } from "./appointment-card-skeleton.shared";
-import type {
-  AppointmentListProps,
-} from "@/types/patient-appointment.types";
+import type { AppointmentListProps } from "@/types/patient/patient-appointment.types";
 import { motion } from "framer-motion";
 
 const AppointmentList = ({

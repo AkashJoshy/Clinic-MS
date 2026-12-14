@@ -10,13 +10,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
-
-interface LogoutAlertProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onConfirm: () => void;
-  isDark: boolean
-}
+import type { LogoutAlertProps } from "@/types/shared/user.types";
 
 const LogoutAlert: React.FC<LogoutAlertProps> = ({
   open,

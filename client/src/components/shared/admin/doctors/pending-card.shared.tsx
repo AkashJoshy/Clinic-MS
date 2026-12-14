@@ -1,7 +1,3 @@
-import type {
-  DoctorDetailsCardInfo,
-  DoctorStatusUpdateDto,
-} from "@/types/doctor";
 import {
   Activity,
   ArrowRight,
@@ -16,14 +12,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store";
 import DocumentVerificationModal from "../../document-verification-modal.shared";
-
-interface PendingDoctorCardProps {
-  doctorInfo: DoctorDetailsCardInfo;
-  onApprove: (data: DoctorStatusUpdateDto) => void;
-  onReject: (doctor: DoctorDetailsCardInfo) => void;
-  setPreviewImage: (doc: string) => void;
-  isDark: boolean;
-}
+import type { PendingDoctorCardProps } from "@/types/admin/doctor.types";
 
 export const PendingDoctorCard = ({
   doctorInfo,
@@ -34,7 +23,6 @@ export const PendingDoctorCard = ({
 }: PendingDoctorCardProps) => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-
   const primaryColor = useAuthStore((state) => state.platform.primaryColor);
 
   const [selectedDocument, setSelectedDocument] = useState<{
@@ -123,7 +111,6 @@ export const PendingDoctorCard = ({
     <div
       className={`group overflow-hidden rounded-2xl border transition-all duration-200 hover:border-amber-500/40 ${theme.card}`}
     >
-      {/* Header */}
       <div className="p-5 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
@@ -166,7 +153,6 @@ export const PendingDoctorCard = ({
         </div>
       </div>
 
-      {/* Clinic Details */}
       <div className="px-5">
         <div className={`border-t ${theme.divider}`} />
 
@@ -180,7 +166,6 @@ export const PendingDoctorCard = ({
                 key={doctorClinic.id}
                 className={`space-y-3 rounded-xl border p-3 ${theme.clinicCard}`}
               >
-                {/* Clinic Name */}
                 <div className="flex items-center gap-2">
                   <Building2 size={14} style={{ color: primaryColor }} />
 
@@ -189,7 +174,6 @@ export const PendingDoctorCard = ({
                   </p>
                 </div>
 
-                {/* Location */}
                 <div className="flex items-start gap-3">
                   <div
                     className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg"
@@ -217,7 +201,6 @@ export const PendingDoctorCard = ({
                   </div>
                 </div>
 
-                {/* Consultation */}
                 <div className="flex items-start gap-3">
                   <div
                     className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg"
@@ -236,12 +219,11 @@ export const PendingDoctorCard = ({
                     </p>
 
                     <p className={`mt-0.5 text-xs ${theme.text}`}>
-                      {doctorClinic.type ?? "Not specified"}
+                      {doctorClinic.mode ?? "Not specified"}
                     </p>
                   </div>
                 </div>
 
-                {/* Clinic Documents */}
                 <div>
                   <p
                     className={`mb-2 text-[10px] uppercase tracking-wide ${theme.label}`}
@@ -285,7 +267,6 @@ export const PendingDoctorCard = ({
         </div>
       </div>
 
-      {/* Doctor Documents */}
       <div className="px-5 pb-4">
         <p
           className={`mb-2 text-[10px] uppercase tracking-wide ${theme.label}`}
@@ -344,7 +325,6 @@ export const PendingDoctorCard = ({
         )}
       </div>
 
-      {/* Footer */}
       <div className={`border-t px-5 py-4 ${theme.footer} ${theme.divider}`}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
@@ -370,7 +350,6 @@ export const PendingDoctorCard = ({
           )}
         </div>
 
-        {/* Actions */}
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={handleApprove}

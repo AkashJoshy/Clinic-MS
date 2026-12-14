@@ -5,15 +5,9 @@ import {
 } from "@/constants/sidebar.constant";
 import NavSection from "../../admin/sidebar/nav-section.layout";
 import { ROLE_VALUES } from "@/constants/role.constants";
-import { useAuthStore } from "@/store";
+import type { SideBarContentProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  collapsed: boolean;
-  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  isDark: boolean;
-}
-
-const SidebarContent: React.FC<Props> = ({
+const SidebarContent: React.FC<SideBarContentProps> = ({
   collapsed,
   setCollapsed,
   isDark,

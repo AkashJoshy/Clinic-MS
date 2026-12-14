@@ -8,7 +8,7 @@ import {
   AlertCircle,
   Layers,
 } from "lucide-react";
-import type { SubscriptionUsageMetricsProps } from "@/types/doctor-subscription";
+import type { SubscriptionUsageMetricsProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionUsageMetrics: React.FC<
   SubscriptionUsageMetricsProps

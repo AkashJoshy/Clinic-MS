@@ -3,23 +3,22 @@ import { doctorNavigation } from "@/constants/doctor-settings.constant";
 import type {
   DoctorSettingsSection,
   DoctorSettingsKey,
-} from "@/types/doctor-settings";
+} from "@/types/doctor/doctor-settings.types";
 
 export interface DoctorSettingsNavigationProps {
   activeSection: DoctorSettingsSection;
   activeSetting: DoctorSettingsKey;
   isChanged: (key: DoctorSettingsKey) => boolean;
-  onNavigate: (section: DoctorSettingsSection, setting: DoctorSettingsKey) => void;
+  onNavigate: (
+    section: DoctorSettingsSection,
+    setting: DoctorSettingsKey,
+  ) => void;
   isDark: boolean;
 }
 
-export const DoctorSettingsNavigation: React.FC<DoctorSettingsNavigationProps> = ({
-  activeSection,
-  activeSetting,
-  isChanged,
-  onNavigate,
-  isDark,
-}) => (
+export const DoctorSettingsNavigation: React.FC<
+  DoctorSettingsNavigationProps
+> = ({ activeSection, activeSetting, isChanged, onNavigate, isDark }) => (
   <nav aria-label="Doctor Settings Navigation" className="space-y-6 ">
     {doctorNavigation.map((group) => {
       const groupActive = group.id === activeSection;
@@ -70,9 +69,7 @@ export const DoctorSettingsNavigation: React.FC<DoctorSettingsNavigationProps> =
 
                   <ItemIcon size={17} className="shrink-0" />
 
-                  <span className="flex-1 min-w-0 truncate">
-                    {item.label}
-                  </span>
+                  <span className="flex-1 min-w-0 truncate">{item.label}</span>
 
                   {changed && (
                     <span

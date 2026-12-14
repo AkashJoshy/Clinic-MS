@@ -8,13 +8,13 @@ import {
   AlertCircle,
   Calendar,
 } from "lucide-react";
-import type { SubscriptionPaymentModalProps } from "@/types/doctor-subscription";
 import { SubscriptionPaymentOptions } from "./subscription-payment-options.component";
 import {
   BILLING_CYCLE_LABELS,
   BILLING_SUFFIXES,
   modalContentClass,
 } from "@/constants/doctor-subscription.constant";
+import type { SubscriptionPaymentModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
 
 const formatPrice = (price: number, currency: string) =>
   new Intl.NumberFormat("en-IN", {

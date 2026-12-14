@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Button } from "../ui/button";
 import { useForm } from "react-hook-form";
@@ -8,16 +7,12 @@ import { loginSchema } from "@/schemas/auth.schema";
 import { LOGIN_FORM_INPUTS } from "@/data/auth-form-inputs.data";
 import { FcGoogle } from "react-icons/fc";
 import FormFields from "../shared/form-fields.shared";
-import {
-  Link,
-  useNavigate,
-  useSearchParams,
-} from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { initiateGoogleAuth, loginUser } from "@/services/auth.service";
 import { toast } from "react-hot-toast";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
 import { useAuthStore } from "@/store";
-import type { GoogleAuthMode } from "@/types/auth";
+import type { GoogleAuthMode } from "@/types/shared/auth.types";
 import { DEFAULT_PLATFORM_NAME } from "@/constants/role.constants";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 
@@ -97,9 +92,7 @@ const PatientLoginForm = () => {
   return (
     <div className="flex w-full md:w-1/2 items-center justify-center p-6 sm:p-12 bg-gray-50">
       <div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
-        <h2 className="text-2xl font-bold mb-2 text-gray-800">
-          Welcome Back
-        </h2>
+        <h2 className="text-2xl font-bold mb-2 text-gray-800">Welcome Back</h2>
 
         <p className="text-gray-500 mb-6 text-sm">
           Sign in to access your Health dashboard
@@ -134,7 +127,10 @@ const PatientLoginForm = () => {
             type="submit"
             disabled={isPending}
             className="w-full"
-            style={{ backgroundColor: primaryColor, color: getContrastTextColor(primaryColor) }}
+            style={{
+              backgroundColor: primaryColor,
+              color: getContrastTextColor(primaryColor),
+            }}
           >
             {!isPending ? "Sign In" : "Signing in..."}
           </Button>
@@ -147,9 +143,7 @@ const PatientLoginForm = () => {
           onClick={() => handleGoogleLogin("login")}
         >
           <FcGoogle size={20} />
-          <span className="text-gray-700 font-medium">
-            Sign in with Google
-          </span>
+          <span className="text-gray-700 font-medium">Sign in with Google</span>
         </div>
 
         <p className="text-sm text-gray-500 mt-6 text-center">

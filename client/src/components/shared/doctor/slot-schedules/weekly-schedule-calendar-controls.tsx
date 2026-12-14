@@ -1,9 +1,9 @@
 import { Building2, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/helpers/session-slot.helper";
-import { STATUS_LABELS, } from "@/constants/doctor-dashboard.constant";
-import type { SlotStatus } from "@/types/doctor-clinic";
-import type { WeeklyScheduleCalendarControlsProps } from "@/types/doctor-dashboard";
+import { STATUS_LABELS } from "@/constants/doctor-dashboard.constant";
+import type { WeeklyScheduleCalendarControlsProps } from "@/types/doctor/doctor-dashboard.types";
+import type { SlotStatus } from "@/types/doctor/schedule.types";
 
 const WeeklyScheduleCalendarControls = ({
   clinics,
@@ -36,7 +36,6 @@ const WeeklyScheduleCalendarControls = ({
 
   return (
     <>
-      {/* Filters and Navigation */}
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <div className={`flex items-center gap-2 ${mutedTextClass}`}>
@@ -44,7 +43,6 @@ const WeeklyScheduleCalendarControls = ({
             <span className="text-xs font-medium">Filters</span>
           </div>
 
-          {/* Clinic Filter */}
           <div className="relative">
             <Building2
               size={15}
@@ -72,7 +70,6 @@ const WeeklyScheduleCalendarControls = ({
             </select>
           </div>
 
-          {/* Status Filter */}
           <div className="relative">
             <select
               value={selectedStatus}
@@ -138,7 +135,6 @@ const WeeklyScheduleCalendarControls = ({
         </div>
       </div>
 
-      {/* Calendar Information */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className={`text-sm font-medium ${mutedTextClass}`}>
           {weekDates.length > 0 && (

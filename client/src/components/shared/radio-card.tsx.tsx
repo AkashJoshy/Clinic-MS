@@ -1,11 +1,4 @@
-
-interface RadioCardProps {
-  label: string;
-  description?: string;
-  checked: boolean;
-  onChange: () => void;
-  isDark: boolean;
-}
+import type { RadioCardProps } from "@/types/shared/common.types";
 
 export const RadioCard: React.FC<RadioCardProps> = ({
   label,
@@ -31,7 +24,6 @@ export const RadioCard: React.FC<RadioCardProps> = ({
         className="peer sr-only"
       />
 
-      {/* Custom radio indicator */}
       <span
         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
           checked

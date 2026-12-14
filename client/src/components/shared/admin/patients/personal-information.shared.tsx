@@ -7,10 +7,10 @@ import {
   HeartPulse,
   User,
 } from "lucide-react";
-import type { PatientPersonalInformation } from "@/types/patient";
 import { cn } from "@/lib/utils";
 import { getPatientPersonalInformationTheme } from "@/helpers/admin/patients.helper";
 import { formatDate } from "@/helpers/wallet.helper";
+import type { PatientPersonalInformation } from "@/types/admin/patient.types";
 
 export const PersonalInformation = ({
   patient,

@@ -9,13 +9,15 @@ import {
   Toggle,
 } from "./settings-ui.component";
 import { inputClass } from "../../../../constants/admin-settings.constant";
-import type { SystemSettingsSectionProps } from "@/types/admin-settings";
+import type { SystemSettingsSectionProps } from "@/types/admin/admin-settings.types";
 import { getSystemSettingsSectionTheme } from "@/helpers/admin/settings.helper";
 
-
-export const SystemSettingsSection: React.FC<
-  SystemSettingsSectionProps
-> = ({ sectionKey, system, updateSystem, isDark }) => {
+export const SystemSettingsSection: React.FC<SystemSettingsSectionProps> = ({
+  sectionKey,
+  system,
+  updateSystem,
+  isDark,
+}) => {
   const theme = getSystemSettingsSectionTheme(isDark, inputClass);
 
   switch (sectionKey) {
@@ -28,16 +30,14 @@ export const SystemSettingsSection: React.FC<
                 title: "Email service",
                 description: "Email delivery provider",
                 checked: system.emailIntegration,
-                onChange: (v: boolean) =>
-                  updateSystem("emailIntegration", v),
+                onChange: (v: boolean) => updateSystem("emailIntegration", v),
                 icon: Mail,
               },
               {
                 title: "Payment gateway",
                 description: "Razorpay payment integration",
                 checked: system.paymentIntegration,
-                onChange: (v: boolean) =>
-                  updateSystem("paymentIntegration", v),
+                onChange: (v: boolean) => updateSystem("paymentIntegration", v),
                 icon: CreditCard,
               },
               {
@@ -57,10 +57,7 @@ export const SystemSettingsSection: React.FC<
                   className={`flex items-center gap-3.5 p-4 rounded-xl border ${theme.card}`}
                 >
                   <div className="w-10 h-10 shrink-0 rounded-xl bg-[#1dc465]/10 flex items-center justify-center">
-                    <IntegrationIcon
-                      size={18}
-                      className="text-[#1dc465]"
-                    />
+                    <IntegrationIcon size={18} className="text-[#1dc465]" />
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -85,8 +82,8 @@ export const SystemSettingsSection: React.FC<
           </div>
 
           <Note isDark={isDark}>
-            These toggles are preferences only. Manage credentials,
-            connectivity and health checks separately.
+            These toggles are preferences only. Manage credentials, connectivity
+            and health checks separately.
           </Note>
         </>
       );
@@ -147,11 +144,9 @@ export const SystemSettingsSection: React.FC<
               Audit & activity logs
             </p>
 
-            <p
-              className={`text-xs mt-1 leading-relaxed ${theme.description}`}
-            >
-              Connect your audit logging module to browse records, filter
-              events and investigate issues.
+            <p className={`text-xs mt-1 leading-relaxed ${theme.description}`}>
+              Connect your audit logging module to browse records, filter events
+              and investigate issues.
             </p>
           </div>
 

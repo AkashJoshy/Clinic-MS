@@ -6,7 +6,7 @@ import { useAuthStore } from "@/store";
 const AdminSideNav: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
   const { admin } = useAuthStore(state => state.users)
-
+  const isDark = admin?.theme === "DARK"
 
   return (
     <aside
@@ -15,7 +15,7 @@ const AdminSideNav: React.FC = () => {
         collapsed ? "w-17" : "w-17 lg:w-64",
       )}
     >
-      <SidebarContent collapsed={collapsed} setCollapsed={setCollapsed} />
+      <SidebarContent collapsed={collapsed} setCollapsed={setCollapsed} isDark={isDark} />
     </aside>
   );
 };

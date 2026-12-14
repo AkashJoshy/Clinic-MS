@@ -1,4 +1,4 @@
-import type { ShowCase } from "@/types/showcase";
+import type { ShowCase } from "@/types/doctor/showcase";
 
 export const SHOW_CASES: ShowCase[] = [
   {

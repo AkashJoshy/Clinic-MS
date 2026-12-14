@@ -27,7 +27,7 @@ import {
   ghostButton,
 } from "@/constants/admin-settings.constant";
 
-import type { KycStatus } from "@/types/doctor-settings";
+import type { KycStatus } from "@/types/doctor/doctor-settings.types";
 
 import ImagePreviewZoom from "@/components/shared/image-preview-zoom.shared";
 import DocumentPreviewThumbnail from "@/components/shared/document-preview-thumbnail.shared";

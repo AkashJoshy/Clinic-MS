@@ -1,14 +1,7 @@
-// DoctorList.tsx
 import DoctorCard from "./doctor-card.shared";
 import DoctorEmptyState from "./doctor-empty-state";
 import { DoctorSkeletonList } from "./doctor-card-skeleton.shared";
-import type { PatientDoctorDetailsCard } from "@/types/patient";
-
-interface DoctorListProps {
-  doctors: PatientDoctorDetailsCard[];
-  isLoading: boolean;
-  onClearFilters: () => void;
-}
+import type { DoctorListProps } from "@/types/patient/search-doctor.types";
 
 const DoctorList = ({
   doctors,
@@ -24,7 +17,11 @@ const DoctorList = ({
   return (
     <div className="space-y-3">
       {doctors.map((doctor, index) => (
-        <DoctorCard key={doctor.doctor.id} doctorProfile={doctor} index={index} />
+        <DoctorCard
+          key={doctor.doctor.id}
+          doctorProfile={doctor}
+          index={index}
+        />
       ))}
     </div>
   );

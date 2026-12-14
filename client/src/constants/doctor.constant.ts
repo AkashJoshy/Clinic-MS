@@ -1,6 +1,23 @@
-import type { SessionStatus } from "@/types/common";
-import type { DoctorProfileData, FieldConfig } from "@/types/doctor";
-import { Briefcase, Building2, FileBadge, FileText, GraduationCap, IdCard, ImageIcon, Info, MapPin, Phone, Stethoscope, User } from "lucide-react";
+
+import type {
+  FieldConfig,
+} from "@/types/doctor/doctor.types";
+import type { DoctorProfileData } from "@/types/doctor/profile.types";
+import type { SessionStatus } from "@/types/shared/common.types";
+import {
+  Briefcase,
+  Building2,
+  FileBadge,
+  FileText,
+  GraduationCap,
+  IdCard,
+  ImageIcon,
+  Info,
+  MapPin,
+  Phone,
+  Stethoscope,
+  User,
+} from "lucide-react";
 
 export const initialData: DoctorProfileData = {
   address: {
@@ -66,7 +83,7 @@ export const initialData: DoctorProfileData = {
   },
   doctorClinic: {
     id: "",
-    type: "BOTH",
+    mode: "BOTH",
     consultationFee: 0,
     weeklySchedule: [],
     timeZone: "",
@@ -104,34 +121,27 @@ export const STATUS_STYLES: Record<SessionStatus, string> = {
   BOOKED:
     "bg-orange-400/15 border-orange-400/30 text-orange-400 hover:bg-orange-400/20",
 
-  EXPIRED:
-    "bg-white/5 border-white/10 text-white/30",
+  EXPIRED: "bg-white/5 border-white/10 text-white/30",
 
-  DAY_OFF:
-    "bg-red-500/10 border-red-500/20 text-red-400",
+  DAY_OFF: "bg-red-500/10 border-red-500/20 text-red-400",
 
   PENDING:
     "bg-blue-500/15 border-blue-500/30 text-blue-400 hover:bg-blue-500/20",
 
-  CANCELLED:
-    "bg-red-500/10 border-red-500/20 text-red-400 hover:bg-red-500/15",
+  CANCELLED: "bg-red-500/10 border-red-500/20 text-red-400 hover:bg-red-500/15",
 
   COMPLETED:
     "bg-teal-500/15 border-teal-500/30 text-teal-400 hover:bg-teal-500/20",
 
-  UNAVAILABLE:
-    "bg-slate-500/10 border-slate-500/20 text-slate-400",
+  UNAVAILABLE: "bg-slate-500/10 border-slate-500/20 text-slate-400",
 
   CONFIRMED:
     "bg-cyan-500/15 border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20",
 
-  LIVE:
-    "bg-violet-500/15 border-violet-500/30 text-violet-400 hover:bg-violet-500/20",
+  LIVE: "bg-violet-500/15 border-violet-500/30 text-violet-400 hover:bg-violet-500/20",
 
-  MISSED:
-    "bg-rose-500/10 border-rose-500/20 text-rose-400",
+  MISSED: "bg-rose-500/10 border-rose-500/20 text-rose-400",
 };
-
 
 export const FIELDS: FieldConfig[] = [
   {
@@ -277,4 +287,42 @@ export const FIELDS: FieldConfig[] = [
     placeholder: "upload the doctor Registration Document",
     accept: ".pdf,image/png,image/jpeg",
   },
+];
+
+export const SPECIALIZATIONS = [
+  "Cardiology",
+  "Dermatology",
+  "Neurology",
+  "Orthopedics",
+  "Pediatrics",
+  "General Medicine",
+];
+
+export const AVAILABILITY_OPTIONS = [
+  { label: "Available today", value: "today" },
+  { label: "Available tomorrow", value: "tomorrow" },
+  { label: "Available this week", value: "this-week" },
+];
+
+export const CONSULTATION_TYPES: { label: string; value: "online" | "offline" }[] = [
+  { label: "Online", value: "online" },
+  { label: "In-clinic", value: "offline" },
+];
+
+export const EXPERIENCE_OPTIONS = [
+  { label: "0–5 years", value: "0-5" },
+  { label: "5–10 years", value: "5-10" },
+  { label: "10+ years", value: "10+" },
+];
+
+export const RATING_OPTIONS = [
+  { label: "4★ & above", value: "4" },
+  { label: "3★ & above", value: "3" },
+];
+
+export const SORT_OPTIONS = [
+  { label: "Relevance", value: "relevance" },
+  { label: "Rating", value: "rating" },
+  { label: "Experience", value: "experience" },
+  { label: "Consultation fee", value: "fee" },
 ];

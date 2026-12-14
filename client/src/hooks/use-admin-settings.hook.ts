@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 import {
   navigation,
   sectionFields,
-  colorPresets,
   initialGeneralSettings,
   initialBusinessSettings,
   initialSystemSettings,
@@ -17,7 +16,7 @@ import type {
   GeneralSettings,
   BusinessSettings,
   SystemSettings,
-} from "../types/admin-settings";
+} from "../types/admin/admin-settings.types";
 import {
   getPlatformSettings,
   updatePlatformSettings,
@@ -119,8 +118,6 @@ export const useAdminSettings = () => {
   const activeGroup =
     navigation.find((group) => group.id === activeSection) ?? navigation[0];
 
-  /* ----------------------------- change tracking ----------------------------- */
-
   const currentFor = useCallback(
     (section: SettingsSection): Record<string, unknown> =>
       section === "GENERAL"
@@ -167,13 +164,10 @@ export const useAdminSettings = () => {
     value: SystemSettings[K],
   ) => setSystem((prev) => ({ ...prev, [key]: value }));
 
-  /* ------------------------------ scroll behavior ---------------------------- */
-
   const scrollToSection = useCallback((key: SettingsKey) => {
     const el = document.getElementById(sectionId(key));
     if (!el) return;
 
-    // Pause scroll-spy while smooth scrolling is running
     spyLocked.current = true;
     window.clearTimeout(lockTimer.current);
 
@@ -199,7 +193,6 @@ export const useAdminSettings = () => {
     }
   };
 
-  // After switching category, scroll to the requested card once it exists
   useEffect(() => {
     const target = pendingScroll.current;
     pendingScroll.current = null;
@@ -208,7 +201,6 @@ export const useAdminSettings = () => {
     return () => cancelAnimationFrame(frame);
   }, [activeSection, scrollToSection]);
 
-  // Scroll-spy: highlight the nav item for the card currently in view
   useEffect(() => {
     const elements = activeGroup.items
       .map((item) => document.getElementById(sectionId(item.id)))
@@ -237,7 +229,6 @@ export const useAdminSettings = () => {
     return () => observer.disconnect();
   }, [activeGroup]);
 
-  // Close the mobile drawer with Escape key
   useEffect(() => {
     if (!isDrawerOpen) return;
     const onKey = (e: KeyboardEvent) =>
@@ -259,8 +250,6 @@ export const useAdminSettings = () => {
 
   const handleValidSubmit = (data: PlatformSettings) => {
     console.log("Validated Settings:", data);
-
-    // Call your updatePlatformSettings API here.
   };
 
   const updateUser = useAuthStore((state) => state.updateUser);
@@ -334,14 +323,11 @@ export const useAdminSettings = () => {
     if (activeSection === "BUSINESS") {
       console.log("Business Settings:", business);
 
-      // Call Business Settings API here.
       return;
     }
 
     if (activeSection === "SYSTEM") {
       console.log("System Settings:", system);
-
-      // Call System Settings API here.
     }
   };
 

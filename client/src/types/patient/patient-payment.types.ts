@@ -64,29 +64,6 @@ export interface BillsSummaryCardsProps {
   isLoading?: boolean;
 }
 
-export interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  ariaLabel?: string;
-  className?: string;
-  isDark?: boolean;
-}
-
-export interface FilterTabOption<T extends string> {
-  label: string;
-  value: T;
-  count?: number;
-}
-
-export interface FilterTabsProps<T extends string> {
-  options: FilterTabOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-  isDark?: boolean;
-}
-
 export interface PaymentListProps {
   payments: PatientPaymentItem[];
   isLoading: boolean;

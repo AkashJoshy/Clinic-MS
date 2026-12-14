@@ -6,7 +6,7 @@ import type {
   AadhaarDetailsData,
   BankDetailsData,
   PanDetailsData,
-} from "@/types/kyc";
+} from "@/types/doctor/kyc.types";
 
 export const useDoctorKyc = () => {
   const [panDetails, setPanDetails] = useState<PanDetailsData | null>(null);

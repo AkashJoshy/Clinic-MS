@@ -32,11 +32,11 @@ import {
 import type {
   DoctorSettingsValues,
   UpdateDoctorSettingsData,
-} from "@/types/doctor-settings";
+} from "@/types/doctor/doctor-settings.types";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { changeDoctorPassword } from "@/services/auth.service";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { useAuthStore } from "@/store";
 import ActiveSessions from "./active-sessions.shared";
 import FeatureUnderConstruction from "@/components/shared/feature-under-construction.shared";
@@ -303,121 +303,120 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({
       </div>
 
       <FeatureUnderConstruction>
-      <div
-        className={`p-5 sm:p-6 rounded-2xl border space-y-4 transition-colors ${
-          isDark
-            ? "bg-[#091420]/70 border-white/[0.08]"
-            : "bg-white border-gray-200"
-        }`}
-      >
-        <div className="flex items-center gap-3.5 pb-4 border-b border-inherit">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-            <Shield size={18} className="text-primary" />
+        <div
+          className={`p-5 sm:p-6 rounded-2xl border space-y-4 transition-colors ${
+            isDark
+              ? "bg-[#091420]/70 border-white/[0.08]"
+              : "bg-white border-gray-200"
+          }`}
+        >
+          <div className="flex items-center gap-3.5 pb-4 border-b border-inherit">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+              <Shield size={18} className="text-primary" />
+            </div>
+
+            <div>
+              <h4
+                className={`text-sm sm:text-base font-semibold ${
+                  isDark ? "text-white" : "text-gray-900"
+                }`}
+              >
+                Session & Account Protection
+              </h4>
+
+              <p
+                className={`text-xs mt-0.5 ${
+                  isDark ? "text-[#8b9ab0]" : "text-gray-500"
+                }`}
+              >
+                Manage two-factor authentication and idle timeout policies.
+              </p>
+            </div>
           </div>
 
-          <div>
-            <h4
-              className={`text-sm sm:text-base font-semibold ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Session & Account Protection
-            </h4>
-
-            <p
-              className={`text-xs mt-0.5 ${
-                isDark ? "text-[#8b9ab0]" : "text-gray-500"
-              }`}
-            >
-              Manage two-factor authentication and idle timeout policies.
-            </p>
-          </div>
-        </div>
-
-        <Controller
-          name="security.twoFactorAuth"
-          control={control}
-          render={({ field }) => (
-            <SettingRow
-              title="Two-Factor Authentication (2FA)"
-              description="Require an SMS or authenticator code verification in addition to your password on new device logins."
-              checked={field.value}
-              onChange={field.onChange}
-              isDark={isDark}
-            />
-          )}
-        />
-
-        <Controller
-          name="security.loginAlerts"
-          control={control}
-          render={({ field }) => (
-            <SettingRow
-              title="New Device Login Alerts"
-              description="Receive an immediate email alert whenever an unrecognized browser or IP logs into your doctor account."
-              checked={field.value}
-              onChange={field.onChange}
-              isDark={isDark}
-            />
-          )}
-        />
-
-        <div className="pt-2">
-          <Field
-            label="Inactivity Session Timeout"
-            hint="Automatically logs out your portal session after a period of idle inactivity to protect sensitive patient records."
-            isDark={isDark}
-          >
-            <select
-              {...registerParent("security.sessionTimeoutMinutes", {
-                valueAsNumber: true,
-              })}
-              className={`${themedInputClass} max-w-sm`}
-            >
-              <option value={15}>15 Minutes</option>
-              <option value={30}>30 Minutes (Recommended)</option>
-              <option value={60}>1 Hour</option>
-              <option value={120}>2 Hours</option>
-              <option value={1440}>24 Hours</option>
-            </select>
-          </Field>
-        </div>
-
-        <div className="flex items-center justify-end gap-3 pt-2">
-          <button
-            type="button"
-            onClick={handleResetSecurity}
-            disabled={!isSecurityDirty || isMutateFn}
-            className={`${ghostButton} disabled:opacity-50 disabled:cursor-not-allowed`}
-          >
-            <RotateCcw size={14} />
-            Reset Preferences
-          </button>
-
-          <button
-            type="button"
-            onClick={handleUpdateSecurityPreferences}
-            disabled={!isSecurityDirty || isMutateFn}
-            className={`${primaryButton} !text-white disabled:opacity-50 disabled:cursor-not-allowed`}
-          >
-            {isMutateFn ? (
-              <>
-                <Loader2 size={15} className="animate-spin" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <Save size={15} />
-                Save Security Preferences
-              </>
+          <Controller
+            name="security.twoFactorAuth"
+            control={control}
+            render={({ field }) => (
+              <SettingRow
+                title="Two-Factor Authentication (2FA)"
+                description="Require an SMS or authenticator code verification in addition to your password on new device logins."
+                checked={field.value}
+                onChange={field.onChange}
+                isDark={isDark}
+              />
             )}
-          </button>
+          />
+
+          <Controller
+            name="security.loginAlerts"
+            control={control}
+            render={({ field }) => (
+              <SettingRow
+                title="New Device Login Alerts"
+                description="Receive an immediate email alert whenever an unrecognized browser or IP logs into your doctor account."
+                checked={field.value}
+                onChange={field.onChange}
+                isDark={isDark}
+              />
+            )}
+          />
+
+          <div className="pt-2">
+            <Field
+              label="Inactivity Session Timeout"
+              hint="Automatically logs out your portal session after a period of idle inactivity to protect sensitive patient records."
+              isDark={isDark}
+            >
+              <select
+                {...registerParent("security.sessionTimeoutMinutes", {
+                  valueAsNumber: true,
+                })}
+                className={`${themedInputClass} max-w-sm`}
+              >
+                <option value={15}>15 Minutes</option>
+                <option value={30}>30 Minutes (Recommended)</option>
+                <option value={60}>1 Hour</option>
+                <option value={120}>2 Hours</option>
+                <option value={1440}>24 Hours</option>
+              </select>
+            </Field>
+          </div>
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onClick={handleResetSecurity}
+              disabled={!isSecurityDirty || isMutateFn}
+              className={`${ghostButton} disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              <RotateCcw size={14} />
+              Reset Preferences
+            </button>
+
+            <button
+              type="button"
+              onClick={handleUpdateSecurityPreferences}
+              disabled={!isSecurityDirty || isMutateFn}
+              className={`${primaryButton} !text-white disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              {isMutateFn ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save size={15} />
+                  Save Security Preferences
+                </>
+              )}
+            </button>
+          </div>
         </div>
-      </div>
 
-      <ActiveSessions isDark={isDark} />
+        <ActiveSessions isDark={isDark} />
       </FeatureUnderConstruction>
-
     </div>
   );
 };

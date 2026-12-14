@@ -1,6 +1,7 @@
+import type { ThemeProps } from "@/types/shared/common.types";
 import { XCircle } from "lucide-react";
 
-export function RejectedApprovals({ isDark }: { isDark: boolean }) {
+export function RejectedApprovals({ isDark }: ThemeProps) {
   return (
     <div
       className={`flex flex-col items-center justify-center rounded-3xl border border-dashed py-24 ${

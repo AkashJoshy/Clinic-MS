@@ -20,8 +20,8 @@ import type {
   GeneralSettings,
   BusinessSettings,
   SystemSettings,
-} from "../types/admin-settings";
-import type { PlatformData } from "@/types/auth";
+} from "../types/admin/admin-settings.types";
+import type { PlatformData } from "@/types/shared/auth.types";
 
 export const navigation: NavGroup[] = [
   {

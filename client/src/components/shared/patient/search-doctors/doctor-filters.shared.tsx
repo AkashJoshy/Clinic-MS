@@ -3,27 +3,20 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import type {
+  AvailabilityType,
+  DoctorFiltersProps,
+  FilterOptionProps,
+  FilterSectionProps,
+  FilterState,
+  PatientFilterState,
+} from "@/types/patient/search-doctor.types";
 import {
-  SPECIALIZATIONS,
   AVAILABILITY_OPTIONS,
   CONSULTATION_TYPES,
   EXPERIENCE_OPTIONS,
   RATING_OPTIONS,
-  type AvailabilityType,
-  type ConsultationMode,
-} from "../../../../mocks/mock-doctors.mock";
-import type { FilterState } from "@/hooks/use-doctor-search.hook";
-
-interface DoctorFiltersProps {
-  filters: FilterState;
-  onChange: (filters: Partial<FilterState>) => void;
-  onClear: () => void;
-}
-
-interface FilterSectionProps {
-  title: string;
-  children: React.ReactNode;
-}
+} from "@/constants/doctor.constant";
 
 function FilterSection({ title, children }: FilterSectionProps) {
   return (
@@ -34,13 +27,6 @@ function FilterSection({ title, children }: FilterSectionProps) {
       {children}
     </div>
   );
-}
-
-interface FilterOptionProps {
-  id: string;
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
 }
 
 function FilterOption({ id, label, checked, onChange }: FilterOptionProps) {
@@ -68,6 +54,8 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
       : [...filters.specializations, spec];
     onChange({ specializations: next });
   }
+
+  const SPECIALIZATIONS: any[] = [];
 
   function toggleAvailability(value: AvailabilityType) {
     const next = filters.availability.includes(value)
@@ -97,7 +85,6 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
 
       <Separator />
 
-      {/* Specialization */}
       <FilterSection title="Departments">
         <div className="space-y-2">
           {SPECIALIZATIONS.map((spec) => (
@@ -114,7 +101,6 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
 
       <Separator />
 
-      {/* Availability */}
       <FilterSection title="Availability">
         <div className="space-y-2">
           {AVAILABILITY_OPTIONS.map((opt) => (
@@ -133,7 +119,6 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
 
       <Separator />
 
-      {/* Consultation type */}
       <FilterSection title="Consultation type">
         <div className="space-y-2">
           {CONSULTATION_TYPES.map((opt) => (
@@ -155,7 +140,7 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
         <RadioGroup
           value={filters.gender}
           onValueChange={(v) =>
-            onChange({ gender: v as FilterState["gender"] })
+            onChange({ gender: v as PatientFilterState["gender"] })
           }
           className="gap-2"
         >
@@ -200,7 +185,6 @@ const DoctorFilters = ({ filters, onChange, onClear }: DoctorFiltersProps) => {
 
       <Separator />
 
-      {/* Rating */}
       <FilterSection title="Rating">
         <RadioGroup
           value={filters.rating}

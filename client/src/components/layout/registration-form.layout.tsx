@@ -8,9 +8,9 @@ import { REGISTER_FORM_INPUTS } from "@/data/auth-form-inputs.data";
 import FormFields from "../shared/form-fields.shared";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { initiateGoogleAuth, registerUser } from "@/services/auth.service";
-import type { RegisterUserDto } from "@/types/auth";
+import type { RegisterUserDto } from "@/types/shared/auth.types";
 import { FcGoogle } from "react-icons/fc";
-import type { GoogleAuthMode } from "@/types/auth";
+import type { GoogleAuthMode } from "@/types/shared/auth.types";
 import toast from "react-hot-toast";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
@@ -50,14 +50,14 @@ const RegistrationForm = () => {
           },
         });
       } else {
-        toast.error("Something went wrong!!!")
+        toast.error("Something went wrong!!!");
       }
     },
   });
 
   const [searchParams] = useSearchParams();
   const message = searchParams.get("message");
-  const { primaryColor } = useAuthStore(state => state.platform)
+  const { primaryColor } = useAuthStore((state) => state.platform);
 
   useEffect(() => {
     if (message) {
@@ -103,7 +103,12 @@ const RegistrationForm = () => {
             control={control}
           />
 
-          <Button type="submit" disabled={isPending} style={{ color: getContrastTextColor(primaryColor) }} className="w-full">
+          <Button
+            type="submit"
+            disabled={isPending}
+            style={{ color: getContrastTextColor(primaryColor) }}
+            className="w-full"
+          >
             {!isPending ? "Register" : "Registering..."}
           </Button>
         </form>

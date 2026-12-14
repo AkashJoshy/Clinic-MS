@@ -6,8 +6,8 @@ import type {
   DepartmentData,
   GetAllDepartmentsQueryParams,
   SelectedDept,
-} from "@/types/admin";
-import type { PaginatedData, UpdateMethods } from "@/types/common";
+} from "@/types/admin/department.types";
+import type { PaginatedData, UpdateMethods } from "@/types/shared/common.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -36,7 +36,6 @@ export const useDepartmentManagement = () => {
   >(null);
   const [page, setPage] = useState(1);
 
-  // Debounce search so we don't hit the API on every keystroke
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(searchQuery.trim());
@@ -75,7 +74,7 @@ export const useDepartmentManagement = () => {
     fetchDepartments();
   }, [fetchDepartments]);
 
-  const { mutate } = useMutate(updateDepartment, {
+  const { mutate, isPending } = useMutate(updateDepartment, {
     onSuccess: (data) => {
       setDepartmentList((prev) =>
         prev.map((dept) => {
@@ -123,6 +122,7 @@ export const useDepartmentManagement = () => {
     handleDelete,
     closeDeleteBox,
     onUpdate,
+    isPending,
     page,
     setPage,
     totalDepartments: departments.total,

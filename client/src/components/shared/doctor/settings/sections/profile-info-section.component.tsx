@@ -22,11 +22,11 @@ import {
 } from "@/constants/admin-settings.constant";
 import { initialDoctorSettings } from "@/constants/doctor-settings.constant";
 import { profileInfoSchema } from "@/schemas/doctor/settings/profile-info.schema";
-import type { DoctorSettingsValues } from "@/types/doctor-settings";
+import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
 import { useAuthStore } from "@/store";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { updateDoctorPersonalDetails } from "@/services/doctor.service";
-import type { DoctorPersonalDetails } from "@/types/doctor";
+import type { DoctorPersonalDetails } from "@/types/doctor/doctor.types";
 
 export interface ProfileInfoSectionProps {
   isDark: boolean;
@@ -54,16 +54,15 @@ export const ProfileInfoSection: React.FC<ProfileInfoSectionProps> = ({
 
   const { mutate, isPending } = useMutate(updateDoctorPersonalDetails, {
     onSuccess(data) {
-
       console.log(data.data);
-      
+
       if (data.data)
-      reset({
-        profileInfo: {
-          section: "PROFILE_INFO",
-          ...data.data
-        }
-      })
+        reset({
+          profileInfo: {
+            section: "PROFILE_INFO",
+            ...data.data,
+          },
+        });
     },
   });
 

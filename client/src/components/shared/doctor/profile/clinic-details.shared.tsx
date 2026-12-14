@@ -17,12 +17,12 @@ import { cn } from "@/lib/utils";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { consultationDetailsSchema } from "@/schemas/doctor/consultation-details.schema";
 import { updateDoctorConsultationDetails } from "@/services/doctor.service";
-import type { DoctorConsultationDetails } from "@/types/doctor";
+import type { DoctorConsultationDetails } from "@/types/doctor/doctor.types";
 import DoctorClinicDetailsSkeleton from "../../skeletons/doctor-clinic-details.skeleton";
 import ConsultationDetails from "./consulations-details.shared";
 import type { ConsulationDetailsSchema } from "@/schemas/doctor/doctor.schema";
 import DoctorAddressDetails from "./address-details.shared";
-import type { ThemeProps } from "@/types/common";
+import type { ThemeProps } from "@/types/shared/common.types";
 
 const FIELD_CLASSES =
   "w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none transition-all duration-200 focus:border-[var(--primary-color)] focus:ring-1 focus:ring-[var(--primary-color)]";

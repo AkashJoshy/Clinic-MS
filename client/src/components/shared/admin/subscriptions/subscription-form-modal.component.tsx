@@ -13,7 +13,7 @@ import type {
   SubscriptionPlan,
   SubscriptionFeature,
   SubscriptionFormModalProps,
-} from "@/types/subscription";
+} from "@/types/admin/subscription.types";
 import SubscriptionFeaturesManager from "./subscription-features-manager.component";
 import { SubscriptionPaletteSelector } from "./subscription-palette-selector.component";
 import { getSubscriptionFormModalTheme } from "@/helpers/admin/subscription.helper";
@@ -76,7 +76,7 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
 
   if (!isOpen) return null;
 
-  const theme = getSubscriptionFormModalTheme(isDark)
+  const theme = getSubscriptionFormModalTheme(isDark);
 
   const inputClass = `w-full px-3.5 py-2.5 border rounded-xl text-sm focus:border-primary/60 focus:ring-1 focus:ring-primary/30 outline-none transition-all ${theme.input}`;
 
@@ -170,7 +170,6 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
             </div>
           </div>
 
-          {/* Pricing and Billing */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
               <label className={labelClass}>
@@ -277,7 +276,6 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
                   <div
                     className={`flex items-center gap-3 p-2.5 rounded-xl border ${theme.section}`}
                   >
-                    {/* Color Picker */}
                     <label
                       className="relative w-10 h-10 shrink-0 rounded-lg overflow-hidden cursor-pointer border border-white/20 shadow-sm"
                       style={{ backgroundColor: color }}
@@ -375,7 +373,6 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
             </div>
           </div>
 
-          {/* Features */}
           <div className={`pt-2 border-t ${theme.divider}`}>
             <Controller
               name="features"
@@ -391,7 +388,6 @@ export const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({
             />
           </div>
 
-          {/* Footer Actions */}
           <div
             className={`pt-4 border-t flex items-center justify-end gap-3 ${theme.divider}`}
           >

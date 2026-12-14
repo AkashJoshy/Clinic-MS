@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, Palette, X } from "lucide-react";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import type { SubscriptionPaletteSelectorProps } from "@/types/subscription";
+import type { SubscriptionPaletteSelectorProps } from "@/types/admin/subscription.types";
 
 export const SubscriptionPaletteSelector: React.FC<
   SubscriptionPaletteSelectorProps

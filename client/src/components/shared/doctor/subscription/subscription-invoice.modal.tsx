@@ -10,8 +10,8 @@ import {
   Hash,
   ShieldCheck,
 } from "lucide-react";
-import type { SubscriptionInvoiceModalProps } from "@/types/doctor-subscription";
 import { useAuthStore } from "@/store";
+import type { SubscriptionInvoiceModalProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionInvoiceModal: React.FC<
   SubscriptionInvoiceModalProps

@@ -5,32 +5,21 @@ import type {
   FileUpdateMethods,
   ServiceMode,
   UpdateMethods,
-} from "./common";
+} from "../shared/common.types";
 import type {
   BusinessSettings,
   GeneralSettings,
   GeneralSettingsData,
   SystemSettings,
-} from "./admin-settings";
+} from "./admin-settings.types";
 
-export interface DepartmentData {
-  id: string;
-  name: string;
-  status: EntityStatus;
-  mode: ServiceMode;
-}
-
-export type DepartmentDto = {
-  id: string;
-} & Omit<DepartmentData, "mode" | "name">;
 
 export type AllApprovalsProps = {
   icon?: React.ElementType;
   name: string;
-  isDark: boolean
+  isDark: boolean;
 };
 
-export type SelectedDept = Omit<DepartmentData, "mode">;
 
 export type SelectedDocument = {
   id: string;
@@ -45,31 +34,22 @@ export type NotFoundProps = {
   toNavigate: string;
 };
 
-export interface DepartmentCardProps {
-  department: DepartmentData;
-  handleDelete: (data: SelectedDept & { action: UpdateMethods }) => void;
+export interface PendingApprovalProps {
+  name: string;
   isDark: boolean
 }
-
-export type PatientDetailsTab =
-  | "overview"
-  | "appointments"
-  | "medical-records"
-  | "reviews";
-
-export type DoctorManagementTab = "all" | "pending" | "rejected";
 
 export interface PageHeaderProps {
   icon: LucideIcon;
   title: string;
   description: string;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface DocumentPreviewModalProps {
   previewImage: string | null;
   onClose: () => void;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export type UpdatePlatformSettingsData =
@@ -86,9 +66,17 @@ export type UpdatePlatformSettingsData =
       data: SystemSettings;
     };
 
-export type GetAllDepartmentsQueryParams = {
-  search?: string | undefined;
-  sortBy?: string | undefined;
-  limit?: number | undefined;
-  page?: number | undefined;
+export type BaseStatsResponse = {
+  total: number;
+  active: number;
+  inactive: number;
 };
+
+export interface DocumentVerificationModalProps {
+  documentName: string;
+  action: "VERIFY" | "REJECT";
+  service: () => void;
+  onClose: () => void;
+  isLoading?: boolean;
+  isDark: boolean;
+}

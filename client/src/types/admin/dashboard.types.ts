@@ -1,4 +1,18 @@
-import type { DoctorDetailsCardInfo } from "../doctor";
+import type { BaseStatsResponse } from "./admin.types";
+import type { DoctorDetailsCardInfo } from "./doctor.types";
+import type { PatientBasicInfo } from "./patient.types";
+
+export interface DashboardStatsData {
+  doctors: DoctorStatsResponse;
+  patients: BaseStatsResponse;
+  departments: BaseStatsResponse;
+  subscriptionPlans: BaseStatsResponse;
+}
+
+export interface DashboardStatsProps {
+  stats: DashboardStatsData;
+  isDark: boolean;
+}
 
 export interface DepartmentDistributtonItem {
   id: string;
@@ -43,15 +57,47 @@ export type DoctorStatsResponse = {
   rejected: number;
 };
 
-export type BaseStatsResponse = {
-    total: number;
-    active: number;
-    inactive: number;
-  }
 
-export interface DashboardStatsData {
-  doctors: DoctorStatsResponse,
-  patients: BaseStatsResponse,
-  departments: BaseStatsResponse,
-  subscriptionPlans: BaseStatsResponse
+export interface StatItemProps {
+  title: string;
+  value: string | number;
+  subtitle: string;
+  icon: React.ElementType;
+  iconColor: string;
+  iconBg: string;
+  badge?: {
+    text: string;
+    variant: "success" | "warning" | "info" | "neutral" | "danger";
+  };
+  linkTo?: string;
+  isDark: boolean;
+  extraInfo?: React.ReactNode;
 }
+
+export interface PlatformGrowthChartProps {
+  doctors: DoctorDetailsCardInfo[];
+  patients: PatientBasicInfo[];
+  isDark: boolean;
+}
+
+export type ChartTimeRange = "7D" | "30D" | "6M" | "1Y";
+
+export interface DataPoint {
+  label: string;
+  fullDate: string;
+  doctors: number;
+  patients: number;
+}
+
+export interface RegisteredDoctorsWidgetProps {
+  doctors: DoctorDetailsCardInfo[];
+  isDark: boolean;
+}
+
+export interface RegisteredPatientsWidgetProps {
+  patients: PatientBasicInfo[];
+  isDark: boolean;
+}
+
+
+

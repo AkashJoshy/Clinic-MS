@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import type { SkeletonCardProps } from "@/types/common";
+import type { SkeletonCardProps } from "@/types/shared/common.types";
 
 const EditDepartmentSkeleton = ({ isDark }: SkeletonCardProps) => {
   const theme = {

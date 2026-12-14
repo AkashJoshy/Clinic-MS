@@ -2,7 +2,7 @@ import React from "react";
 import { Pencil, Users, Power, Flame } from "lucide-react";
 import SubscriptionFeatureItem from "./subscription-feature-item.component";
 import { getSubscriptionCardTheme } from "@/helpers/admin/subscription.helper";
-import type { SubscriptionCardProps } from "@/types/subscription";
+import type { SubscriptionCardProps } from "@/types/admin/subscription.types";
 
 const DEFAULT_COLOR = "#10B981";
 
@@ -35,7 +35,7 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
     (feature) => feature.isIncluded,
   ).length;
 
-  const theme = getSubscriptionCardTheme(isDark, isPopular!)
+  const theme = getSubscriptionCardTheme(isDark, isPopular!);
 
   return (
     <article

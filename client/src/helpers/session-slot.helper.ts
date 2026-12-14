@@ -1,4 +1,4 @@
-import type { Session } from "@/types/doctor-clinic";
+import type { Session } from "@/types/doctor/doctor-clinic.types";
 
 export const isSameDay = (date1: Date, date2: Date) => {
   return (
@@ -20,7 +20,8 @@ export const formatTime = (time: string) => {
   });
 };
 
-export const dateKey = (d: Date | string) => new Date(d).toLocaleDateString("en-CA");
+export const dateKey = (d: Date | string) =>
+  new Date(d).toLocaleDateString("en-CA");
 
 export const addDays = (date: Date, days: number) => {
   const result = new Date(date);
@@ -43,7 +44,6 @@ export const formatMonthYear = (date: Date) => {
   });
 };
 
-
 export const formatTimeRange = (session: Session) => {
   return `${session.startTime} - ${session.endTime}`;
 };
@@ -61,6 +61,6 @@ export const getMonday = (date: Date) => {
 };
 
 export const timeToMinutes = (time: string) => {
-  const [h, m] = time.split(':').map(Number);
+  const [h, m] = time.split(":").map(Number);
   return h * 60 + m;
 };

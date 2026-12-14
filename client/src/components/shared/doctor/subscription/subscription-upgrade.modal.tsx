@@ -1,16 +1,13 @@
 import React from "react";
 import { ArrowRight, Check, CreditCard, Wallet, X } from "lucide-react";
-import type {
-  SubscriptionFeature,
-  SubscriptionUpgradeModalProps,
-} from "@/types/doctor-subscription";
-import type { BillingCycle } from "@/types/subscription";
+import type { BillingCycle } from "@/types/admin/subscription.types";
 import {
   BILLING_CYCLE_LABELS,
   BILLING_SUFFIXES,
 } from "@/constants/doctor-subscription.constant";
 import { formatINR } from "@/helpers/wallet.helper";
-import { useAuthStore } from "@/store";
+import type { SubscriptionUpgradeModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionFeature } from "@/types/doctor/subscription/doctor-subscription.types";
 
 const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
   plan,
@@ -138,13 +135,11 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
           </button>
         </header>
 
-        {/* Scrollable Content */}
         <div
           className={`custom-scrollbar ${isDark ? "scrollbar-dark" : "scrollbar-light"} min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain`}
           style={{ scrollbarGutter: "stable" }}
         >
           <div className={`space-y-5 p-5 text-sm ${textBody} sm:p-6`}>
-            {/* Selected Plan */}
             <div className="rounded-xl border border-primary/30 bg-primary/[0.07] p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -183,7 +178,6 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
               )}
             </div>
 
-            {/* Plan Features */}
             <div>
               <h3 className={`mb-3 text-sm font-semibold ${textPrimary}`}>
                 Plan features
@@ -228,8 +222,7 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
                 </p>
               )}
             </div>
-
-            {/* Current Subscription */}
+=
             {currentSubscription && (
               <div
                 className={`rounded-xl border ${borderClass} ${subtleBg} p-4`}
@@ -248,8 +241,7 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
                 </p>
               </div>
             )}
-
-            {/* Payment Summary */}
+=
             <div className={`rounded-xl border ${borderClass} ${subtleBg} p-4`}>
               <h3 className={`mb-3 font-semibold ${textPrimary}`}>
                 Payment summary
@@ -302,8 +294,7 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
               </div>
             </div>
 
-            {/* Wallet Balance After Subscription Change */}
-            {credit > 0 && walletDetails && (
+=            {credit > 0 && walletDetails && (
               <div className="rounded-xl border border-primary/20 bg-primary/[0.05] p-4">
                 <div className="mb-3 flex items-center gap-2">
                   <Wallet size={17} className="text-primary" />
@@ -352,8 +343,7 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
                 </p>
               </div>
             )}
-
-            {/* Disclaimer */}
+=
             <p className={`text-[11px] leading-5 ${textMuted}`}>
               The displayed amount is an estimate based on your subscription
               billing calculation. The server will validate the final payable
@@ -361,8 +351,7 @@ const SubscriptionUpgradeModal: React.FC<SubscriptionUpgradeModalProps> = ({
             </p>
           </div>
         </div>
-
-        {/* Footer Actions */}
+=
         <footer
           className={`flex shrink-0 flex-col gap-2 border-t ${borderClass} ${headerBg} p-4 sm:p-5 md:gap-3`}
         >

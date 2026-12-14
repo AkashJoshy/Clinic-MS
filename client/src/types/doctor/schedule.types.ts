@@ -1,5 +1,4 @@
 import type {
-  FieldError,
   FieldErrors,
   UseFormHandleSubmit,
   UseFormRegister,
@@ -9,29 +8,13 @@ import type {
   UseFormWatch,
 } from "react-hook-form";
 import type {
-  ApprovalStatus,
   DayOfWeek,
-  DoctorClinicContextDto,
   ServiceMode,
   SessionStatus,
-} from "./common";
-import type { AdminDoctorInfo, DoctorInfo } from "./doctor";
+} from "../shared/common.types";
 import type { ScheduleFormSchemaFormData } from "@/schemas/doctor/doctor.schema";
-
-export interface DoctorClinic {
-  id: string | null;
-  doctorId: string | null;
-  clinicId: string | null;
-  mode: ServiceMode;
-  consultationFee: number;
-  weeklySchedule: WeeklySchedule[];
-  slotRules: SlotRules;
-  exceptions: ExceptionsData;
-  timeZone: string;
-  isActive: boolean;
-  createdAt: Date | null;
-  updatedAt: Date | null;
-}
+import type { AdminDoctorInfo } from "../admin/doctor.types";
+import type { DoctorInfo } from "./doctor.types";
 
 export interface Break {
   id: string;
@@ -56,20 +39,13 @@ export interface OneTimeAvailability {
 
 export interface ExceptionsData {
   breaks: Break[];
-  // vacations: ScheduleException[];
   blackouts: ScheduleException[];
   holidays: ScheduleException[];
   overrides: OneTimeAvailability[];
 }
 
 export interface SlotRules {
-  // sessionDuration: number;
   maxTokensPerDay: number;
-  // bufferTime: number;
-  // maxSessionsPerDay: number;
-  // minAdvanceNotice: number;
-  // bookingWindow: number;
-  // slotInterval: "AUTO" | "FIXED";
   autoConfirmBookings: boolean;
   allowReschedule: boolean;
 }
@@ -93,41 +69,7 @@ export interface WeeklySchedule {
   shifts: Shift[];
 }
 
-export interface Leave {
-  id: string | null;
-  startDate: Date;
-  endDate: Date;
-  reason: string;
-  isFullDay: boolean;
-  startTime: string;
-  endTime: string;
-  status: ApprovalStatus;
-  createdAt: Date | null;
-}
-
-export interface Shift {
-  id: string;
-  startTime: string;
-  endTime: string;
-  mode: ServiceMode;
-}
-
 export type ScheduleData = Record<string, Shift[]>;
-
-export interface SlotRules {
-  maxTokensPerDay: number;
-  autoConfirmBookings: boolean;
-  allowReschedule: boolean;
-}
-
-export interface WeeklyScheduleProps {
-  schedule: WeeklySchedule[];
-  onChange: (updatedSchedule: WeeklySchedule) => void;
-  scheduleLength: number;
-  selectedClinicId: string;
-  error?: FieldErrors<ScheduleFormSchemaFormData>["weeklySchedule"];
-  isDark: boolean;
-}
 
 export interface SlotRulesPreferencesProps {
   rules: SlotRules;
@@ -139,7 +81,6 @@ export interface SlotRulesPreferencesProps {
 
 export interface ExceptionsProps {
   exceptions: ExceptionsData;
-  // initialExceptions: ExceptionsData;
   onChange: (updatedExceptions: ExceptionsData) => void;
   disabled: boolean;
   handleSchedule: () => void;
@@ -178,6 +119,21 @@ export interface PreviewGeneratedSlotsProps {
   isDark: boolean;
 }
 
+export interface Shift {
+  id: string;
+  startTime: string;
+  endTime: string;
+  mode: ServiceMode;
+}
+
+export interface WeeklyScheduleProps {
+  schedule: WeeklySchedule[];
+  onChange: (updatedSchedule: WeeklySchedule) => void;
+  scheduleLength: number;
+  selectedClinicId: string;
+  error?: FieldErrors<ScheduleFormSchemaFormData>["weeklySchedule"];
+  isDark: boolean;
+}
 export type ActiveTab = "breaks" | "blackouts" | "holidays";
 
 export interface BreakForm {
@@ -288,20 +244,6 @@ export interface UsePreviewGeneratedSlotsReturn {
   go: (step: number) => void;
 }
 
-type DoctorProfile = NonNullable<
-  ReturnType<typeof import("@/store").useAuthStore.getState>["doctor"]
->;
-
-type DoctorClinicDetails = NonNullable<
-  DoctorProfile["doctorClinicDetails"]
->[number];
-
-export interface DoctorAddressDetailsProps {
-  doctorProfile: DoctorProfile;
-  clinicDetails: DoctorClinicDetails;
-  isDark: boolean;
-}
-
 export type ExceptionTab = "breaks" | "blackouts" | "holidays";
 
 export interface ExceptionTabsProps {
@@ -310,4 +252,9 @@ export interface ExceptionTabsProps {
   onTabChange: (tab: ExceptionTab) => void;
   tabInactiveClass: string;
   countInactiveClass: string;
+}
+
+export interface WeeklyScheduleCalendarProps {
+  weeklySchedule: WeeklySchedule[];
+  onSessionClick?: (session: Session, date: Date) => void;
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bell, ClipboardList } from "lucide-react";
-import type { ThemeProps } from "@/types/common";
+import type { ThemeProps } from "@/types/shared/common.types";
 
 export const QuickActions: React.FC<ThemeProps> = ({ isDark }) => {
   const headingClass = isDark ? "text-white" : "text-gray-900";

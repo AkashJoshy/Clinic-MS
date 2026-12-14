@@ -3,11 +3,7 @@ import { Button } from "../ui/button";
 import { PUBLIC_NAV_LINKS } from "@/constants/navLinks.constant";
 import { Link, useLocation } from "react-router-dom";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
-
-interface PublicHeaderProps {
-  websiteName: string;
-  primaryColor: string;
-}
+import type { PublicHeaderProps } from "@/types/shared/user.types";
 
 const PublicHeader = ({ websiteName, primaryColor }: PublicHeaderProps) => {
   const [scrolled, setScrolled] = useState(false);

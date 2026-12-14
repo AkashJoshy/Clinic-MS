@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Pencil, X, Check, Plus, Info, Stethoscope } from "lucide-react";
 import type {
-  Doctor,
   DoctorInfo,
   DoctorProffesionalDetails,
-} from "@/types/doctor";
+} from "@/types/doctor/doctor.types";
 import { useAuthStore } from "@/store";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +14,7 @@ import toast from "react-hot-toast";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { updateDoctorProfessionalDetails } from "@/services/doctor.service";
 import DoctorBioDetailsSkeleton from "../../skeletons/doctor-bio-details.skeleton";
-import type { ThemeProps } from "@/types/common";
+import type { ThemeProps } from "@/types/shared/common.types";
 
 const DoctorBioDetails: React.FC<ThemeProps> = ({ isDark }) => {
   const doctorProfile = useAuthStore((state) => state.doctor);
@@ -170,7 +169,10 @@ const DoctorBioDetails: React.FC<ThemeProps> = ({ isDark }) => {
               isDark ? "text-white" : "text-slate-900"
             }`}
           >
-            <Stethoscope className="h-4.5 w-4.5" style={{ color: primaryColor }} />
+            <Stethoscope
+              className="h-4.5 w-4.5"
+              style={{ color: primaryColor }}
+            />
             Professional details
           </h3>
           <p

@@ -8,31 +8,8 @@ import {
   Clock,
   ArrowUpRight,
 } from "lucide-react";
-
-import type { DashboardStatsData } from "@/types/admin/dashboard.types";
 import { getDashboardStatsTheme } from "@/helpers/admin/dashboard.helper";
-
-interface DashboardStatsProps {
-  stats: DashboardStatsData;
-  isDark: boolean;
-}
-
-interface StatItemProps {
-  title: string;
-  value: string | number;
-  subtitle: string;
-  icon: React.ElementType;
-  iconColor: string;
-  iconBg: string;
-  badge?: {
-    text: string;
-    variant: "success" | "warning" | "info" | "neutral" | "danger";
-  };
-  linkTo?: string;
-  isDark: boolean;
-  extraInfo?: React.ReactNode;
-}
-
+import type { DashboardStatsProps, StatItemProps } from "@/types/admin/dashboard.types";
 
 const StatItem: React.FC<StatItemProps> = ({
   title,
@@ -158,7 +135,6 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({
         </div>
       )}
 
-      {/* Main 4 Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatItem
           title="Total Doctors"

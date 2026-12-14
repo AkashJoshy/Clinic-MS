@@ -1,10 +1,10 @@
-import type { Role } from "@/types/auth";
+import type { AuthBackButtonProps } from "@/types/shared/navigation.types";
 import { useNavigate } from "react-router-dom";
 
-const AuthBackButton = ({ role, className }: { role: Role, className?: string }) => {
-
-  const backtoLoginPage = role === "PATIENT" ? "/login" : (role === "ADMIN" ? "/admin" : "/doctor")
-  const navigate = useNavigate()
+const AuthBackButton = ({ role, className }: AuthBackButtonProps) => {
+  const backtoLoginPage =
+    role === "PATIENT" ? "/login" : role === "ADMIN" ? "/admin" : "/doctor";
+  const navigate = useNavigate();
 
   return (
     <div>

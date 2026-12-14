@@ -12,15 +12,10 @@ import {
   AlertCircle,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import type {
-  AvailablePlanOption,
-  DoctorSubscription,
-  SubscriptionWalletPaymentModalProps,
-  WalletBalance,
-} from "@/types/doctor-subscription";
 import WalletBalanceCard from "./wallet-balance-card.component";
 import { useDoctorSubscription } from "@/hooks/use-doctor-subscription.hook";
 import { formatINR } from "@/helpers/wallet.helper";
+import type { SubscriptionWalletPaymentModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
 
 const amountOf = (value: unknown) => Math.max(0, Number(value) || 0);
 
@@ -164,7 +159,6 @@ const SubscriptionWalletPaymentModal: React.FC<
         className={`flex max-h-[calc(100dvh-1.5rem)] min-h-0 w-full max-w-lg flex-col overflow-hidden rounded-2xl border ${borderClass} ${modalBg} ${textPrimary} shadow-2xl sm:max-h-[85dvh]`}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        {/* Header */}
         <header
           className={`flex shrink-0 items-center gap-3 border-b ${borderClass} px-4 py-4 sm:px-5`}
         >
@@ -195,7 +189,6 @@ const SubscriptionWalletPaymentModal: React.FC<
           </button>
         </header>
 
-        {/* Scrollable Content */}
         <div className="custom-scrollbar scrollbar-dark min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
           <div className="space-y-5 p-4 sm:p-5">
             <WalletBalanceCard
@@ -204,7 +197,6 @@ const SubscriptionWalletPaymentModal: React.FC<
               isDark={isDark}
             />
 
-            {/* Selected Plan */}
             <div
               className={`rounded-2xl border ${borderClass} ${subtleBg} p-4`}
             >
@@ -267,7 +259,6 @@ const SubscriptionWalletPaymentModal: React.FC<
               )}
             </div>
 
-            {/* Payment Status */}
             <div
               className={`flex items-start gap-3 rounded-xl border p-4 ${
                 walletUnavailable
@@ -322,7 +313,6 @@ const SubscriptionWalletPaymentModal: React.FC<
               </div>
             </div>
 
-            {/* Wallet Balance Overview */}
             <div className="rounded-xl border border-primary/20 bg-primary/[0.05] p-4">
               <div className="mb-3 flex items-center gap-2">
                 <Wallet size={17} className="text-primary" />
@@ -376,7 +366,6 @@ const SubscriptionWalletPaymentModal: React.FC<
               </p>
             </div>
 
-            {/* Security Notice */}
             <div className="flex items-start gap-2 px-1">
               <ShieldCheck
                 size={15}
@@ -392,7 +381,6 @@ const SubscriptionWalletPaymentModal: React.FC<
           </div>
         </div>
 
-        {/* Footer Actions */}
         <footer
           className={`flex shrink-0 flex-col gap-2 border-t ${borderClass} ${modalBg} p-4 sm:p-5`}
         >

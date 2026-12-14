@@ -1,7 +1,6 @@
+import type { ActiveTab, BreakForm, DateForm, ExceptionsData, ExceptionsProps, OverrideForm } from "@/types/doctor/schedule.types";
 import { useState } from "react";
-import type { ActiveTab, BreakForm, DateForm, ExceptionsData, ExceptionsProps, OverrideForm } from "@/types/doctor-clinic";
 import toast from "react-hot-toast";
-
 
 export function useExceptions(
   exceptions: ExceptionsData,

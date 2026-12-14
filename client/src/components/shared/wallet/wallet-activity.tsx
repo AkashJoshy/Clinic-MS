@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import {
   ArrowDownLeft,
@@ -8,7 +7,7 @@ import {
   ArrowUpDown,
   ReceiptText,
 } from "lucide-react";
-import type { WalletActivityProps } from "@/types/wallet";
+import type { WalletActivityProps } from "@/types/shared/wallet.types";
 import {
   formatCurrency,
   formatDate,
@@ -64,7 +63,9 @@ export default function WalletActivity({
         txn.type,
         txn.ownerType,
       ].some((value) =>
-        String(value ?? "").toLowerCase().includes(query),
+        String(value ?? "")
+          .toLowerCase()
+          .includes(query),
       ),
     );
   }, [transactions, search, isServerPaginated]);
@@ -106,9 +107,7 @@ export default function WalletActivity({
   };
 
   const startItem =
-    paginatedTransactions.length > 0
-      ? (page - 1) * ITEMS_PER_PAGE + 1
-      : 0;
+    paginatedTransactions.length > 0 ? (page - 1) * ITEMS_PER_PAGE + 1 : 0;
 
   const endItem = startItem
     ? Math.min(
@@ -141,7 +140,9 @@ export default function WalletActivity({
           </div>
 
           <div className="min-w-0">
-            <h2 className={`text-base font-bold tracking-tight sm:text-lg ${theme.text}`}>
+            <h2
+              className={`text-base font-bold tracking-tight sm:text-lg ${theme.text}`}
+            >
               Transaction History
             </h2>
             <p className={`mt-0.5 text-xs ${theme.muted}`}>
@@ -244,7 +245,9 @@ export default function WalletActivity({
                 </div>
 
                 <div className="min-w-0">
-                  <p className={`break-words text-sm font-semibold ${theme.text}`}>
+                  <p
+                    className={`break-words text-sm font-semibold ${theme.text}`}
+                  >
                     {txn.description || txn.source || "Wallet transaction"}
                   </p>
                   <p className={`mt-1 truncate text-xs ${theme.muted}`}>
@@ -255,9 +258,7 @@ export default function WalletActivity({
 
               {/* Date and reference */}
               <div className="col-start-1 min-w-0 pl-[52px] md:col-auto md:pl-0">
-                <p className={`text-xs font-medium ${theme.text}`}>
-                  {date}
-                </p>
+                <p className={`text-xs font-medium ${theme.text}`}>{date}</p>
                 <p className={`mt-1 truncate text-[11px] ${theme.subtle}`}>
                   {txn.referenceId
                     ? `Ref: ${txn.referenceId}`
@@ -326,7 +327,9 @@ export default function WalletActivity({
             </div>
 
             <h3 className={`mt-4 text-sm font-bold ${theme.text}`}>
-              {search.trim() ? "No matching transactions" : "No wallet activity yet"}
+              {search.trim()
+                ? "No matching transactions"
+                : "No wallet activity yet"}
             </h3>
 
             <p className={`mt-1 max-w-xs text-xs leading-5 ${theme.muted}`}>

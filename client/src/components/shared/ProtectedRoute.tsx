@@ -1,6 +1,6 @@
 import { useAuthToken, useAuthStore } from "@/store";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import { useEffect, useMemo, useState } from "react";
 
 export const isAccessTokenExpired = (token: string): boolean => {
@@ -11,11 +11,11 @@ export const isAccessTokenExpired = (token: string): boolean => {
 
     return payload.exp * 1000 < Date.now();
   } catch (error: any) {
-    return true
+    return true;
   }
 };
 
-export const ProtectedRoute = ({ role }: { role: RouteRoleProps}) => {
+export const ProtectedRoute = ({ role }: { role: RouteRoleProps }) => {
   const token = useAuthToken(role);
   const { _hasHydrated, logout, users, updateToken } = useAuthStore();
   const location = useLocation();
@@ -33,7 +33,7 @@ export const ProtectedRoute = ({ role }: { role: RouteRoleProps}) => {
 
   useEffect(() => {
     const checkExpiration = async () => {
-      if (!token ) return;
+      if (!token) return;
 
       const expired = isAccessTokenExpired(token);
 
@@ -70,7 +70,6 @@ export const ProtectedRoute = ({ role }: { role: RouteRoleProps}) => {
       // } finally {
       //   setIsRefreshing(false);
       // }
-
     };
 
     checkExpiration();

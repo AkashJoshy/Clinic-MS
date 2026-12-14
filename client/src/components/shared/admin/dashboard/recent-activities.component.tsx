@@ -9,8 +9,8 @@ import {
   Activity,
   ExternalLink,
 } from "lucide-react";
-import type { DoctorDetailsCardInfo } from "@/types/doctor";
-import type { PatientBasicInfo } from "@/types/patient";
+import type { DoctorDetailsCardInfo } from "@/types/doctor/doctor.types";
+import type { PatientBasicInfo } from "@/types/patient/patient.types";
 import FeatureUnderConstruction from "../../feature-under-construction.shared";
 
 interface RecentActivitiesProps {
@@ -53,7 +53,9 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
       list.push({
         id: `doc-${doc.doctor?.id || idx}`,
         category: "DOCTORS",
-        title: isPending ? "New Doctor Registration" : "Doctor Profile Verified",
+        title: isPending
+          ? "New Doctor Registration"
+          : "Doctor Profile Verified",
         description: `Dr. ${doc.doctor?.displayName || "Physician"} (${
           doc.department?.name || "General Medicine"
         }) registered ${doc.doctor?.doctorCode ? `[${doc.doctor.doctorCode}]` : ""}`,
@@ -61,7 +63,9 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         icon: isPending ? Clock : Stethoscope,
         iconColor: isPending ? "text-amber-500" : "text-emerald-500",
         iconBg: isPending ? "bg-amber-500/15" : "bg-emerald-500/15",
-        link: doc.doctor?.id ? `/admin/doctors/${doc.doctor.id}` : "/admin/doctors",
+        link: doc.doctor?.id
+          ? `/admin/doctors/${doc.doctor.id}`
+          : "/admin/doctors",
         statusBadge: isPending
           ? { text: "Pending Review", variant: "warning" }
           : { text: "Approved", variant: "success" },
@@ -80,7 +84,9 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         icon: UserPlus,
         iconColor: "text-sky-500",
         iconBg: "bg-sky-500/15",
-        link: pt.patient.id ? `/admin/patients/${pt.patient.id}` : "/admin/patients",
+        link: pt.patient.id
+          ? `/admin/patients/${pt.patient.id}`
+          : "/admin/patients",
         statusBadge: { text: "Registered", variant: "info" },
       });
     });
@@ -90,7 +96,8 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         id: "sec-1",
         category: "SECURITY",
         title: "Admin Session Established",
-        description: "Admin account logged in successfully with MFA token verified",
+        description:
+          "Admin account logged in successfully with MFA token verified",
         timestamp: "12m ago",
         icon: ShieldCheck,
         iconColor: "text-primary",
@@ -101,7 +108,8 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         id: "sec-2",
         category: "SECURITY",
         title: "Security & Access Audit",
-        description: "System health check completed. All 6 services operational",
+        description:
+          "System health check completed. All 6 services operational",
         timestamp: "3h ago",
         icon: KeyRound,
         iconColor: "text-purple-500",
@@ -112,12 +120,13 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         id: "sec-3",
         category: "SECURITY",
         title: "Password & Token Rotation",
-        description: "Admin session security token refreshed per platform policy",
+        description:
+          "Admin session security token refreshed per platform policy",
         timestamp: "5h ago",
         icon: Activity,
         iconColor: "text-indigo-500",
         iconBg: "bg-indigo-500/15",
-      }
+      },
     );
 
     return list;
@@ -178,8 +187,8 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
                     ? "bg-primary text-slate-950 shadow-sm"
                     : "bg-white text-gray-900 shadow-sm"
                   : isDark
-                  ? "text-[#8b9ab0] hover:text-white"
-                  : "text-gray-500 hover:text-gray-900"
+                    ? "text-[#8b9ab0] hover:text-white"
+                    : "text-gray-500 hover:text-gray-900"
               }`}
             >
               {cat.label}
@@ -221,10 +230,10 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
                           activity.statusBadge.variant === "warning"
                             ? "bg-amber-500/15 text-amber-500 border border-amber-500/30"
                             : activity.statusBadge.variant === "success"
-                            ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
-                            : activity.statusBadge.variant === "info"
-                            ? "bg-sky-500/15 text-sky-500 border border-sky-500/30"
-                            : "bg-gray-500/15 text-gray-400 border border-gray-500/30"
+                              ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
+                              : activity.statusBadge.variant === "info"
+                                ? "bg-sky-500/15 text-sky-500 border border-sky-500/30"
+                                : "bg-gray-500/15 text-gray-400 border border-gray-500/30"
                         }`}
                       >
                         {activity.statusBadge.text}

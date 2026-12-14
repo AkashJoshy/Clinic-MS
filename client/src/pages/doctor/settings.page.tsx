@@ -4,7 +4,7 @@ import { FormProvider } from "react-hook-form";
 import { useAuthStore } from "@/store";
 import { useDoctorSettings } from "@/hooks/use-doctor-settings.hook";
 import { doctorSectionId } from "@/constants/doctor-settings.constant";
-import type { DoctorNavItem } from "@/types/doctor-settings";
+import type { DoctorNavItem } from "@/types/doctor/doctor-settings.types";
 import { SettingsCard } from "@/components/shared/admin/settings";
 import {
   DoctorSettingsNavigation,

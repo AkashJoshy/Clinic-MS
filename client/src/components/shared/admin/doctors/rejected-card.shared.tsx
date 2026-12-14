@@ -1,4 +1,5 @@
-import type { DoctorDetailsCardInfo, RejectedDoctor } from "@/types/doctor";
+import type { RejectedDoctorCardProps } from "@/types/admin/doctor.types";
+import type { RejectedDoctor } from "@/types/doctor/doctor.types";
 import {
   Activity,
   ArrowRight,
@@ -11,20 +12,12 @@ import {
   UserRound,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "@/store";
-
-interface RejectedDoctorCardProps {
-  doctorInfo: DoctorDetailsCardInfo;
-  setPreviewImage: (doc: string) => void;
-  onReconsider?: (doctor: DoctorDetailsCardInfo) => void;
-  isDark: boolean
-}
 
 export const RejectedDoctorCard = ({
   doctorInfo,
   setPreviewImage,
   onReconsider,
-  isDark
+  isDark,
 }: RejectedDoctorCardProps) => {
   const navigate = useNavigate();
 
@@ -106,7 +99,7 @@ export const RejectedDoctorCard = ({
       <div className="p-5 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-rose-500/20 bg-rose-500/10">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-rose-500/20 bg-rose-500/10">
               {doctor?.profilePicture?.url ? (
                 <img
                   src={doctor.profilePicture.url}
@@ -138,7 +131,7 @@ export const RejectedDoctorCard = ({
             </div>
           </div>
 
-          <span className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-500">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-500">
             <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
             Rejected
           </span>
@@ -171,7 +164,7 @@ export const RejectedDoctorCard = ({
                 {/* Location */}
                 <div className="flex items-start gap-3">
                   <div
-                    className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
                   >
                     <MapPin size={13} className={theme.muted} />
                   </div>
@@ -196,7 +189,7 @@ export const RejectedDoctorCard = ({
                 {/* Consultation */}
                 <div className="flex items-start gap-3">
                   <div
-                    className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
                   >
                     <Activity size={13} className={theme.muted} />
                   </div>
@@ -209,12 +202,11 @@ export const RejectedDoctorCard = ({
                     </p>
 
                     <p className={`mt-0.5 text-xs ${theme.text}`}>
-                      {doctorClinic.type ?? "Not specified"}
+                      {doctorClinic.mode ?? "Not specified"}
                     </p>
                   </div>
                 </div>
 
-                {/* Clinic Documents */}
                 <div>
                   <p
                     className={`mb-2 text-[10px] uppercase tracking-wide ${theme.label}`}
@@ -251,11 +243,10 @@ export const RejectedDoctorCard = ({
         </div>
       </div>
 
-      {/* Phone */}
       <div className="px-5 pb-4">
         <div className="flex items-start gap-3">
           <div
-            className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
+            className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${theme.iconWrapper}`}
           >
             <Phone size={13} className={theme.muted} />
           </div>
@@ -272,7 +263,6 @@ export const RejectedDoctorCard = ({
         </div>
       </div>
 
-      {/* Rejection Reason */}
       <div className="px-5 pb-4">
         <div className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/6 px-3 py-2.5">
           <MessageSquareWarning
@@ -292,7 +282,6 @@ export const RejectedDoctorCard = ({
         </div>
       </div>
 
-      {/* Doctor Documents */}
       <div className="px-5 pb-4">
         <p
           className={`mb-2 text-[10px] uppercase tracking-wide ${theme.label}`}
@@ -320,7 +309,6 @@ export const RejectedDoctorCard = ({
         </div>
       </div>
 
-      {/* Footer */}
       <div className={`border-t px-5 py-4 ${theme.divider} ${theme.footer}`}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>

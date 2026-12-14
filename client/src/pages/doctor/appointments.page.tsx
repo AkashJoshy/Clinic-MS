@@ -30,9 +30,6 @@ const DoctorAppointmentsPage = () => {
     APPOINTMENT_STATUS_FILTERS,
   } = useDoctorAppointments();
 
-  console.log(`Appointments: `)
-  console.log(appointments)
-
   return (
     <div
       className={cn(

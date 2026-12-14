@@ -1,8 +1,8 @@
 import { Pencil, Trash } from "lucide-react";
 import { MdRestoreFromTrash } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
-import type { DepartmentCardProps } from "@/types/admin";
 import { getDepartmentCardTheme } from "@/helpers/admin/departments.helper";
+import type { DepartmentCardProps } from "@/types/admin/department.types";
 
 const DepartmentCard = ({
   department,

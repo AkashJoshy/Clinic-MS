@@ -3,28 +3,15 @@ import { Activity, Building2, FileText, MapPin } from "lucide-react";
 import { DoctorScheduleCard } from "./schedule-card.shared";
 import { DocumentRow } from "./document-row.shared";
 import { Field } from "./field.shared";
-
-import type { DoctorClinicContextDto, VerifyPlainUrl } from "@/types/common";
-import type { DoctorStatus } from "@/types/doctor";
-
+import type { DoctorStatus } from "@/types/doctor/doctor.types";
 import { STATUS_STYLES } from "@/data/admin.data";
 import { useAuthStore } from "@/store";
 import { getDoctorClinicCardTheme } from "@/helpers/admin/doctors.helper";
-
-type DocField = "registrationDoc" | "establishmentLicenceDoc";
-
-export interface DoctorClinicCardProps {
-  doctorClinicDetails: DoctorClinicContextDto[];
-  onViewDocument: (url: string) => void;
-  onDocumentAction?: (
-    name: string,
-    action: "VERIFY" | "REJECT",
-    id: string,
-    documentRelatedTo: "CLINIC",
-    documentField: DocField,
-    url: string,
-  ) => void;
-}
+import type {
+  DocField,
+  DoctorClinicCardProps,
+} from "@/types/admin/doctor.types";
+import type { VerifyPlainUrl } from "@/types/shared/common.types";
 
 export const statusStyle = (status?: DoctorStatus) =>
   STATUS_STYLES[status ?? "PENDING"];
@@ -163,17 +150,7 @@ export const DoctorClinicCard = ({
 
                   <Field
                     label="Mode"
-                    value={entry.type || "N/A"}
-                    isDark={isDark}
-                  />
-
-                  <Field
-                    label="Slot Duration"
-                    value={
-                      entry.slotRules?.sessionDuration
-                        ? `${entry.slotRules.sessionDuration} mins`
-                        : "N/A"
-                    }
+                    value={entry.mode || "N/A"}
                     isDark={isDark}
                   />
 
@@ -291,6 +268,7 @@ export const DoctorClinicCard = ({
               schedule={entry?.weeklySchedule}
               isDark={isDark}
             />
+            
           </div>
         );
       })}

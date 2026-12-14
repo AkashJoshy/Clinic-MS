@@ -1,11 +1,10 @@
 import { Award, Briefcase, FileText, ExternalLink } from "lucide-react";
-
-import type { DoctorQualificationsCardProps } from "@/types/doctor";
 import { useAuthStore } from "@/store";
 import {
   getDoctorQualificationsCardTheme,
   getDocumentStatusStyles,
 } from "@/helpers/admin/doctors.helper";
+import type { DoctorQualificationsCardProps } from "@/types/admin/doctor.types";
 
 export const DoctorQualificationsCard = ({
   doctor,
@@ -104,7 +103,6 @@ export const DoctorQualificationsCard = ({
         </p>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {/* Registration Document */}
           {doctor.registrationDoc?.url && (
             <div
               className={`group rounded-xl border p-3.5 transition-all hover:border-primary/40 ${theme.document} ${theme.documentHover}`}
@@ -190,7 +188,6 @@ export const DoctorQualificationsCard = ({
             </div>
           )}
 
-          {/* Medical Licence Document */}
           {doctor.medicalLicenceDoc?.url && (
             <div
               className={`group rounded-xl border p-3.5 transition-all hover:border-primary/40 ${theme.document} ${theme.documentHover}`}

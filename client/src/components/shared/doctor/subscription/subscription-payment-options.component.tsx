@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   Wallet,
@@ -7,7 +6,7 @@ import {
   AlertCircle,
   Plus,
 } from "lucide-react";
-import type { SubscriptionPaymentOptionsProps } from "@/types/doctor-subscription";
+import type { SubscriptionPaymentOptionsProps } from "@/types/doctor/subscription/subscription-upgrade.types";
 
 const formatPrice = (price: number, currency: string) =>
   new Intl.NumberFormat("en-IN", {
@@ -67,9 +66,7 @@ export const SubscriptionPaymentOptions: React.FC<
 
             <div className="mt-3 flex items-center justify-between gap-2">
               <div>
-                <p className="text-[10px] text-gray-500">
-                  Available Balance
-                </p>
+                <p className="text-[10px] text-gray-500">Available Balance</p>
 
                 <p className="mt-0.5 text-sm font-bold text-white">
                   {formatPrice(balance, plan.currency)}
@@ -85,9 +82,7 @@ export const SubscriptionPaymentOptions: React.FC<
 
                 <p
                   className={`mt-0.5 text-xs font-bold ${
-                    hasSufficientBalance
-                      ? "text-[#1dc465]"
-                      : "text-amber-400"
+                    hasSufficientBalance ? "text-[#1dc465]" : "text-amber-400"
                   }`}
                 >
                   {hasSufficientBalance
@@ -105,10 +100,7 @@ export const SubscriptionPaymentOptions: React.FC<
             )}
           </div>
 
-          <ArrowRight
-            size={16}
-            className="mt-1 shrink-0 text-gray-500"
-          />
+          <ArrowRight size={16} className="mt-1 shrink-0 text-gray-500" />
         </div>
       </button>
 
@@ -136,8 +128,8 @@ export const SubscriptionPaymentOptions: React.FC<
             </div>
 
             <p className="mt-1 text-[11px] leading-5 text-gray-400">
-              Securely add funds to your wallet using UPI, cards, or
-              other payment methods supported by Razorpay.
+              Securely add funds to your wallet using UPI, cards, or other
+              payment methods supported by Razorpay.
             </p>
 
             <div className="mt-3 flex items-center justify-between gap-2">

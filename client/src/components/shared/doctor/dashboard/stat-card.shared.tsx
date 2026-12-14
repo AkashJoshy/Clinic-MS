@@ -1,5 +1,4 @@
-
-import type { StatCardProps } from "@/types/doctor-dashboard";
+import type { StatCardProps } from "@/types/doctor/doctor-dashboard.types";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -17,25 +16,15 @@ export const StatCard: React.FC<StatCardProps> = ({
     ? "bg-[#111c2b] shadow-black/10"
     : "bg-white shadow-slate-200/60";
 
-  const titleClass = isDark
-    ? "text-slate-300"
-    : "text-slate-700";
+  const titleClass = isDark ? "text-slate-300" : "text-slate-700";
 
-  const descriptionClass = isDark
-    ? "text-slate-500"
-    : "text-slate-500";
+  const descriptionClass = isDark ? "text-slate-500" : "text-slate-500";
 
-  const detailLabelClass = isDark
-    ? "text-slate-400"
-    : "text-slate-500";
+  const detailLabelClass = isDark ? "text-slate-400" : "text-slate-500";
 
-  const detailValueClass = isDark
-    ? "text-slate-200"
-    : "text-slate-700";
+  const detailValueClass = isDark ? "text-slate-200" : "text-slate-700";
 
-  const footerClass = isDark
-    ? "border-white/[0.07]"
-    : "border-slate-200";
+  const footerClass = isDark ? "border-white/[0.07]" : "border-slate-200";
 
   return (
     <motion.div
@@ -65,13 +54,9 @@ export const StatCard: React.FC<StatCardProps> = ({
       {/* Header */}
       <div className="relative flex items-center justify-between">
         <div>
-          <p className={`text-sm font-medium ${titleClass}`}>
-            {title}
-          </p>
+          <p className={`text-sm font-medium ${titleClass}`}>{title}</p>
 
-          <p className={`mt-1 text-xs ${descriptionClass}`}>
-            {description}
-          </p>
+          <p className={`mt-1 text-xs ${descriptionClass}`}>{description}</p>
         </div>
 
         <motion.div
@@ -125,9 +110,7 @@ export const StatCard: React.FC<StatCardProps> = ({
             >
               <DetailIcon className={`size-3.5 ${item.color}`} />
 
-              <span className={detailLabelClass}>
-                {item.label}
-              </span>
+              <span className={detailLabelClass}>{item.label}</span>
 
               <span className={`font-semibold ${detailValueClass}`}>
                 {item.value}

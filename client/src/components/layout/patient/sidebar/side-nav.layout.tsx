@@ -5,13 +5,9 @@ import {
   PATIENT_BOTTOM_NAV_ITEMS,
   PATIENT_TOP_NAV_ITEMS,
 } from "@/constants/sidebar.constant";
+import type { SideBarContentProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  collapsed: boolean;
-  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-const PatientSideNav: React.FC<Props> = ({ collapsed, setCollapsed }) => {
+const PatientSideNav: React.FC<SideBarContentProps> = ({ collapsed, setCollapsed }) => {
   return (
     <aside
       className={cn(
@@ -27,6 +23,7 @@ const PatientSideNav: React.FC<Props> = ({ collapsed, setCollapsed }) => {
             items={PATIENT_TOP_NAV_ITEMS}
             collapsed={collapsed}
             setCollapsed={setCollapsed}
+            role="patient"
           />
         </div>
 
@@ -36,6 +33,7 @@ const PatientSideNav: React.FC<Props> = ({ collapsed, setCollapsed }) => {
             title="Account"
             items={PATIENT_BOTTOM_NAV_ITEMS}
             collapsed={collapsed}
+            role="patient"
           />
         </div>
       </div>

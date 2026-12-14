@@ -10,7 +10,7 @@ import {
 import type {
   SubscriptionPlan,
   BillingCycle,
-} from "../../../../types/admin-settings";
+} from "../../../../types/admin/admin-settings.types";
 
 export interface SubscriptionPlanCardProps {
   plan: SubscriptionPlan;

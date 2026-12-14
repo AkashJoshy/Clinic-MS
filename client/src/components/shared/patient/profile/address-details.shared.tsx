@@ -1,4 +1,3 @@
-import type { AddressDetailsProps, ProfileAddress } from "@/types/patient";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Building2,
@@ -21,6 +20,7 @@ import { emptyAddress } from "@/constants/patient.constant";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";
 import { useAuthStore } from "@/store";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
+import type { AddressDetailsProps } from "@/types/patient/profile.types";
 
 const AddressDetails: React.FC<AddressDetailsProps> = ({
   address,
@@ -334,7 +334,8 @@ const AddressDetails: React.FC<AddressDetailsProps> = ({
                   No address added yet
                 </p>
                 <p className="mt-1 max-w-sm text-xs text-slate-500">
-                  Add your residential address so your patient profile is complete.
+                  Add your residential address so your patient profile is
+                  complete.
                 </p>
               </div>
             )}

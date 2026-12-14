@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import DoctorPublicHeader from "@/components/layout/doctor-public-header.layout";
 import DoctorPublicFooter from "@/components/layout/doctor-public-footer.layout";
 import DoctorHero from "@/components/shared/doctor-hero.shared";

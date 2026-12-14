@@ -1,14 +1,15 @@
-import { useState, useMemo, useEffect, useCallback } from "react";
-import toast from "react-hot-toast";
+import { useState, useMemo, useEffect } from "react";
 import { fetchPatientAppointments } from "@/services/patient.service";
-import type { BaseApiResponse } from "@/types/common";
+import { useQuery } from "@tanstack/react-query";
 import type {
   GetPatientAppointmentsQueryParams,
   PatientAppointmentFilterStatus,
-} from "@/types/patient";
-import { useQuery } from "@tanstack/react-query";
-import type { PatientAppointmentsResponse } from "@/types/patient-appointment.types";
-import type { FilterTabOption } from "@/components/shared/filter-tabs.shared";
+  PatientAppointmentsResponse,
+} from "@/types/patient/patient-appointment.types";
+import type {
+  BaseApiResponse,
+  FilterTabOption,
+} from "@/types/shared/common.types";
 
 const ITEMS_PER_PAGE = 3;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -94,9 +95,6 @@ export function usePatientAppointments() {
         count: appointmentData?.data?.statusCounts?.cancelled ?? 0,
       },
     ];
-
-  console.log(`Data Appointment: `);
-  console.log(appointmentData?.data);
 
   return {
     searchQuery,

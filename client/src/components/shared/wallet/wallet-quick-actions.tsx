@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   PlusCircle,
@@ -9,17 +8,8 @@ import {
   Building2,
   ShieldCheck,
 } from "lucide-react";
-
 import UnderConstructionOverlay from "../under-construction-overlay.shared";
-
-interface WalletQuickActionsProps {
-  onAddMoney: () => void;
-  onWithdraw: () => void;
-  onViewTransactions: () => void;
-  onOpenStatements: () => void;
-  onOpenPaymentMethods: () => void;
-  isDark?: boolean;
-}
+import type { WalletQuickActionsProps } from "@/types/shared/wallet.types";
 
 export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
   onAddMoney,
@@ -90,7 +80,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
         }
       `}
     >
-      {/* Header */}
       <div className="min-w-0">
         <h2
           className={`
@@ -111,7 +100,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
         </p>
       </div>
 
-      {/* Action Tiles */}
       <div
         className="
           grid min-w-0 grid-cols-2 gap-2
@@ -177,7 +165,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
             }
           `;
 
-          // Under Construction Actions
           if (action.isUnderConstruction) {
             return (
               <div
@@ -201,8 +188,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
               </div>
             );
           }
-
-          // Functional Actions
           return (
             <button
               key={action.id}
@@ -221,7 +206,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
         })}
       </div>
 
-      {/* Linked Payout Summary */}
       <div
         className={`
           mt-auto flex min-w-0 flex-col gap-4
@@ -234,7 +218,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
           }
         `}
       >
-        {/* Bank Details */}
         <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
           <div
             className={`
@@ -296,7 +279,6 @@ export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
           </div>
         </div>
 
-        {/* Limits */}
         <div
           className={`
             grid grid-cols-2 gap-3

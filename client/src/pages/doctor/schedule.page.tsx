@@ -6,13 +6,12 @@ import DoctorPageHeader from "@/components/shared/page-header.shared";
 import { Exceptions } from "@/components/shared/doctor/slot-schedules/exceptions.shared";
 import { useScheduleForm } from "@/hooks/use-schedule-form.hook";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import type {
-  ConfirmedSlots,
-  GenerateSlotsData,
-  SlotsWithDate,
-} from "@/types/doctor-clinic";
 import { useAuthStore } from "@/store";
 import { updateDoctorSchedule } from "@/services/doctor.service";
+import type {
+  GenerateSlotsData,
+  SlotsWithDate,
+} from "@/types/doctor/schedule.types";
 
 const SchedulePage = () => {
   const [previewSlots, setPreviewSlots] = useState<SlotsWithDate[]>([]);
@@ -269,7 +268,7 @@ const SchedulePage = () => {
                 setExceptions(value);
                 setValue("exceptions", value, {
                   shouldDirty: true,
-                  shouldValidate: true
+                  shouldValidate: true,
                 });
               }}
               isPending={isPending}

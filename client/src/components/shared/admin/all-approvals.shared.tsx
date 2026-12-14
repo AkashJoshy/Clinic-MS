@@ -1,5 +1,5 @@
 import { getAllApprovalsTheme } from "@/helpers/common.helper";
-import type { AllApprovalsProps } from "@/types/admin";
+import type { AllApprovalsProps } from "@/types/admin/admin.types";
 import { Building } from "lucide-react";
 
 export function AllApprovals({

@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/store";
-import type { PageHeaderProps } from "@/types/admin";
+import type { PageHeaderProps } from "@/types/admin/admin.types";
 
 const PageHeader = ({
   icon: Icon,

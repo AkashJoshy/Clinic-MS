@@ -9,18 +9,9 @@ import {
   Clock,
   Info,
 } from "lucide-react";
-import type { AppointmentConfirmationData } from "@/types/patient";
-import type { BookingDoctor } from "@/types/booking.types";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import type { BookingConfirmationViewProps } from "@/types/patient/booking.types";
+import { useLayoutEffect, useRef } from "react";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
-
-interface BookingConfirmationViewProps {
-  confirmation: AppointmentConfirmationData;
-  doctor: BookingDoctor;
-  onBookAnother: () => void;
-  onGoToMyBookings: () => void;
-  primaryColor?: string;
-}
 
 export const BookingConfirmationView = ({
   confirmation,
@@ -98,7 +89,6 @@ export const BookingConfirmationView = ({
       </div>
 
       <div className="p-8">
-        {/* Appointment Details */}
         <div className="mb-8 grid gap-4 rounded-2xl border border-gray-100 bg-gray-50/80 p-6 sm:grid-cols-2">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -204,7 +194,6 @@ export const BookingConfirmationView = ({
           </div>
         </div>
 
-        {/* Status Instructions */}
         {!isConfirmed ? (
           <div className="mb-8 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-sm text-amber-900">
             <Info className="mt-0.5 size-5 shrink-0 text-amber-600" />

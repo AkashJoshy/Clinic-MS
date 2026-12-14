@@ -1,8 +1,7 @@
-
 import { Mail, Phone, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PatientContactCardProps } from "@/types/patient";
 import { getPatientContactCardTheme } from "@/helpers/admin/patients.helper";
+import type { PatientContactCardProps } from "@/types/admin/patient.types";
 
 export const PatientContactCard = ({
   email,
@@ -24,7 +23,7 @@ export const PatientContactCard = ({
     });
   };
 
-  const theme = getPatientContactCardTheme(isDark)
+  const theme = getPatientContactCardTheme(isDark);
 
   return (
     <div className={cn("rounded-2xl border p-6 space-y-4", theme.card)}>

@@ -2,12 +2,7 @@
 import React, { useState } from "react";
 import { X, FileText, Download, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
-
-interface StatementModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  isDark?: boolean;
-}
+import type { StatementModalProps } from "@/types/shared/wallet.types";
 
 export const StatementModal: React.FC<StatementModalProps> = ({
   isOpen,

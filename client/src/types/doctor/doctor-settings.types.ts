@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { ThemeMode } from "./common";
+import type { ThemeMode } from "../shared/common.types";
 
 export type DoctorSettingsSection =
   | "PROFILE_VERIFICATION"
@@ -148,7 +148,7 @@ export type UpdateDoctorSettingsData =
     }
   | {
       section: "SECURITY";
-      data: EditSecuritySettings
+      data: EditSecuritySettings;
     }
   | {
       section: "NOTIFICATIONS";
@@ -191,7 +191,7 @@ export interface DoctorSettingsResponse {
     };
   };
   appearance: {
-    theme: ThemeMode
+    theme: ThemeMode;
     colorPaletteId: string;
     walletCardDesignId: number;
     compactScheduleView: boolean;

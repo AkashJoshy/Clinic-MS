@@ -2,11 +2,7 @@
 import { useRef } from "react";
 import { Search, X } from "lucide-react";
 import { motion } from "framer-motion";
-
-interface DoctorSearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-}
+import type { DoctorSearchBarProps } from "@/types/patient/search-doctor.types";
 
 const DoctorSearchBar = ({ value, onChange }: DoctorSearchBarProps) => {
   const inputRef = useRef<HTMLInputElement>(null);

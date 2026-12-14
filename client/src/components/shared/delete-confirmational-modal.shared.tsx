@@ -1,9 +1,9 @@
-import type { UpdateMethods } from "@/types/common";
 import { Button } from "../ui/button";
 import { Trash, XCircle } from "lucide-react";
 import { MdRestoreFromTrash } from "react-icons/md";
 import { createPortal } from "react-dom";
 import { getDeleteConfirmationalModalTheme } from "@/helpers/common.helper";
+import type { UpdateMethods } from "@/types/shared/common.types";
 
 export interface DeleteModelProps {
   id: string;

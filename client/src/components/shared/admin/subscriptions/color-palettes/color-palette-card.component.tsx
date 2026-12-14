@@ -4,7 +4,7 @@ import { Pencil, Star, Trash2 } from "lucide-react";
 
 import ColorPalettePreview from "./color-palette-preview.component";
 import { getColorPaletteCardTheme } from "@/helpers/admin/subscription.helper";
-import type { ColorPaletteCardProps } from "@/types/subscription";
+import type { ColorPaletteCardProps } from "@/types/admin/color-palette.types";
 
 const humanize = (key: string) => {
   const spaced = key
@@ -147,10 +147,7 @@ const ColorPaletteCard: React.FC<ColorPaletteCardProps> = ({
                 : "cursor-pointer border border-slate-200 bg-slate-50 text-slate-700 hover:border-primary/40 hover:bg-primary/10 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
           }`}
         >
-          <Star
-            size={12}
-            className={palette.isDefault ? "fill-current" : ""}
-          />
+          <Star size={12} className={palette.isDefault ? "fill-current" : ""} />
           <span>{palette.isDefault ? "Default Palette" : "Make Default"}</span>
         </button>
       </div>

@@ -1,17 +1,11 @@
 import React from "react";
-import type { NavItem } from "@/types/sideNav";
 import PatientRenderNavItem from "./render-nav-item.layout";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { NavSectionProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  title: string;
-  items: NavItem[];
-  collapsed: boolean;
-  setCollapsed?: React.Dispatch<React.SetStateAction<boolean>>;
-}
 
-const PatientNavSection: React.FC<Props> = ({ title, items, collapsed, setCollapsed }) => {
+const PatientNavSection: React.FC<NavSectionProps> = ({ title, items, collapsed, setCollapsed, role }) => {
   return (
     <nav className="px-2 py-3 space-y-1">
       <div className={cn(
@@ -41,6 +35,7 @@ const PatientNavSection: React.FC<Props> = ({ title, items, collapsed, setCollap
           key={item.label}
           item={item}
           collapsed={collapsed}
+          role={role}
         />
       ))}
     </nav>

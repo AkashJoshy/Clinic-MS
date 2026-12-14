@@ -12,11 +12,11 @@ import {
   Clock,
 } from "lucide-react";
 
+import CurrentPlanCardSkeleton from "@/components/shared/skeletons/current-plan-card.skeleton";
 import type {
   CurrentPlanCardProps,
   DoctorSubscription,
-} from "@/types/doctor-subscription";
-import CurrentPlanCardSkeleton from "@/components/shared/skeletons/current-plan-card.skeleton";
+} from "@/types/doctor/subscription/doctor-subscription.types";
 
 const formatDate = (date: string | null): string => {
   if (!date) return "Not available";

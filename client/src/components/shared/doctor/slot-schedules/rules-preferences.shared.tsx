@@ -1,7 +1,4 @@
-import type {
-  SlotRules,
-  SlotRulesPreferencesProps,
-} from "@/types/doctor-clinic";
+import type { SlotRules, SlotRulesPreferencesProps } from "@/types/doctor/schedule.types";
 import { NumberBadge } from "../../number-badge.shared";
 import { LockedOverlay } from "./locked-overlay.shared";
 
@@ -150,7 +147,6 @@ export const SlotRulesPreferences: React.FC<SlotRulesPreferencesProps> = ({
             "Allow Rescheduling",
             "Allow patients to reschedule existing appointments.",
           )}
-          
         </div>
       </div>
 

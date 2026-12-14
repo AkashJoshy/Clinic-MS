@@ -8,7 +8,6 @@ import {
   fetchWalletTransactions,
 } from "@/services/shared.service";
 import { INITIAL_STATS } from "@/components/shared/wallet/mock-data";
-import type { BaseApiResponse } from "@/types/common";
 import type {
   GetWalletTransactionsParams,
   Wallet,
@@ -17,7 +16,8 @@ import type {
   WalletTransactionsPaginatedResponse,
   WalletTransactionStatus,
   WalletTransactionType,
-} from "@/types/wallet";
+} from "@/types/shared/wallet.types";
+import type { BaseApiResponse } from "@/types/shared/common.types";
 
 const TRANSACTIONS_PER_PAGE = 10;
 const SEARCH_DEBOUNCE_MS = 400;

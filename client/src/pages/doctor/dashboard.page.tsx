@@ -7,7 +7,7 @@ import DoctorPageHeader from "@/components/shared/page-header.shared";
 import type {
   DashboardOverview,
   GetDoctorCalendarData,
-} from "@/types/doctor-dashboard";
+} from "@/types/doctor/doctor-dashboard.types";
 import {
   getCalendarSlotsByDate,
   getDashboardOverview,

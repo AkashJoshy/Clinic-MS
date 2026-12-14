@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { getAllPatients } from "@/services/admin.service";
-import type { GetAllPatientsQueryParams, PatientBasicInfo } from "@/types/patient";
+import type {
+  GetAllPatientsQueryParams,
+  PatientBasicInfo,
+} from "@/types/patient/patient.types";
 import {
   defaultPatientFilters,
   type PatientFilterState,
 } from "@/components/shared/admin/patients/patient-filter-modal";
 import type { PaginatedData } from "@/types/common";
-import type { Gender } from "@/types/patient";
+import type { Gender } from "@/types/patient/patient.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -24,13 +27,16 @@ const emptyPaginated: PaginatedData<PatientBasicInfo> = {
 
 export const usePatientManagement = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [patients, setPatients] = useState<PaginatedData<PatientBasicInfo>>(emptyPaginated);
+  const [patients, setPatients] =
+    useState<PaginatedData<PatientBasicInfo>>(emptyPaginated);
   const [patientDetails, setPatientDetails] = useState<PatientBasicInfo[]>([]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [filters, setFilters] = useState<PatientFilterState>(defaultPatientFilters);
+  const [filters, setFilters] = useState<PatientFilterState>(
+    defaultPatientFilters,
+  );
   const [page, setPage] = useState(1);
 
   // Debounce search query so API is not spammed on keystrokes

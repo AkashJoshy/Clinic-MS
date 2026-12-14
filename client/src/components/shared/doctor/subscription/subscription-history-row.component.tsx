@@ -8,8 +8,7 @@ import {
   AlertCircle,
   Crown,
 } from "lucide-react";
-
-import type { SubscriptionHistoryRowProps } from "@/types/doctor-subscription";
+import type { SubscriptionHistoryRowProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionHistoryRow: React.FC<SubscriptionHistoryRowProps> = ({
   item,

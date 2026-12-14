@@ -16,14 +16,11 @@ import {
   getAllSubscriptionPlans,
 } from "@/services/admin.service";
 import { useAuthStore } from "@/store";
-
-import type { DoctorDetailsCardInfo } from "@/types/doctor";
-import type { PatientBasicInfo } from "@/types/patient";
 import type {
   DepartmentDistributtonData,
   DashboardStatsData,
 } from "@/types/admin/dashboard.types";
-import type { SubscriptionPlan } from "@/types/subscription";
+import type { SubscriptionPlan } from "@/types/admin/subscription.types";
 
 import {
   DashboardStats,
@@ -37,6 +34,8 @@ import {
 } from "@/components/shared/admin/dashboard";
 import FeatureUnderConstruction from "@/components/shared/feature-under-construction.shared";
 import { getAdminDashboardTheme } from "@/helpers/admin/dashboard.helper";
+import type { PatientBasicInfo } from "@/types/admin/patient.types";
+import type { DoctorDetailsCardInfo } from "@/types/admin/doctor.types";
 
 const AdminDashboardPage: React.FC = () => {
   const { admin } = useAuthStore((state) => state.users);
@@ -69,19 +68,18 @@ const AdminDashboardPage: React.FC = () => {
       setError(null);
 
       const [
-        // docsRes, 
-        // ptsRes, 
-        plansRes, 
-        departRes, 
-        statsRes
-      ] =
-        await Promise.allSettled([
-          // getAllDoctors(),
-          // getAllPatients(),
-          getAllSubscriptionPlans(),
-          departmentDistribution(),
-          dashboardStats(),
-        ]);
+        // docsRes,
+        // ptsRes,
+        plansRes,
+        departRes,
+        statsRes,
+      ] = await Promise.allSettled([
+        // getAllDoctors(),
+        // getAllPatients(),
+        getAllSubscriptionPlans(),
+        departmentDistribution(),
+        dashboardStats(),
+      ]);
 
       // if (docsRes.status === "fulfilled" && docsRes.value?.data) {
       //   // setDoctors(docsRes.value.data);

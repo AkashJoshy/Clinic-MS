@@ -1,13 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchDoctorAppointments } from "@/services/doctor.service";
-import type { BaseApiResponse } from "@/types/common";
-import type {
-  DoctorAppointmentFilterStatus,
-  DoctorAppointmentsResponse,
-  GetDoctorAppointmentsQueryParams,
-} from "@/types/doctor-appointment.types";
-import type { FilterTabOption } from "@/types/patient-payment.types";
+import type { BaseApiResponse, FilterTabOption } from "@/types/shared/common.types";
+import type { DoctorAppointmentFilterStatus, DoctorAppointmentsResponse, GetDoctorAppointmentsQueryParams } from "@/types/doctor/appointment.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;

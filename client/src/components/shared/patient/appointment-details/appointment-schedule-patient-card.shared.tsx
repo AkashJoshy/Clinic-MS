@@ -13,7 +13,7 @@ import {
   formatDateTime,
 } from "./appointment-details.utils";
 import { cn } from "@/lib/utils";
-import type { AppointmentSchedulePatientCardProps } from "@/types/doctor-appointment.types";
+import type { AppointmentSchedulePatientCardProps } from "@/types/doctor/doctor-appointment.types";
 
 const AppointmentSchedulePatientCard = ({
   appointment,

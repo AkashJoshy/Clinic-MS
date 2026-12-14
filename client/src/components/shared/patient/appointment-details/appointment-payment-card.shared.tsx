@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  AlertCircle,
-  Check,
-  Copy,
-  CreditCard,
-  Receipt,
-} from "lucide-react";
+import { AlertCircle, Check, Copy, CreditCard, Receipt } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
@@ -13,8 +7,7 @@ import {
   formatDateTime,
   PAYMENT_STATUS_MAP,
 } from "./appointment-details.utils";
-import type { AppointmentCardProps } from "@/types/patient-appointment.types";
-import type { AppointmentPaymentCardProps } from "@/types/doctor-appointment.types";
+import type { AppointmentPaymentCardProps } from "@/types/shared/appointment-details.types";
 
 function CopyableId({
   label,
@@ -32,13 +25,14 @@ function CopyableId({
       await navigator.clipboard.writeText(value);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-    }
+    } catch {}
   };
 
   return (
     <div className="flex min-w-0 items-center justify-between gap-3">
-      <dt className={cn("shrink-0", isDark ? "text-slate-400" : "text-gray-500")}>
+      <dt
+        className={cn("shrink-0", isDark ? "text-slate-400" : "text-gray-500")}
+      >
         {label}
       </dt>
 
@@ -175,7 +169,12 @@ const AppointmentPaymentCard = ({
             isDark ? "border-slate-700/70" : "border-gray-200/70",
           )}
         >
-          <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", theme.heading)}>
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 text-xs font-semibold",
+              theme.heading,
+            )}
+          >
             <Receipt size={14} className="shrink-0 text-primary" />
             Total Paid / Due
           </span>
@@ -188,16 +187,17 @@ const AppointmentPaymentCard = ({
 
       <dl className="space-y-2.5 text-xs">
         <div className="xsxs:block xxs:flex min-w-0 items-center justify-between gap-3">
-          <dt className={cn("shrink-0", theme.label)}>
-            Payment Method
-          </dt>
+          <dt className={cn("shrink-0", theme.label)}>Payment Method</dt>
 
-          <dd className={cn("inline-flex min-w-0 items-center gap-1.5 text-right font-medium", theme.value)}>
+          <dd
+            className={cn(
+              "inline-flex min-w-0 items-center gap-1.5 text-right font-medium",
+              theme.value,
+            )}
+          >
             <CreditCard size={12} className={cn("shrink-0", theme.muted)} />
 
-            <span className="wrap-break-word">
-              {appointment.paymentSource}
-            </span>
+            <span className="wrap-break-word">{appointment.paymentSource}</span>
           </dd>
         </div>
 
@@ -224,9 +224,7 @@ const AppointmentPaymentCard = ({
               theme.divider,
             )}
           >
-            <dt className={cn("shrink-0", theme.label)}>
-              Booked On
-            </dt>
+            <dt className={cn("shrink-0", theme.label)}>Booked On</dt>
 
             <dd className={cn("text-right", theme.value)}>
               {formatDateTime(appointment.createdAt)}

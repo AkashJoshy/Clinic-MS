@@ -1,26 +1,15 @@
-import type { NavItem } from "@/types/sideNav";
 import React, { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store";
 import toast from "react-hot-toast";
 import LogoutAlert from "../../logout-alert.layout";
-import type { RouteRoleProps, Tokens } from "@/types/auth";
+import type { LogoutData, RouteRoleProps, Tokens } from "@/types/shared/auth.types";
 import { logoutUser } from "@/services/auth.service";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
+import type { RenderNavItemProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  item: NavItem;
-  collapsed: boolean;
-  role: RouteRoleProps;
-}
-
-interface LogoutData {
-  logout: keyof Tokens;
-  path: string;
-}
-
-const RenderNavItem: React.FC<Props> = ({ item, collapsed, role }) => {
+const RenderNavItem: React.FC<RenderNavItemProps> = ({ item, collapsed, role }) => {
   const location = useLocation();
   const isActive = location.pathname === item.path;
   const navigate = useNavigate();

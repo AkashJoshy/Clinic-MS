@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { fetchPatientAppointmentById } from "@/services/patient.service";
-import type { PatientAppointmentDetails } from "@/types/patient";
+import type { PatientAppointmentDetails } from "@/types/patient/patient.types";
 
 export function useAppointmentDetails(appointmentId?: string) {
   const [appointment, setAppointment] =

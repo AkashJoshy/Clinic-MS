@@ -2,7 +2,7 @@ import { useDoctorRegistrationContext } from "@/contexts/use-doctor-registration
 import FormFields from "../form-fields.shared";
 import type { DoctorRegisterStep2FormData } from "@/schemas/doctor/doctor.schema";
 import { DOCTOR_STEP2_INPUTS } from "@/data/doctor.data";
-import type { DepartmentData } from "@/types/admin";
+import type { DepartmentData } from "@/types/admin/admin.types";
 
 const ConsultationInfo = (props: { departments: DepartmentData[] }) => {
   const { step2Form } = useDoctorRegistrationContext();

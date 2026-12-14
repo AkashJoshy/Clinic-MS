@@ -10,7 +10,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "./appointment-details.utils";
-import type { AppointmentDoctorClinicCardComponentProps } from "@/types/doctor-appointment.types";
+import type { AppointmentDoctorClinicCardComponentProps } from "@/types/shared/appointment-details.types";
 
 const AppointmentDoctorClinicCard = ({
   appointment,
@@ -174,7 +174,6 @@ const AppointmentDoctorClinicCard = ({
         )}
       </div>
 
-      {/* Doctor Profile Navigation */}
       {appointment.doctorId && (
         <Button
           type="button"

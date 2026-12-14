@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/wallet";
 
 import WalletActivity from "@/components/shared/wallet/wallet-activity";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import useWallet from "@/hooks/use-wallet.hook";
 import { useAuthStore } from "@/store";
 
@@ -73,13 +73,17 @@ export const DoctorWalletPage = ({
             walletHolder={walletHolder}
             maskedId="•••• 4829"
             trendPercent={stats.earningsTrendPercent}
-  
           />
         </div>
 
         <div className="flex h-full flex-col justify-between lg:col-span-7">
           {wallet && (
-            <WalletSummaryCards wallet={wallet} stats={stats} handlePageChange={handlePageChange} isDark={isDark} />
+            <WalletSummaryCards
+              wallet={wallet}
+              stats={stats}
+              handlePageChange={handlePageChange}
+              isDark={isDark}
+            />
           )}
         </div>
       </div>

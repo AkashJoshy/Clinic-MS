@@ -1,30 +1,14 @@
-import type { AvailabilityType } from "@/mocks/mock-doctors.mock";
 import { fetchDoctors } from "@/services/patient.service";
-import type { PaginatedData } from "@/types/common";
-import type {
-  GetPatientDoctorsQueryParams,
-  PatientDoctorDetailsCard,
-} from "@/types/patient";
+import type { GetPatientDoctorsQueryParams, PatientDoctorDetailsCard, PatientFilterState, SortState } from "@/types/patient/search-doctor.types";
+import type { PaginatedData } from "@/types/shared/common.types";
 import { useState, useMemo, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 
-export interface FilterState {
-  specializations: string[];
-  availability: AvailabilityType[];
-  consultationModes: string[];
-  gender: "any" | "male" | "female";
-  experience: string;
-  rating: string;
-}
-
-export interface SortState {
-  value: "relevance" | "rating" | "experience" | "fee";
-}
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
 
-const initialFilters: FilterState = {
+const initialFilters: PatientFilterState = {
   specializations: [],
   availability: [],
   consultationModes: [],
@@ -48,7 +32,7 @@ export function useDoctorSearch() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [doctorsData, setDoctorsData] =
     useState<PaginatedData<PatientDoctorDetailsCard>>(emptyPaginated);
-  const [filters, setFilters] = useState<FilterState>(initialFilters);
+  const [filters, setFilters] = useState<PatientFilterState>(initialFilters);
   const [sort, setSort] = useState<SortState>({ value: "relevance" });
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -114,7 +98,7 @@ export function useDoctorSearch() {
     setCurrentPage(1);
   }
 
-  function handleFilterChange(newFilters: Partial<FilterState>) {
+  function handleFilterChange(newFilters: Partial<PatientFilterState>) {
     setFilters((prev) => ({ ...prev, ...newFilters }));
     setCurrentPage(1);
   }

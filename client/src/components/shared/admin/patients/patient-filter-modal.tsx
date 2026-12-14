@@ -5,12 +5,7 @@ import { Button } from "../../../ui/button";
 import { RadioCard } from "../../radio-card.tsx";
 import { SegmentedControl } from "../../segmented-control.shared.tsx";
 import { getPatientFilterModalTheme } from "@/helpers/admin/patients.helper.ts";
-
-export interface PatientFilterState {
-  status: "ALL" | "ACTIVE" | "INACTIVE";
-  gender: "ALL" | "MALE" | "FEMALE" | "OTHERS" | "PREFER NOT TO SAY";
-  sortBy: "NEWEST" | "OLDEST" | "NAME_ASC" | "NAME_DESC";
-}
+import type { PatientFilterModalProps, PatientFilterState } from "@/types/admin/patient.types.ts";
 
 export const defaultPatientFilters: PatientFilterState = {
   status: "ALL",
@@ -18,15 +13,7 @@ export const defaultPatientFilters: PatientFilterState = {
   sortBy: "NEWEST",
 };
 
-export interface DoctorFilterModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  filters: PatientFilterState;
-  onApplyFilters: (filters: PatientFilterState) => void;
-  isDark: boolean;
-}
-
-export const PatientFilterModal: React.FC<DoctorFilterModalProps> = ({
+export const PatientFilterModal: React.FC<PatientFilterModalProps> = ({
   isOpen,
   onClose,
   filters: initialFilters,
@@ -73,7 +60,6 @@ export const PatientFilterModal: React.FC<DoctorFilterModalProps> = ({
               w-[92vw] max-w-110 rounded-3xl max-h-[88vh]
               ${theme.modal}`}
           >
-            {/* Header */}
             <div
               className={`px-5 py-4 border-b shrink-0 ${theme.headerBorder}`}
             >
@@ -102,7 +88,6 @@ export const PatientFilterModal: React.FC<DoctorFilterModalProps> = ({
               </div>
             </div>
 
-            {/* Filter options */}
             <div className="px-5 py-5 overflow-y-auto custom-scrollbar flex flex-col gap-5">
               <div>
                 <label
@@ -213,7 +198,6 @@ export const PatientFilterModal: React.FC<DoctorFilterModalProps> = ({
               </div>
             </div>
 
-            {/* Footer */}
             <div
               className={`flex items-center justify-between px-5 py-4 border-t shrink-0 ${theme.headerBorder} ${theme.footer}`}
             >

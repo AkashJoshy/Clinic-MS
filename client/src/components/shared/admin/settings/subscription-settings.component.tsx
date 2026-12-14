@@ -1,9 +1,7 @@
 import React from "react";
 import { Field, SettingRow } from "./settings-ui.component";
 import { inputClass } from "../../../../constants/admin-settings.constant";
-import type {
-  SubscriptionSettingsProps,
-} from "../../../../types/admin-settings";
+import type { SubscriptionSettingsProps } from "../../../../types/admin/admin-settings.types";
 
 export const SubscriptionSettings: React.FC<SubscriptionSettingsProps> = ({
   trialEnabled,

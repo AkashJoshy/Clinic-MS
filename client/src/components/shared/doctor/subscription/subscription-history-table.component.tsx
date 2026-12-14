@@ -1,13 +1,11 @@
 import React from "react";
 import { History, Search, SearchX, RotateCcw } from "lucide-react";
-
+import { SubscriptionHistoryRow } from "./subscription-history-row.component";
+import Pagination from "@/components/shared/pagination.shared";
 import type {
   HistoryItemStatus,
   SubscriptionHistoryTableProps,
-} from "@/types/doctor-subscription";
-
-import { SubscriptionHistoryRow } from "./subscription-history-row.component";
-import Pagination from "@/components/shared/pagination.shared";
+} from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionHistoryTable: React.FC<
   SubscriptionHistoryTableProps

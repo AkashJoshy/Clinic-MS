@@ -5,7 +5,6 @@ import ColorPaletteCard from "./color-palette-card.component";
 import ColorPaletteFormModal from "./color-palette-form-modal.component";
 import ColorPaletteCardSkeleton from "@/components/shared/skeletons/color-palette-card.skeleton";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import type { SkeletonCardProps } from "@/types/common";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import {
   createColorPalette,
@@ -18,8 +17,9 @@ import toast from "react-hot-toast";
 import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
 import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
 import { getColorPaletteManagementTheme } from "@/helpers/admin/subscription.helper";
+import type { ThemeProps } from "@/types/shared/common.types";
 
-const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
+const ColorPaletteManagement: React.FC<ThemeProps> = ({ isDark }) => {
   const [palettes, setPalettes] = useState<ColorPalette[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -34,9 +34,6 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
     try {
       setIsLoading(true);
       const res = await getAllColorPalettes();
-
-      console.log("Response from Color Palette API:", res);
-
       if (res.data) {
         setPalettes(res.data);
       } else {
@@ -118,7 +115,7 @@ const ColorPaletteManagement: React.FC<SkeletonCardProps> = ({ isDark }) => {
       },
     });
 
-  const theme = getColorPaletteManagementTheme(isDark)
+  const theme = getColorPaletteManagementTheme(isDark);
 
   const handleOpenCreate = () => {
     setEditingPalette(null);

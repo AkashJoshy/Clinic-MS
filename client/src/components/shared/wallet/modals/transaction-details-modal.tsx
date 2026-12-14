@@ -13,14 +13,7 @@ import {
 } from "lucide-react";
 import { formatCurrency, copyToClipboard } from "@/helpers/wallet.helper";
 import toast from "react-hot-toast";
-import type { WalletTransaction } from "../types";
-
-interface TransactionDetailsModalProps {
-  transaction: WalletTransaction | null;
-  onClose: () => void;
-  onDownloadReceipt: (txn: WalletTransaction) => void;
-  isDark?: boolean;
-}
+import type { TransactionDetailsModalProps } from "@/types/shared/wallet.types";
 
 export const TransactionDetailsModal: React.FC<
   TransactionDetailsModalProps
@@ -44,7 +37,6 @@ export const TransactionDetailsModal: React.FC<
           isDark ? "bg-[#0D1A27] border-white/10" : "bg-white border-slate-200"
         }`}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
@@ -56,17 +48,15 @@ export const TransactionDetailsModal: React.FC<
         >
           <X className="w-5 h-5" />
         </button>
-
-        {/* Modal Header with Icon & Amount */}
         <div className="text-center space-y-2 pt-2">
           <div
             className={`w-14 h-14 rounded-2xl mx-auto flex items-center justify-center ${
-              transaction.type === "credit"
+              transaction.type === "CREDIT"
                 ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
                 : "bg-rose-500/10 text-rose-500 border border-rose-500/20"
             }`}
           >
-            {transaction.type === "credit" ? (
+            {transaction.type === "CREDIT" ? (
               <ArrowDownLeft className="w-7 h-7" />
             ) : (
               <ArrowUpRight className="w-7 h-7" />
@@ -76,12 +66,12 @@ export const TransactionDetailsModal: React.FC<
           <div className="text-2xl font-extrabold">
             <span
               className={
-                transaction.type === "credit"
+                transaction.type === "CREDIT"
                   ? "text-emerald-500"
                   : "text-rose-500"
               }
             >
-              {transaction.type === "credit" ? "+" : "−"}
+              {transaction.type === "CREDIT" ? "+" : "−"}
               {formatCurrency(transaction.amount)}
             </span>
           </div>
@@ -91,7 +81,7 @@ export const TransactionDetailsModal: React.FC<
               isDark ? "text-white" : "text-slate-800"
             }`}
           >
-            {transaction.title}
+            {transaction.description}
           </h3>
           <p
             className={`text-xs ${
@@ -116,17 +106,17 @@ export const TransactionDetailsModal: React.FC<
               Transaction Status:
             </span>
             <div>
-              {transaction.status === "completed" && (
+              {transaction.status === "COMPLETED" && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Completed
                 </span>
               )}
-              {transaction.status === "pending" && (
+              {transaction.status === "PENDING" && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-500">
                   <Clock className="w-3.5 h-3.5" /> Pending
                 </span>
               )}
-              {transaction.status === "failed" && (
+              {transaction.status === "FAILED" && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-500">
                   <XCircle className="w-3.5 h-3.5" /> Failed
                 </span>
@@ -147,7 +137,7 @@ export const TransactionDetailsModal: React.FC<
               <span className="truncate">{transaction.id}</span>
               <button
                 type="button"
-                onClick={() => handleCopy(transaction.id, "Txn ID")}
+                onClick={() => handleCopy(transaction.id!, "Txn ID")}
                 className={`p-1 shrink-0 ${
                   isDark
                     ? "text-slate-400 hover:text-primary"
@@ -176,7 +166,7 @@ export const TransactionDetailsModal: React.FC<
               <span className="truncate">{transaction.referenceId}</span>
               <button
                 type="button"
-                onClick={() => handleCopy(transaction.referenceId, "Reference")}
+                onClick={() => handleCopy(transaction.referenceId!, "Reference")}
                 className="p-1 shrink-0 text-slate-400 hover:text-primary"
               >
                 {copiedField === "Reference" ? (
@@ -198,7 +188,7 @@ export const TransactionDetailsModal: React.FC<
                 isDark ? "text-slate-200" : "text-slate-800"
               }`}
             >
-              {transaction.date} at {transaction.time}
+              {/* {transaction.date} at {transaction.time} */}
             </span>
           </div>
 

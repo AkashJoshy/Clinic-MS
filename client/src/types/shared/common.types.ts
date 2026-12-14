@@ -1,6 +1,3 @@
-import type { DepartmentData } from "./admin";
-import type { Address, ModeRoleRef, User } from "./user";
-import type { Doctor, DoctorInfo } from "./doctor";
 import type {
   UseFormRegister,
   FieldErrors,
@@ -9,11 +6,15 @@ import type {
   UseFormSetValue,
   Control,
 } from "react-hook-form";
-import type { Role } from "./auth";
-import type { DoctorClinic } from "./doctor-clinic";
 import type { LucideIcon } from "lucide-react";
-import type { BaseAddress } from "./patient";
 import type { UseMutateFunction } from "@tanstack/react-query";
+import type { Doctor, DoctorInfo } from "../doctor/doctor.types";
+import type { User } from "./user.types";
+import type { DoctorClinic } from "../doctor/doctor-clinic.types";
+import type { Role, RouteRoleProps } from "./auth.types";
+import type { BaseAddress } from "../patient/patient.types";
+import type { DepartmentData } from "../admin/department.types";
+import type { NavItem } from "./navigation.types";
 
 export type UnderConstructionProps = {
   title: string;
@@ -22,10 +23,10 @@ export type UnderConstructionProps = {
 };
 
 export interface BaseApiResponse<T> {
-  data?: T,
-  message: string,
-  success: boolean,
-  silent?: boolean
+  data?: T;
+  message: string;
+  success: boolean;
+  silent?: boolean;
 }
 
 export type Type =
@@ -122,7 +123,7 @@ export interface FormFieldsProps<T extends FieldValues> {
   setValue?: UseFormSetValue<T>;
   control: Control<T>;
   containerClass?: string;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface OptionItem {
@@ -136,7 +137,7 @@ export type ApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
 
 export type AccountStatus = "APPROVED" | "SUSPENDED";
 
-export type PaymentStatus = "SUCCESS" | "FAILED"
+export type PaymentStatus = "SUCCESS" | "FAILED";
 
 export type SessionStatus =
   | "AVAILABLE"
@@ -155,7 +156,7 @@ export type SessionStatus =
 
 export type ServiceMode = "ONLINE" | "OFFLINE" | "BOTH";
 
-export type ThemeMode = "DARK" | "LIGHT"
+export type ThemeMode = "DARK" | "LIGHT";
 
 export type UpdateMethods = "RESTORE" | "DELETE" | "BLOCK";
 
@@ -209,12 +210,7 @@ export type DoctorClinicContextDto = CardDoctorClinicDetail & {
   clinicAddress: BaseAddress | null;
 };
 
-export type MutateFn<T> = UseMutateFunction<
-  any,
-  any,
-  T,
-  void
->;
+export type MutateFn<T> = UseMutateFunction<any, any, T, void>;
 
 export interface ThemeProps {
   isDark: boolean;
@@ -227,7 +223,6 @@ export interface DoctorAccountInfoProps {
   isDark: boolean;
 }
 
-
 export interface PaginatedData<T> {
   data: T[];
   hasNextPage: boolean;
@@ -236,4 +231,55 @@ export interface PaginatedData<T> {
   page: number;
   total: number;
   totalPages: number;
+}
+
+export interface SearchBarProps {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  ariaLabel?: string;
+  className?: string;
+  isDark?: boolean;
+}
+
+export interface FilterTabOption<T extends string> {
+  label: string;
+  value: T;
+  count?: number;
+}
+
+export interface FilterTabsProps<T extends string> {
+  options: FilterTabOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  className?: string;
+  isDark?: boolean;
+}
+
+export interface SegmentedControlProps {
+  options: {
+    value: string;
+    label: string;
+    icon?: React.ReactNode;
+  }[];
+  value: string;
+  onChange: (value: string) => void;
+  isDark: boolean;
+}
+
+export interface RadioCardProps {
+  label: string;
+  description?: string;
+  checked: boolean;
+  onChange: () => void;
+  isDark: boolean;
+}
+
+export interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  isDark: boolean;
+  ariaLabel?: string;
+  className?: string;
 }

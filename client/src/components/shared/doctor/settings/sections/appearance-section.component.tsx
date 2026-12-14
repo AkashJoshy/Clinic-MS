@@ -28,7 +28,7 @@ import {
 import type {
   DoctorSettingsValues,
   UpdateDoctorSettingsData,
-} from "@/types/doctor-settings";
+} from "@/types/doctor/doctor-settings.types";
 
 import { walletCardDesigns } from "@/components/shared/wallet/wallet-card-designs.shared";
 
@@ -122,8 +122,6 @@ export const AppearanceSection: React.FC<AppearanceSectionProps> = ({
         walletCardDesignId,
       },
     });
-
-  
   };
 
   const handleReset = () => {

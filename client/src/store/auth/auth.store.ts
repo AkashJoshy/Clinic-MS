@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { AuthStateDTO, PlatformData } from "@/types/auth";
+import type { AuthStateDTO, PlatformData } from "@/types/shared/auth.types";
 import type { AuthActions } from "./auth.actions";
 import { initialAuthState } from "@/constants/user.constants";
 import { initialPlatformState } from "@/constants/admin-settings.constant";

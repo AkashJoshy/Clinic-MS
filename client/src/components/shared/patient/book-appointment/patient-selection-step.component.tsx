@@ -10,17 +10,10 @@ import {
   Users,
   X,
 } from "lucide-react";
-import type { PatientProfile } from "@/types/patient";
 import { calculateAge } from "@/helpers/patient/profile.helper";
 import { PatientProfileOption } from "./patient-profile-option";
-
-interface PatientSelectionStepProps {
-  patients: PatientProfile[];
-  activePatient: PatientProfile | null;
-  selectedPatientId: string | null;
-  onSelectPatient: (patientId: string) => void;
-  primaryColor?: string;
-}
+import type { PatientSelectionStepProps } from "@/types/patient/booking.types";
+import type { PatientProfile } from "@/types/patient/profile.types";
 
 export const PatientSelectionStep = ({
   patients,
@@ -230,10 +223,8 @@ export const PatientSelectionStep = ({
             </button>
           )}
 
-          {/* Expandable Searchable Profile Picker (Scales to 50+ profiles cleanly) */}
           {(isPickerOpen || !selectedPatient) && hasMultipleProfiles && (
             <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-3.5 space-y-3">
-              {/* Search & Relation Filters */}
               {showSearchControls && (
                 <div className="space-y-2.5">
                   <div className="relative">
@@ -307,7 +298,6 @@ export const PatientSelectionStep = ({
                 </div>
               )}
 
-              {/* Scrollable Compact Profile List */}
               {filteredPatients.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-gray-200 bg-white py-6 text-center text-xs text-gray-500">
                   No profiles match "{searchQuery}".

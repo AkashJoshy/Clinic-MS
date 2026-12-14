@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { ThemeMode } from "./common";
+import type { ThemeMode } from "../shared/common.types";
 
 export type SettingsSection = "GENERAL" | "BUSINESS" | "SYSTEM";
 
@@ -35,7 +35,7 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-export type BillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
+export type BillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY" | "LIFETIME"
 
 export interface GeneralSettings {
   platformName: string;

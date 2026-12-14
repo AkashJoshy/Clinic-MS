@@ -1,16 +1,13 @@
-import { Star, MapPin, Check, Stethoscope, Search, ArrowRight } from "lucide-react";
+import {
+  Star,
+  MapPin,
+  Check,
+  Stethoscope,
+  Search,
+  ArrowRight,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-import type { BookingDoctor } from "@/types/booking.types";
-
-interface DoctorSelectionStepProps {
-  doctors: BookingDoctor[];
-  selectedDoctorId: string | null;
-  onSelectDoctor: (doctorId: string) => void;
-  isLoading?: boolean;
-  primaryColor?: string;
-  isSingleDoctorView?: boolean;
-  onClearDoctor?: () => void;
-}
+import type { DoctorSelectionStepProps } from "@/types/patient/booking.types";
 
 export const DoctorSelectionStep = ({
   doctors,
@@ -45,7 +42,6 @@ export const DoctorSelectionStep = ({
           </div>
         </div>
 
-        {/* Option to re-navigate to Doctor Search Page */}
         <div className="flex items-center gap-2">
           {isSingleDoctorView && onClearDoctor && (
             <button
@@ -105,7 +101,9 @@ export const DoctorSelectionStep = ({
       ) : (
         <div
           className={`grid grid-cols-1 gap-4 ${
-            isSingleDoctorView ? "sm:grid-cols-1" : "sm:grid-cols-2 md:grid-cols-3"
+            isSingleDoctorView
+              ? "sm:grid-cols-1"
+              : "sm:grid-cols-2 md:grid-cols-3"
           }`}
         >
           {doctors.map((doc) => {
@@ -128,7 +126,9 @@ export const DoctorSelectionStep = ({
                     : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm"
                 }`}
                 style={{
-                  borderColor: isSelected ? primaryColor || undefined : undefined,
+                  borderColor: isSelected
+                    ? primaryColor || undefined
+                    : undefined,
                 }}
               >
                 {isSelected && (
@@ -155,11 +155,16 @@ export const DoctorSelectionStep = ({
                         {doc.department}
                       </p>
                       <div className="mt-1 flex items-center gap-1 text-xs text-amber-500">
-                        <Star size={12} className="fill-amber-400 text-amber-400" />
+                        <Star
+                          size={12}
+                          className="fill-amber-400 text-amber-400"
+                        />
                         <span className="font-semibold text-gray-800">
                           {doc.rating}
                         </span>
-                        <span className="text-gray-400">({doc.reviewCount})</span>
+                        <span className="text-gray-400">
+                          ({doc.reviewCount})
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -196,7 +201,9 @@ export const DoctorSelectionStep = ({
             <Stethoscope size={14} className="text-primary" />
             <span>{selectedDoctor.specialization}</span>
             <span className="text-gray-300">•</span>
-            <span className="text-gray-500">{selectedDoctor.qualification}</span>
+            <span className="text-gray-500">
+              {selectedDoctor.qualification}
+            </span>
           </div>
           <p className="mt-1 text-gray-500 leading-relaxed">
             {selectedDoctor.about}
@@ -204,7 +211,8 @@ export const DoctorSelectionStep = ({
         </div>
       ) : !isLoading && doctors.length > 0 ? (
         <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-gray-50/60 p-3 text-center text-xs text-gray-500">
-          👆 Please select a doctor above to proceed with choosing consultation mode.
+          👆 Please select a doctor above to proceed with choosing consultation
+          mode.
         </div>
       ) : null}
     </div>

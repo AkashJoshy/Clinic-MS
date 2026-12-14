@@ -7,17 +7,18 @@ import {
 } from "@/services/admin.service";
 import { getAllDepartments } from "@/services/shared.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
+import type { DoctorStatusUpdateDto } from "@/types/doctor/doctor.types";
+import { defaultDoctorFilters, DOCTOR_TABS } from "@/constants/admin.constant";
 import type {
   DoctorDetailsCardInfo,
+  DoctorFilterState,
+  DoctorManagementTab,
   DoctorRejectDto,
-  DoctorStatusUpdateDto,
   GetAllDoctorsQueryParams,
-} from "@/types/doctor";
-import type { DepartmentData, DoctorManagementTab } from "@/types/admin";
-import { defaultDoctorFilters, DOCTOR_TABS } from "@/constants/admin.constant";
-import type { DoctorFilterState } from "@/types/admin/doctor.types";
-import type { PaginatedData } from "@/types/common";
-import type { Gender } from "@/types/patient";
+} from "@/types/admin/doctor.types";
+import type { Gender } from "@/types/patient/patient.types";
+import type { PaginatedData } from "@/types/shared/common.types";
+import type { DepartmentData } from "@/types/admin/department.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -33,7 +34,6 @@ const emptyPaginated: PaginatedData<DoctorDetailsCardInfo> = {
 };
 
 export const useDoctorManagement = () => {
-  // States
   const [activeTab, setActiveTab] = useState<DoctorManagementTab>("all");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -57,7 +57,6 @@ export const useDoctorManagement = () => {
   const [pendingPage, setPendingPage] = useState(1);
   const [rejectedPage, setRejectedPage] = useState(1);
 
-  // Debounce search so we don't hit the API on every keystroke
   useEffect(() => {
     const t = setTimeout(
       () => setDebouncedSearch(searchQuery.trim()),
@@ -86,12 +85,9 @@ export const useDoctorManagement = () => {
     [debouncedSearch, filters, allPage, pendingPage, rejectedPage],
   );
 
-  // Fetch doctors
   const fetchDoctors = useCallback(async () => {
     try {
       setIsLoading(true);
-
-      // console.log(queryParams);
       console.log(filters.department);
       const response = await getAllDoctors(queryParams);
 
@@ -108,7 +104,6 @@ export const useDoctorManagement = () => {
     }
   }, [queryParams]);
 
-  // Fetch departments
   const fetchDepartments = useCallback(async () => {
     try {
       const response = await getAllDepartments();
@@ -125,12 +120,10 @@ export const useDoctorManagement = () => {
     fetchDepartments();
   }, [fetchDepartments]);
 
-  // Refetches whenever search / filters / any page changes
   useEffect(() => {
     fetchDoctors();
   }, [fetchDoctors]);
 
-  // Mutations (refetch after success so lists, counts and pages stay correct)
   const { mutate } = useMutate(approveDoctor, {
     onSuccess: () => {
       fetchDoctors();
@@ -144,19 +137,16 @@ export const useDoctorManagement = () => {
     },
   });
 
-  // Approve doctor
   const handleApprove = (data: DoctorStatusUpdateDto) => {
     mutate(data);
   };
 
-  // Confirm rejection
   const handleRejectConfirm = (data: DoctorRejectDto) => {
     if (!rejectTarget) return;
 
     rejectHandler(data);
   };
 
-  // Tab counts (straight from server totals)
   const doctorTabsWithCount = useMemo(
     () =>
       DOCTOR_TABS.map((tab) => ({
@@ -171,7 +161,6 @@ export const useDoctorManagement = () => {
     [approved.total, pending.total, rejected.total],
   );
 
-  // Search handler
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setAllPage(1);
@@ -179,7 +168,6 @@ export const useDoctorManagement = () => {
     setRejectedPage(1);
   };
 
-  // Filter handler
   const handleApplyFilters = (newFilters: DoctorFilterState) => {
     setFilters(newFilters);
     setAllPage(1);

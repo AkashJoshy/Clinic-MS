@@ -7,11 +7,11 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import type { SubscriptionPlanCardProps } from "@/types/doctor-subscription";
 import {
   BILLING_DESCRIPTIONS,
   BILLING_LABELS,
 } from "@/constants/doctor-subscription.constant";
+import type { SubscriptionPlanCardProps } from "@/types/doctor/subscription/subscription-upgrade.types";
 
 export const SubscriptionPlanCard: React.FC<SubscriptionPlanCardProps> = ({
   plan,

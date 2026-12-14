@@ -7,7 +7,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { PatientPaymentItem, PaymentListItemProps } from "@/types/patient-payment.types";
+import type {
+  PaymentListItemProps,
+} from "@/types/patient/patient-payment.types";
 import PaymentStatusBadge from "./payment-status-badge.shared";
 import {
   formatCurrency,

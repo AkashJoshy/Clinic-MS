@@ -1,10 +1,6 @@
-// DoctorEmptyState.tsx
 import { SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-interface DoctorEmptyStateProps {
-  onClearFilters: () => void;
-}
+import type { DoctorEmptyStateProps } from "@/types/patient/search-doctor.types";
 
 const DoctorEmptyState = ({ onClearFilters }: DoctorEmptyStateProps) => {
   return (

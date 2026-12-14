@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import AuthBackButton from "./auth-back-button.shared";
-import type { otpDetails, Role } from "@/types/auth";
+import type { OtpDetails, OtpFormProps, Role } from "@/types/shared/auth.types";
 import AuthLockLogo from "./auth-lock-logo.shared";
 import useOtp from "@/hooks/use-otp.hook";
 import { otpSchema, type OTPFormData } from "@/schemas/auth.schema";
@@ -16,13 +16,7 @@ const OTPForm = ({
   className,
   role,
   backRoute,
-}: {
-  otpDetails: otpDetails;
-  otpEmail: string;
-  className?: string;
-  role: Role;
-  backRoute: string;
-}) => {
+}: OtpFormProps) => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const {
@@ -34,7 +28,7 @@ const OTPForm = ({
     resolver: zodResolver(otpSchema),
     mode: "onChange",
   });
-  
+
   const { mutateAsync, isPending } = useAuthMutate(verifyEmail, {
     onSuccess: () => navigate(backRoute),
   });

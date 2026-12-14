@@ -10,7 +10,7 @@ import type {
   DoctorNavGroup,
   DoctorSettingsKey,
   DoctorSettingsValues,
-} from "../types/doctor-settings";
+} from "../types/doctor/doctor-settings.types";
 
 export const doctorNavigation: DoctorNavGroup[] = [
   {

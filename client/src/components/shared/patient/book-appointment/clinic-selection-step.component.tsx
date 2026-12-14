@@ -1,12 +1,12 @@
-import { Building2, Video, MapPin, Check, Clock, Stethoscope } from "lucide-react";
-import type { BookingDoctor, BookingDoctorClinic } from "@/types/booking.types";
-
-interface ClinicSelectionStepProps {
-  doctor: BookingDoctor;
-  selectedClinicId: string | null;
-  onSelectClinic: (clinicId: string) => void;
-  primaryColor?: string;
-}
+import {
+  Building2,
+  Video,
+  MapPin,
+  Check,
+  Clock,
+  Stethoscope,
+} from "lucide-react";
+import type { ClinicSelectionStepProps } from "@/types/patient/booking.types";
 
 export const ClinicSelectionStep = ({
   doctor,
@@ -18,7 +18,10 @@ export const ClinicSelectionStep = ({
   const selectedClinic = clinics.find((c) => c.id === selectedClinicId) || null;
 
   return (
-    <div id="all-available-clinics-section" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all">
+    <div
+      id="all-available-clinics-section"
+      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all"
+    >
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <span
@@ -41,7 +44,8 @@ export const ClinicSelectionStep = ({
           <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">
             <Building2 size={12} className="text-gray-500" />
             <span>
-              {clinics.length} {clinics.length === 1 ? "Clinic" : "Clinics"} Available
+              {clinics.length} {clinics.length === 1 ? "Clinic" : "Clinics"}{" "}
+              Available
             </span>
           </span>
         </div>
@@ -49,8 +53,8 @@ export const ClinicSelectionStep = ({
 
       <p className="mb-4 text-xs text-gray-500">
         Dr. {doctor.name.replace(/^Dr\.\s*/i, "")} practices under the following{" "}
-        {clinics.length === 1 ? "clinic" : "clinics"}. Select where you would like
-        to book your consultation.
+        {clinics.length === 1 ? "clinic" : "clinics"}. Select where you would
+        like to book your consultation.
       </p>
 
       {clinics.length === 0 ? (
@@ -79,7 +83,9 @@ export const ClinicSelectionStep = ({
                     : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm"
                 }`}
                 style={{
-                  borderColor: isSelected ? primaryColor || undefined : undefined,
+                  borderColor: isSelected
+                    ? primaryColor || undefined
+                    : undefined,
                 }}
               >
                 {isSelected && (
@@ -113,7 +119,6 @@ export const ClinicSelectionStep = ({
                         {clinic.name}
                       </h3>
 
-                      {/* Type Badge */}
                       <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         {clinic.mode === "ONLINE" && (
                           <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
@@ -140,7 +145,6 @@ export const ClinicSelectionStep = ({
                     </div>
                   </div>
 
-                  {/* Address & Meta */}
                   <div className="space-y-1 text-xs text-gray-500">
                     <div className="flex items-center gap-1.5 truncate">
                       <MapPin size={12} className="shrink-0 text-gray-400" />
@@ -157,7 +161,6 @@ export const ClinicSelectionStep = ({
                   </div>
                 </div>
 
-                {/* Footer: Fee */}
                 <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-2.5 text-xs">
                   <span className="text-gray-500">Consultation Fee</span>
                   <span
@@ -191,7 +194,8 @@ export const ClinicSelectionStep = ({
         </div>
       ) : (
         <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-gray-50/60 p-3 text-center text-xs text-gray-500">
-          👆 Please select a clinic location above to proceed with choosing consultation mode.
+          👆 Please select a clinic location above to proceed with choosing
+          consultation mode.
         </div>
       )}
     </div>

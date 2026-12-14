@@ -1,4 +1,4 @@
-import type { SubscriptionPlan } from "@/types/subscription";
+import type { SubscriptionPlan } from "@/types/admin/subscription.types";
 
 export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
   {
@@ -16,11 +16,27 @@ export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
     colorTheme: "blue",
     activeSubscribersCount: 28,
     features: [
-      { id: "f-1", name: "Up to 150 Patient Consultations / month", isIncluded: true },
-      { id: "f-2", name: "Standard Digital Prescription Generator", isIncluded: true },
-      { id: "f-3", name: "Schedule & Appointment Slot Management", isIncluded: true },
+      {
+        id: "f-1",
+        name: "Up to 150 Patient Consultations / month",
+        isIncluded: true,
+      },
+      {
+        id: "f-2",
+        name: "Standard Digital Prescription Generator",
+        isIncluded: true,
+      },
+      {
+        id: "f-3",
+        name: "Schedule & Appointment Slot Management",
+        isIncluded: true,
+      },
       { id: "f-4", name: "Email Notifications & Reminders", isIncluded: true },
-      { id: "f-5", name: "Basic Patient History & Vitals Record", isIncluded: true },
+      {
+        id: "f-5",
+        name: "Basic Patient History & Vitals Record",
+        isIncluded: true,
+      },
       { id: "f-6", name: "Custom Clinic Branding", isIncluded: false },
       { id: "f-7", name: "Automated WhatsApp Alerts", isIncluded: false },
     ],
@@ -41,11 +57,31 @@ export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
     colorTheme: "emerald",
     activeSubscribersCount: 84,
     features: [
-      { id: "f-201", name: "Unlimited Patient Consultations", isIncluded: true },
-      { id: "f-202", name: "Integrated HD Video Teleconsultations", isIncluded: true },
-      { id: "f-203", name: "Automated WhatsApp & SMS Reminders", isIncluded: true },
-      { id: "f-204", name: "Advanced EMR & Lab Report Archival", isIncluded: true },
-      { id: "f-205", name: "Revenue & Payout Analytics Dashboard", isIncluded: true },
+      {
+        id: "f-201",
+        name: "Unlimited Patient Consultations",
+        isIncluded: true,
+      },
+      {
+        id: "f-202",
+        name: "Integrated HD Video Teleconsultations",
+        isIncluded: true,
+      },
+      {
+        id: "f-203",
+        name: "Automated WhatsApp & SMS Reminders",
+        isIncluded: true,
+      },
+      {
+        id: "f-204",
+        name: "Advanced EMR & Lab Report Archival",
+        isIncluded: true,
+      },
+      {
+        id: "f-205",
+        name: "Revenue & Payout Analytics Dashboard",
+        isIncluded: true,
+      },
       { id: "f-206", name: "Priority 24/7 Support Hotline", isIncluded: true },
       { id: "f-207", name: "Multi-branch Management", isIncluded: false },
     ],
@@ -66,13 +102,41 @@ export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
     colorTheme: "purple",
     activeSubscribersCount: 19,
     features: [
-      { id: "f-301", name: "Includes all Professional Practice features", isIncluded: true },
-      { id: "f-302", name: "Up to 6 Doctor Seats under One Clinic", isIncluded: true },
-      { id: "f-303", name: "Receptionist & Nurse Staff Access Roles", isIncluded: true },
-      { id: "f-304", name: "Custom Clinic Branding on Prescriptions & Invoices", isIncluded: true },
-      { id: "f-305", name: "Centralized Pharmacy & Billing Reports", isIncluded: true },
-      { id: "f-306", name: "Audit Logs & Compliance Export (NABH/HIPAA)", isIncluded: true },
-      { id: "f-307", name: "Dedicated Clinic Success Manager", isIncluded: true },
+      {
+        id: "f-301",
+        name: "Includes all Professional Practice features",
+        isIncluded: true,
+      },
+      {
+        id: "f-302",
+        name: "Up to 6 Doctor Seats under One Clinic",
+        isIncluded: true,
+      },
+      {
+        id: "f-303",
+        name: "Receptionist & Nurse Staff Access Roles",
+        isIncluded: true,
+      },
+      {
+        id: "f-304",
+        name: "Custom Clinic Branding on Prescriptions & Invoices",
+        isIncluded: true,
+      },
+      {
+        id: "f-305",
+        name: "Centralized Pharmacy & Billing Reports",
+        isIncluded: true,
+      },
+      {
+        id: "f-306",
+        name: "Audit Logs & Compliance Export (NABH/HIPAA)",
+        isIncluded: true,
+      },
+      {
+        id: "f-307",
+        name: "Dedicated Clinic Success Manager",
+        isIncluded: true,
+      },
     ],
     createdAt: "2026-02-01",
   },
@@ -91,12 +155,32 @@ export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
     colorTheme: "amber",
     activeSubscribersCount: 4,
     features: [
-      { id: "f-401", name: "Unlimited Doctor Seats & Clinic Branches", isIncluded: true },
-      { id: "f-402", name: "Custom Hospital ERP / HIS Bidirectional Sync", isIncluded: true },
-      { id: "f-403", name: "Dedicated Private Cloud Database", isIncluded: true },
+      {
+        id: "f-401",
+        name: "Unlimited Doctor Seats & Clinic Branches",
+        isIncluded: true,
+      },
+      {
+        id: "f-402",
+        name: "Custom Hospital ERP / HIS Bidirectional Sync",
+        isIncluded: true,
+      },
+      {
+        id: "f-403",
+        name: "Dedicated Private Cloud Database",
+        isIncluded: true,
+      },
       { id: "f-404", name: "99.95% Guaranteed Uptime SLA", isIncluded: true },
-      { id: "f-405", name: "White-label Patient Mobile Application", isIncluded: true },
-      { id: "f-406", name: "24/7 Dedicated Technical Account Executive", isIncluded: true },
+      {
+        id: "f-405",
+        name: "White-label Patient Mobile Application",
+        isIncluded: true,
+      },
+      {
+        id: "f-406",
+        name: "24/7 Dedicated Technical Account Executive",
+        isIncluded: true,
+      },
     ],
     createdAt: "2026-02-10",
   },

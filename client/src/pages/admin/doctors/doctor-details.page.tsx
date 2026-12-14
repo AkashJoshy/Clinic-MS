@@ -3,7 +3,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   CheckCircle,
-  AlertTriangle,
   UserCheck,
   ShieldAlert,
   X,
@@ -19,11 +18,7 @@ import {
 } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
-import type {
-  AdminDoctorInfo,
-  DoctorRejectDto,
-  DocumentDto,
-} from "@/types/doctor";
+import type { DocumentDto } from "@/types/doctor/doctor.types";
 import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
 import { RejectModal } from "@/components/layout/reject-modal.layout";
 import { DoctorProfileCard } from "@/components/shared/admin/doctors/profile-card.shared";
@@ -31,12 +26,16 @@ import { DoctorContactCard } from "@/components/shared/admin/doctors/contact-car
 import { DoctorQualificationsCard } from "@/components/shared/admin/doctors/qualifications-card.shared";
 import { DoctorClinicCard } from "@/components/shared/admin/doctors/clinic-card.shared";
 import DocumentVerificationModal from "@/components/shared/document-verification-modal.shared";
-import type { User } from "@/types/user";
-import type { UpdateMethods } from "@/types/common";
+import type { User } from "@/types/shared/user.types";
 import StatusTicker from "@/components/shared/status-ticker.shared";
 import { useAuthStore } from "@/store";
 import { getDoctorDetailsTheme } from "@/helpers/admin/doctors.helper";
 import DoctorNotFound from "@/components/shared/admin/doctors/doctor-not-found.shared";
+import type { UpdateMethods } from "@/types/shared/common.types";
+import type {
+  AdminDoctorInfo,
+  DoctorRejectDto,
+} from "@/types/admin/doctor.types";
 
 export default function DoctorDetailsPage() {
   const { doctorId } = useParams<{ doctorId: string }>();
@@ -81,12 +80,15 @@ export default function DoctorDetailsPage() {
     fetchDoctorDetails();
   }, [doctorId]);
 
-  const { mutate: mutateStatus } = useMutate(updateDoctorStatus, {
-    onSuccess: () => {
-      setIsConfirmOpen(false);
-      fetchDoctorDetails();
+  const { mutate: mutateStatus, isPending: isMutateStatus } = useMutate(
+    updateDoctorStatus,
+    {
+      onSuccess: () => {
+        setIsConfirmOpen(false);
+        fetchDoctorDetails();
+      },
     },
-  });
+  );
 
   const { mutate: mutateApprove } = useMutate(approveDoctor, {
     onSuccess: () => {
@@ -200,7 +202,7 @@ export default function DoctorDetailsPage() {
 
   return (
     <div
-      className={`mx-auto max-w-[1400px] animate-fade-in space-y-6 border p-6 shadow-2xs lg:p-8 ${
+      className={`mx-auto max-w-350 animate-fade-in space-y-6 border p-6 shadow-2xs lg:p-8 ${
         theme.page
       }`}
     >
@@ -263,7 +265,6 @@ export default function DoctorDetailsPage() {
         </div>
       </div>
 
-      {/* Rejection status */}
       {doctor.status === "REJECTED" && (
         <StatusTicker
           message={`${import.meta.env.VITE_DOCTOR_REJECTION_MESSAGE} ${
@@ -276,7 +277,6 @@ export default function DoctorDetailsPage() {
         />
       )}
 
-      {/* Doctor details */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-4">
           <DoctorProfileCard
@@ -364,6 +364,7 @@ export default function DoctorDetailsPage() {
           action={actionType!}
           service={handleBlockToggle}
           closeDeleteBox={() => setIsConfirmOpen(false)}
+          isLoading={isMutateStatus}
           isDark={isDark}
         />
       )}

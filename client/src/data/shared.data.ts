@@ -1,4 +1,4 @@
-import type { DoctorStatus } from "@/types/doctor";
+import type { DoctorStatus } from "@/types/doctor/doctor.types";
 import { AlertCircle, CheckCircle2, Info, TriangleAlert } from "lucide-react";
 
 export const variantStyles = {
@@ -48,4 +48,3 @@ export const labelClasses = "block text-sm font-medium text-gray-600 mb-1.5";
 
 export const disabledInputClasses =
   "w-full px-4 py-2.5 rounded-lg border border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed opacity-100";
-

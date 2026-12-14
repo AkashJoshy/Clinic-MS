@@ -1,6 +1,6 @@
 import React from "react";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
-import type { SubscriptionPlanFeaturesListProps } from "@/types/doctor-subscription";
+import type { SubscriptionPlanFeaturesListProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionPlanFeaturesList: React.FC<
   SubscriptionPlanFeaturesListProps
@@ -20,9 +20,7 @@ export const SubscriptionPlanFeaturesList: React.FC<
   const dividerClass = isDark ? "border-white/10" : "border-slate-200";
 
   return (
-    <div
-      className={`rounded-2xl border p-5 lg:p-6 ${containerClass}`}
-    >
+    <div className={`rounded-2xl border p-5 lg:p-6 ${containerClass}`}>
       <div
         className={`mb-4 flex items-center justify-between border-b pb-3 ${dividerClass}`}
       >
@@ -47,14 +45,9 @@ export const SubscriptionPlanFeaturesList: React.FC<
             key={feature.id}
             className={`flex items-start gap-2.5 rounded-xl border p-3 transition-colors ${featureCardClass}`}
           >
-            <CheckCircle2
-              size={15}
-              className="mt-0.5 shrink-0 text-primary"
-            />
+            <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-primary" />
 
-            <span
-              className={`text-xs font-medium ${featureTextClass}`}
-            >
+            <span className={`text-xs font-medium ${featureTextClass}`}>
               {feature.name}
             </span>
           </div>

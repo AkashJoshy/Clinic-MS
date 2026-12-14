@@ -1,17 +1,14 @@
-import {
-  type AxiosResponse,
-  type InternalAxiosRequestConfig,
-} from "axios";
+import { type AxiosResponse, type InternalAxiosRequestConfig } from "axios";
 import api from "./axios";
 import { useAuthStore } from "../../src/store/auth";
-import type { Tokens } from "@/types/auth";
+import type { Tokens } from "@/types/shared/auth.types";
 import { logoutUser, refreshAccessToken } from "@/services/auth.service";
 
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig<any>) => {
     const { tokens } = useAuthStore.getState();
 
-    let role = config.authRole
+    let role = config.authRole;
 
     const token = role ? tokens[role] : null;
 
@@ -64,17 +61,16 @@ api.interceptors.response.use(
   async (error) => {
     console.log(`Error in the interceptor response: `);
     console.log(error?.message);
-    
+
     const status = error.response?.status;
     const code = error.response?.data?.code;
-    let authRole: "admin" | "patient" | "doctor" = error.config.authRole
+    let authRole: "admin" | "patient" | "doctor" = error.config.authRole;
     if (status === 401 && code === "TOKEN_EXPIRED") {
       console.log(`Token Expired`);
-      
+
       try {
         const { users, updateToken } = useAuthStore.getState();
 
-        
         if (!authRole) {
           return Promise.reject(error);
         }
@@ -100,7 +96,6 @@ api.interceptors.response.use(
 
         return api(error.config);
       } catch (refreshError) {
-        
         const { logout } = useAuthStore.getState();
 
         let authRole;
@@ -126,7 +121,7 @@ api.interceptors.response.use(
       (status === 401 && code === "REFRESH_SESSION_NOT_FOUND") ||
       (status === 401 && code === "Invalid token")
     ) {
-      console.log(`Token is having some issue here`)
+      console.log(`Token is having some issue here`);
       const { logout } = useAuthStore.getState();
 
       if (authRole) {

@@ -1,7 +1,8 @@
-import type { AppointmentStatus } from "./patient-appointment.types";
-import type { Clinic } from "./clinic";
-import type { ServiceMode } from "./common";
-import type { DoctorClinic, SlotStatus } from "./doctor-clinic";
+import type { ServiceMode } from "../shared/common.types";
+import type { AppointmentStatus } from "./appointment.types";
+import type { Clinic } from "./clinic.types";
+import type { DoctorClinic } from "./doctor-clinic.types";
+import type { SlotStatus } from "./schedule.types";
 
 export interface RecentAppointment {
   id: string;
@@ -9,6 +10,19 @@ export interface RecentAppointment {
   date: string;
   type: ServiceMode;
   status: AppointmentStatus;
+}
+
+export interface TodayAppointment {
+  id: string;
+  patient: string;
+  time: string;
+  type: "ONLINE" | "OFFLINE";
+  status: AppointmentStatus;
+}
+
+export interface DoctorDashboardStatsProps {
+  data: DashboardOverview | null;
+  isDark: boolean;
 }
 
 export interface DashboardOverview {
@@ -25,7 +39,6 @@ export interface DashboardOverview {
       cancelled: number;
     };
   };
-
   schedule: {
     today: {
       totalSlots: number;
@@ -33,27 +46,12 @@ export interface DashboardOverview {
       bookedSlots: number;
     };
   };
-
   earnings: {
     total: number;
     today: number;
     thisMonth: number;
   };
-
   recentAppointments: RecentAppointment[];
-}
-
-export interface TodayAppointment {
-  id: string;
-  patient: string;
-  time: string;
-  type: "ONLINE" | "OFFLINE";
-  status: AppointmentStatus;
-}
-
-export interface DoctorDashboardStatsProps {
-  data: DashboardOverview | null;
-  isDark: boolean;
 }
 
 export interface StatCardProps {

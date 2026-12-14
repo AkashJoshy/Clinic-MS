@@ -1,19 +1,13 @@
-import type {
-  CreateAppointmentPaymentOrderDto,
-  EmergencyContactDetails,
-  GetPatientAppointmentsQueryParams,
-  GetPatientDoctorsQueryParams,
-  PersonalProfile,
-  ProfileAddress,
-  ProfileDto,
-  ReserveAppointmentTokenDto,
-  VerifyAppointmentPaymentDto,
-} from "@/types/patient";
+
 import api from "../api/interceptors";
 import { ENDPOINTS } from "./endpoints";
 import { ROLE_VALUES } from "@/constants/role.constants";
-import type { ServiceMode } from "@/types/common";
-import type { GetPatientPaymentsQueryParams } from "@/types/patient-payment.types";
+import type { GetPatientDoctorsQueryParams } from "@/types/patient/doctor.types";
+import type { CreateAppointmentPaymentOrderDto, GetPatientAppointmentsQueryParams, ReserveAppointmentTokenDto, VerifyAppointmentPaymentDto } from "@/types/patient/patient-appointment.types";
+
+import type { GetPatientPaymentsQueryParams } from "@/types/patient/patient-payment.types";
+import type { EmergencyContactDetails, PersonalProfile, ProfileAddress, ProfileDto } from "@/types/patient/patient.types";
+import type { ServiceMode } from "@/types/shared/common.types";
 
 export const fetchPatientProfiles = async (userId: string) => {
   try {
@@ -160,9 +154,12 @@ export const fetchDoctors = async (params?: GetPatientDoctorsQueryParams) => {
 
 export const fetchDoctorById = async (doctorId: string) => {
   try {
-    const res = await api.get(ENDPOINTS.PATIENT.DOCTOR_BOOOKING_INFO(doctorId), {
-      authRole: "patient",
-    });
+    const res = await api.get(
+      ENDPOINTS.PATIENT.DOCTOR_BOOOKING_INFO(doctorId),
+      {
+        authRole: "patient",
+      },
+    );
     return res.data;
   } catch (error: any) {
     if (error.response) {
@@ -176,7 +173,6 @@ export const fetchDoctorById = async (doctorId: string) => {
     };
   }
 };
-
 
 export const createAppointmentPaymentOrder = async (
   data: CreateAppointmentPaymentOrderDto,
@@ -253,8 +249,10 @@ export const fetchDoctorClinicBookingOptions = async (
 export const fetchDoctorClinicAvailability = async ({
   doctorClinicId,
   mode,
-}: { doctorClinicId: string,
-  mode?: string, }) => {
+}: {
+  doctorClinicId: string;
+  mode?: string;
+}) => {
   try {
     const res = await api.get(
       ENDPOINTS.PATIENT.DOCTOR_CLINIC_AVAILABILITY(doctorClinicId, mode),
@@ -281,9 +279,9 @@ export const fetchDoctorClinicAvailabilityByDate = async ({
   date,
   mode,
 }: {
-  doctorClinicId: string,
-  date: string,
-  mode: ServiceMode,
+  doctorClinicId: string;
+  date: string;
+  mode: ServiceMode;
 }) => {
   try {
     const res = await api.get(
@@ -319,7 +317,7 @@ export const reserveAppointmentToken = async (
     });
     return res.data;
   } catch (error: any) {
-   if (error.response) {
+    if (error.response) {
       throw error.response.data;
     }
 
@@ -354,7 +352,6 @@ export const fetchPatientAppointments = async (
   params: GetPatientAppointmentsQueryParams,
 ) => {
   try {
-
     const res = await api.get(ENDPOINTS.PATIENT.APPOINTMENTS, {
       params,
       authRole: "patient",
@@ -416,4 +413,3 @@ export const fetchPatientPayments = async (
     };
   }
 };
-

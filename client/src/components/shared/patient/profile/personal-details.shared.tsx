@@ -2,11 +2,11 @@ import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { formatDateDisplay, normalizeGender } from "@/helpers/profile.helper";
 import { usePatientProfile } from "@/hooks/use-patient-profile.hook";
 import { useAuthStore } from "@/store";
-import type { PersonalDetailsProps } from "@/types/patient";
 import { Info, Lock, Mail, Pencil, Phone, User, UserRound } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import PersonalDetailsSkeleton from "../../skeletons/personal-details.skeleton";
+import type { PersonalDetailsProps } from "@/types/patient/profile.types";
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
   handleSave,
@@ -121,8 +121,20 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
           })}
         >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? "md:col-span-2"
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Full Name
               </label>
 
@@ -152,9 +164,21 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
+            <div
+              className={
+                isEditing
+                  ? ""
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+              }
+            >
               <div className="flex items-center justify-between gap-2">
-                <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+                <label
+                  className={
+                    isEditing
+                      ? labelClasses
+                      : "block text-xs font-medium text-slate-500"
+                  }
+                >
                   Email Address
                 </label>
                 {!isEditing && (
@@ -185,8 +209,20 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? ""
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Phone Number
               </label>
 
@@ -216,8 +252,20 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? ""
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Date of Birth
               </label>
               {isEditing ? (
@@ -237,12 +285,27 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? ""
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Gender
               </label>
               {isEditing ? (
-                <select {...register("gender")} className={`${inputClasses} rounded-xl`}>
+                <select
+                  {...register("gender")}
+                  className={`${inputClasses} rounded-xl`}
+                >
                   <option value="">Select Gender</option>
                   <option value="MALE">Male</option>
                   <option value="FEMALE">Female</option>
@@ -259,12 +322,27 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? ""
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Blood Group
               </label>
               {isEditing ? (
-                <select {...register("bloodGroup")} className={`${inputClasses} rounded-xl`}>
+                <select
+                  {...register("bloodGroup")}
+                  className={`${inputClasses} rounded-xl`}
+                >
                   <option value="">Select Blood Group</option>
                   <option value="A+">A+</option>
                   <option value="A-">A-</option>
@@ -285,7 +363,9 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                       {patientProfile.bloodGroup}
                     </span>
                   ) : (
-                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      Not set
+                    </p>
                   )}
                 </div>
               )}
@@ -294,8 +374,20 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? "md:col-span-2"
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Allergies
               </label>
               {isEditing ? (
@@ -357,7 +449,9 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      Not set
+                    </p>
                   )}
                 </div>
               )}
@@ -368,8 +462,20 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               )}
             </div>
 
-            <div className={isEditing ? "md:col-span-2" : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"}>
-              <label className={isEditing ? labelClasses : "block text-xs font-medium text-slate-500"}>
+            <div
+              className={
+                isEditing
+                  ? "md:col-span-2"
+                  : "rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-2"
+              }
+            >
+              <label
+                className={
+                  isEditing
+                    ? labelClasses
+                    : "block text-xs font-medium text-slate-500"
+                }
+              >
                 Chronic Conditions
               </label>
               {isEditing ? (
@@ -431,7 +537,9 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm font-semibold text-slate-900">Not set</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      Not set
+                    </p>
                   )}
                 </div>
               )}

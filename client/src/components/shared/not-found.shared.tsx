@@ -1,11 +1,11 @@
-import type { NotFoundProps } from "@/types/admin";
+import type { NotFoundProps } from "@/types/admin/admin.types";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
 const NotFound: React.FC<NotFoundProps> = ({
-    name,
-    description,
-    toNavigate
+  name,
+  description,
+  toNavigate,
 }) => {
   const navigate = useNavigate();
 
@@ -13,9 +13,7 @@ const NotFound: React.FC<NotFoundProps> = ({
     <div className="flex flex-col items-center justify-center w-full ">
       <h2 className="text-2xl font-bold text-white">{name} not found</h2>
 
-      <p className="text-[#8b9ab0] mt-2">
-        {description}
-      </p>
+      <p className="text-[#8b9ab0] mt-2">{description}</p>
 
       <button
         onClick={() => navigate(toNavigate)}

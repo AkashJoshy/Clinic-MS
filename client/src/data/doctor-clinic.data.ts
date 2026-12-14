@@ -3,7 +3,7 @@ import type {
   ScheduleData,
   SlotRules,
   WeeklySchedule,
-} from "@/types/doctor-clinic";
+} from "@/types/doctor/doctor-clinic.types";
 
 export const scheduleData: WeeklySchedule[] = [
   {

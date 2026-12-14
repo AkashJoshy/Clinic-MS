@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { STATUS_BADGE_MAP } from "./appointment-details.utils";
-import type { AppointmentHeaderBannerProps } from "@/types/patient-appointment.types";
+import type { AppointmentHeaderBannerProps } from "@/types/patient/patient-appointment.types";
 
 const AppointmentHeaderBanner = ({
   appointment,
@@ -82,7 +82,6 @@ const AppointmentHeaderBanner = ({
       </div>
 
       <div className="flex min-w-0 flex-col gap-4 border-t border-gray-100 pt-4 sm:gap-5 sm:pt-5 xl:flex-row xl:items-center xl:justify-between">
-
         <div className="min-w-0 flex-1 space-y-3 sm:space-y-3.5">
           <div className="min-w-0">
             <h1 className="wrap-break-word text-lg font-bold leading-tight tracking-tight text-gray-900 sm:text-xl lg:text-2xl">

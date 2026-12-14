@@ -1,14 +1,4 @@
-
-interface SegmentedControlProps {
-  options: {
-    value: string;
-    label: string;
-    icon?: React.ReactNode;
-  }[];
-  value: string;
-  onChange: (value: string) => void;
-  isDark: boolean;
-}
+import type { SegmentedControlProps } from "@/types/shared/common.types";
 
 export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   options,

@@ -1,15 +1,8 @@
 import React from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { SkeletonCardProps } from "@/types/shared/common.types";
 
-interface CurrentPlanCardSkeletonProps {
-  isDark?: boolean;
-}
-
-/**
- * Skeleton placeholder mirroring the layout of `CurrentPlanCard` while
- * subscription details are loading.
- */
-const CurrentPlanCardSkeleton: React.FC<CurrentPlanCardSkeletonProps> = ({
+const CurrentPlanCardSkeleton: React.FC<SkeletonCardProps> = ({
   isDark = false,
 }) => {
   const containerClass = isDark

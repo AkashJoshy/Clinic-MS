@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -8,7 +7,7 @@ import type { DayOfWeek, ServiceMode } from "@/types/common";
 import type {
   Shift,
   UseWeeklyScheduleParams,
-} from "@/types/doctor-clinic";
+} from "@/types/doctor/doctor-clinic.types";
 
 export const useWeeklySchedule = ({
   schedule,
@@ -36,25 +35,17 @@ export const useWeeklySchedule = ({
       return false;
     }
 
-    const otherClinics =
-      doctorDetails.doctorClinicDetails.filter(
-        (dc) => dc.clinic?.id !== selectedClinicId,
-      );
+    const otherClinics = doctorDetails.doctorClinicDetails.filter(
+      (dc) => dc.clinic?.id !== selectedClinicId,
+    );
 
     const hasClinicConflict = otherClinics.some((dc) =>
       dc.weeklySchedule.some((daySchedule) =>
         daySchedule.shifts.some((shift) => {
-          const existingStart = timeToMinutes(
-            shift.startTime,
-          );
-          const existingEnd = timeToMinutes(
-            shift.endTime,
-          );
+          const existingStart = timeToMinutes(shift.startTime);
+          const existingEnd = timeToMinutes(shift.endTime);
 
-          return (
-            startMin < existingEnd &&
-            endMin > existingStart
-          );
+          return startMin < existingEnd && endMin > existingStart;
         }),
       ),
     );
@@ -67,27 +58,17 @@ export const useWeeklySchedule = ({
     }
 
     const dayShifts =
-      schedule.find((item) => item.dayOfWeek === day)
-        ?.shifts ?? [];
+      schedule.find((item) => item.dayOfWeek === day)?.shifts ?? [];
 
     const hasOverlap = dayShifts.some((shift) => {
-      const existingStart = timeToMinutes(
-        shift.startTime,
-      );
-      const existingEnd = timeToMinutes(
-        shift.endTime,
-      );
+      const existingStart = timeToMinutes(shift.startTime);
+      const existingEnd = timeToMinutes(shift.endTime);
 
-      return (
-        startMin < existingEnd &&
-        endMin > existingStart
-      );
+      return startMin < existingEnd && endMin > existingStart;
     });
 
     if (hasOverlap) {
-      setErrorMsg(
-        "Shift overlaps with an existing shift on this day.",
-      );
+      setErrorMsg("Shift overlaps with an existing shift on this day.");
       return false;
     }
 
@@ -99,9 +80,7 @@ export const useWeeklySchedule = ({
     };
 
     const updatedShifts = [...dayShifts, newShift].sort(
-      (a, b) =>
-        timeToMinutes(a.startTime) -
-        timeToMinutes(b.startTime),
+      (a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
     );
 
     onChange({
@@ -109,17 +88,14 @@ export const useWeeklySchedule = ({
       shifts: updatedShifts,
     });
 
-    toast.success(
-      `Shift added — ${day.slice(0, 3)} ${start}-${end} (${mode})`,
-    );
+    toast.success(`Shift added — ${day.slice(0, 3)} ${start}-${end} (${mode})`);
 
     return true;
   };
 
   const deleteLastShift = (day: DayOfWeek) => {
     const dayShifts =
-      schedule.find((item) => item.dayOfWeek === day)
-        ?.shifts ?? [];
+      schedule.find((item) => item.dayOfWeek === day)?.shifts ?? [];
 
     if (dayShifts.length === 0) return;
 
@@ -131,9 +107,7 @@ export const useWeeklySchedule = ({
     });
 
     if (updatedShifts.length === 0) {
-      toast.success(
-        `${day.slice(0, 3)} cleared — now DAY OFF`,
-      );
+      toast.success(`${day.slice(0, 3)} cleared — now DAY OFF`);
     }
   };
 

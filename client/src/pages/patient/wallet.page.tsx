@@ -13,7 +13,7 @@ import {
   WithdrawModal,
 } from "@/components/shared/wallet";
 import WalletActivity from "@/components/shared/wallet/wallet-activity";
-import type { RouteRoleProps } from "@/types/auth";
+import type { RouteRoleProps } from "@/types/shared/auth.types";
 import useWallet from "@/hooks/use-wallet.hook";
 
 export const PatientWalletPage = ({
@@ -73,6 +73,9 @@ export const PatientWalletPage = ({
               walletHolder={walletHolder}
               maskedId="•••• 4829"
               trendPercent={stats.earningsTrendPercent}
+              isDark={false}
+              balance={wallet?.balance!}
+              unavailable
             />
           </div>
 

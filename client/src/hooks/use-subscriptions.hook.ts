@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-
 import type {
   SubscriptionPlan,
-  PlanStatus,
   SubscriptionStats,
-} from "@/types/subscription";
+} from "@/types/admin/subscription.types";
 import type { SubscriptionFormValues } from "@/schemas/admin/subscription.schema";
 import type { ColorPalette } from "@/types/admin/color-palette.types";
-import type { PaginatedData } from "@/types/common";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
 import {
@@ -18,6 +15,7 @@ import {
   getAllSubscriptionPlans,
   updateSubscriptionPlanStatus,
 } from "@/services/admin.service";
+import type { EntityStatus, PaginatedData } from "@/types/shared/common.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -40,16 +38,20 @@ const initialStats: SubscriptionStats = {
 };
 
 export const useSubscriptions = () => {
-  const [all, setAll] = useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
-  const [active, setActive] = useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
-  const [inactive, setInactive] = useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
-  const [serverStats, setServerStats] = useState<SubscriptionStats>(initialStats);
+  const [all, setAll] =
+    useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
+  const [active, setActive] =
+    useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
+  const [inactive, setInactive] =
+    useState<PaginatedData<SubscriptionPlan>>(emptyPaginated);
+  const [serverStats, setServerStats] =
+    useState<SubscriptionStats>(initialStats);
   const [palettes, setPalettes] = useState<ColorPalette[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"ALL" | PlanStatus>("ALL");
+  const [statusFilter, setStatusFilter] = useState<"ALL" | EntityStatus>("ALL");
 
   const [allPage, setAllPage] = useState(1);
   const [activePage, setActivePage] = useState(1);
@@ -61,7 +63,6 @@ export const useSubscriptions = () => {
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [statusPlan, setStatusPlan] = useState<SubscriptionPlan | null>(null);
 
-  // Debounce search so we don't hit the API on every keystroke
   useEffect(() => {
     const t = setTimeout(
       () => setDebouncedSearch(searchQuery.trim()),
@@ -115,7 +116,6 @@ export const useSubscriptions = () => {
         setPalettes(response.data);
       }
     } catch {
-      // Palettes are optional metadata for the multi-select; keep existing list on error
     }
   }, []);
 

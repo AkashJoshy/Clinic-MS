@@ -7,13 +7,8 @@ import {
   ShieldAlert,
   CheckCircle2,
 } from "lucide-react";
-import type { PatientBasicInfo } from "@/types/patient";
 import { getRegisteredPatientsWidgetTheme } from "@/helpers/admin/dashboard.helper";
-
-interface RegisteredPatientsWidgetProps {
-  patients: PatientBasicInfo[];
-  isDark: boolean;
-}
+import type { RegisteredPatientsWidgetProps } from "@/types/admin/dashboard.types";
 
 export const RegisteredPatientsWidget: React.FC<
   RegisteredPatientsWidgetProps

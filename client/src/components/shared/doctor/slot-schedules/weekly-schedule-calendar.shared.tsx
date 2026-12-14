@@ -1,14 +1,11 @@
 import { useMemo, useState } from "react";
-
 import { addDays, getMonday } from "@/helpers/session-slot.helper";
-import type {  SlotStatus } from "@/types/doctor-clinic";
-import type { ServiceMode } from "@/types/common";
-
 import WeeklyScheduleCalendarControls from "./weekly-schedule-calendar-controls";
 import WeeklyScheduleCalendarGrid from "./weekly-schedule-calendar-grid";
 import { getLocalDateString } from "@/helpers/doctor-calendar.helper";
-import type { WeeklyScheduleCalendarProps } from "@/types/doctor-dashboard";
+import type { WeeklyScheduleCalendarProps } from "@/types/doctor/doctor-dashboard.types";
 import { STATUS_ORDER } from "@/constants/doctor-dashboard.constant";
+import type { SlotStatus } from "@/types/doctor/schedule.types";
 
 const WeeklyScheduleCalendar = ({
   slots,
@@ -27,12 +24,10 @@ const WeeklyScheduleCalendar = ({
     "ALL",
   );
 
-  // Clinic color lookup
   const clinicColorMap = useMemo(() => {
     return new Map(clinics.map((clinic) => [clinic.id, clinic.color]));
   }, [clinics]);
 
-  // Filter slots by clinic and status
   const filteredSlots = useMemo(() => {
     return slots.filter((slot) => {
       const matchesClinic =
@@ -45,7 +40,6 @@ const WeeklyScheduleCalendar = ({
     });
   }, [slots, selectedClinic, selectedStatus]);
 
-  // Generate unique time rows
   const timeSlots = useMemo(() => {
     const uniqueSlots = new Set<string>();
 

@@ -7,13 +7,10 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { formatCurrency } from "@/helpers/wallet.helper";
-import type { WalletSummaryCardsProps } from "@/types/wallet";
+import type { WalletSummaryCardWithTheme } from "@/types/shared/wallet.types";
 
-interface Props extends WalletSummaryCardsProps {
-  isDark?: boolean;
-}
 
-export const WalletSummaryCards: React.FC<Props> = ({
+export const WalletSummaryCards: React.FC<WalletSummaryCardWithTheme> = ({
   stats,
   wallet,
   isDark = false,

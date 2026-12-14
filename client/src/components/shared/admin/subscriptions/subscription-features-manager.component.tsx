@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   Plus,
@@ -10,7 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import type { SubscriptionFeature } from "@/types/subscription";
+import type { SubscriptionFeature } from "@/types/admin/subscription.types";
 
 interface SubscriptionFeaturesManagerProps {
   features: SubscriptionFeature[];

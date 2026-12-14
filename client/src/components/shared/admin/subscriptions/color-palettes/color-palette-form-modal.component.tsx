@@ -9,6 +9,7 @@ import {
 } from "@/constants/color-palette.constant";
 import type {
   ColorPalette,
+  ColorPaletteFormModalProps,
   PaletteColors,
 } from "@/types/admin/color-palette.types";
 import ColorPalettePreview from "./color-palette-preview.component";
@@ -17,7 +18,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { colorPaletteSchema } from "@/schemas/admin/color-palette.schema";
 import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
 import { getColorPaletteFormModalTheme } from "@/helpers/admin/subscription.helper";
-import type { ColorPaletteFormModalProps } from "@/types/subscription";
 
 const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
   isOpen,

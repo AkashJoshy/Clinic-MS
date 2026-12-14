@@ -3,7 +3,7 @@ import { Building2, Clock3, Video } from "lucide-react";
 import type {
   AppointmentStatus,
   TodayAppointment,
-} from "@/types/doctor-dashboard";
+} from "@/types/doctor/doctor-dashboard.types";
 
 interface TodayScheduleProps {
   appointments: TodayAppointment[];

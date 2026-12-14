@@ -1,4 +1,3 @@
-import type { DoctorDetailsCardInfo } from "@/types/doctor";
 import { useNavigate } from "react-router-dom";
 import {
   Activity,
@@ -11,12 +10,7 @@ import {
   Phone,
   UserRound,
 } from "lucide-react";
-import { useAuthStore } from "@/store";
-
-interface AllDoctorCardProps {
-  doctorInfo: DoctorDetailsCardInfo;
-  isDark: boolean;
-}
+import type { AllDoctorCardProps } from "@/types/admin/doctor.types";
 
 export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
   const navigate = useNavigate();
@@ -57,7 +51,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
     <div
       className={`group overflow-hidden rounded-2xl border transition-all duration-200 hover:border-[#1dc465]/40 ${theme.card}`}
     >
-      {/* Doctor information */}
       <div className="p-5 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
@@ -109,7 +102,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
           </span>
         </div>
 
-        {/* Doctor approval status */}
         <div className="mt-4">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
@@ -131,7 +123,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
         </div>
       </div>
 
-      {/* Clinic details */}
       <div className="px-5">
         <div className={`border-t ${theme.divider}`} />
 
@@ -181,7 +172,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
                   </p>
                 </div>
 
-                {/* Location */}
                 <div className="flex items-start gap-3">
                   <div
                     className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconBackground}`}
@@ -206,7 +196,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
                   </div>
                 </div>
 
-                {/* Consultation type */}
                 <div className="flex items-start gap-3">
                   <div
                     className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconBackground}`}
@@ -222,12 +211,11 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
                     </p>
 
                     <p className={`mt-0.5 text-xs ${theme.text}`}>
-                      {doctorClinic.type ?? "Not specified"}
+                      {doctorClinic.mode ?? "Not specified"}
                     </p>
                   </div>
                 </div>
 
-                {/* Consultation fee */}
                 <div className="flex items-start gap-3">
                   <div
                     className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg ${theme.iconBackground}`}
@@ -264,7 +252,6 @@ export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
         </div>
       </div>
 
-      {/* Footer */}
       <div className={`border-t px-5 py-3.5 ${theme.footer} ${theme.divider}`}>
         <div className="flex items-center justify-end">
           <button

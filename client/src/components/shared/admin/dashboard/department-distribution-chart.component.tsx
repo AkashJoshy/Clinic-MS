@@ -173,7 +173,6 @@ export const DepartmentDistributionChart: React.FC<
                     </div>
                   </div>
 
-                  {/* Progress Bar */}
                   <div
                     className={`w-full h-1 sm:h-1.5 rounded-full overflow-hidden ${theme.progressTrack}`}
                   >

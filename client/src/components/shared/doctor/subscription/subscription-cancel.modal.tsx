@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, X, ShieldAlert, Calendar } from "lucide-react";
-import type {
-  CancellationReason,
-  SubscriptionCancelModalProps,
-} from "@/types/doctor-subscription";
 import { CANCELLATION_REASONS } from "@/constants/doctor-subscription.constant";
+import type { SubscriptionCancelModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { CancellationReason } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionCancelModal: React.FC<
   SubscriptionCancelModalProps
@@ -82,7 +80,6 @@ export const SubscriptionCancelModal: React.FC<
     [&::-webkit-scrollbar-thumb:hover]:bg-[#8b9ab0]
   `;
 
-  // No active subscription.
   if (!subscription) {
     return (
       <div

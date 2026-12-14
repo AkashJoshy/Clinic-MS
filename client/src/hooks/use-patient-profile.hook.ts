@@ -3,36 +3,10 @@ import type { PersonalDetailsForm } from "@/schemas/patient/patient.schema";
 import { personalDetailsSchema } from "@/schemas/patient/personal-details.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMedicalConditions } from "./use-medical-conditions.hook";
-import {
-  useForm,
-  type FieldErrors,
-  type UseFormHandleSubmit,
-  type UseFormRegister,
-  type UseFormReset,
-  type UseFormSetValue,
-  type UseFormWatch,
-} from "react-hook-form";
+import { useForm } from "react-hook-form";
+import type { UsePatientProfileReturn } from "@/types/patient/profile.types";
 
-export interface UsePatientProfileReturn {
-  handleSubmit: UseFormHandleSubmit<PersonalDetailsForm>;
-  register: UseFormRegister<PersonalDetailsForm>;
-  watch: UseFormWatch<PersonalDetailsForm>;
-  setValue: UseFormSetValue<PersonalDetailsForm>;
-  reset: UseFormReset<PersonalDetailsForm>;
-  errors: FieldErrors<PersonalDetailsForm>;
-  allergyInput: string;
-  setAllergyInput: React.Dispatch<React.SetStateAction<string>>;
-  chronicInput: string;
-  setChronicInput: React.Dispatch<React.SetStateAction<string>>;
-  allergies: string[];
-  chronicConditions: string[];
-  addAllergy: (e?: React.FormEvent) => void;
-  removeAllergy: (item: string) => void;
-  addChronic: (e?: React.FormEvent) => void;
-  removeChronic: (item: string) => void;
-}
-
-export const usePatientProfile = () => {
+export const usePatientProfile = (): UsePatientProfileReturn => {
   const {
     handleSubmit,
     register,
@@ -60,11 +34,11 @@ export const usePatientProfile = () => {
     chronicInput,
     setAllergyInput,
     setChronicInput,
-  } = useMedicalConditions<PersonalDetailsForm>(
+  } = useMedicalConditions<PersonalDetailsForm>({
     setValue,
-    watchedAllergies,
-    watchedChronicConditions,
-  );
+    allergies: watchedAllergies,
+    chronicConditions: watchedChronicConditions,
+  });
 
   return {
     handleSubmit,

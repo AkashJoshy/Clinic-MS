@@ -1,4 +1,4 @@
-import type { Role, useOtpdetails } from "@/types/auth";
+import type { Role, UseOtpdetails } from "@/types/shared/auth.types";
 import {
   useEffect,
   useRef,
@@ -12,7 +12,7 @@ function useOtp(
   otpEmail: string,
   role: Role,
   initialCooldown: number = 60,
-): useOtpdetails {
+): UseOtpdetails {
   const [otp, setOtp] = useState<string[]>(Array(length).fill(""));
   const [resendCooldown, setResendCooldown] = useState<number>(() => {
     const expiryTime = localStorage.getItem(

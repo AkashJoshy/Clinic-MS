@@ -9,9 +9,10 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Patient, PatientProfile } from "@/types/patient";
+import type { Patient } from "@/types/patient/patient.types";
 import AddProfileModal from "./add-profile-modal.shared";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
+import type { PatientProfile } from "@/types/patient/profile.types";
 
 export function Header() {
   const patients = useAuthStore((state) => state.patients);
@@ -49,9 +50,7 @@ export function Header() {
         <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10">
           <Activity size={18} className="text-white" />
         </div>
-        <h1 className="text-white font-semibold">
-          {websiteName}
-        </h1>
+        <h1 className="text-white font-semibold">{websiteName}</h1>
       </div>
 
       <div ref={ref} className="relative">

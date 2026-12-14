@@ -1,3 +1,4 @@
+import type { AppointmentSummaryCardProps } from "@/types/patient/booking.types";
 import {
   ShieldCheck,
   Video,
@@ -10,36 +11,6 @@ import {
   Info,
   XCircle,
 } from "lucide-react";
-
-import type {
-  BookingDoctor,
-  BookingDoctorClinic,
-  UpcomingBookingDate,
-} from "@/types/booking.types";
-
-import type { ReservedTokenData } from "@/types/patient";
-import type { ServiceMode } from "@/types/common";
-
-interface AppointmentSummaryCardProps {
-  doctor: BookingDoctor | null;
-  selectedClinic?: BookingDoctorClinic | null;
-  consultationMode: ServiceMode | null;
-  selectedDate: string | null;
-  visitReason: string;
-  upcomingDates: UpcomingBookingDate[];
-  consultationFee: number;
-  totalPayableFee: number;
-  reservedToken: ReservedTokenData | null;
-  isTokenExpired: boolean;
-  countdownSeconds: number;
-  isReservingToken: boolean;
-  isCreatingOrder: boolean;
-  isVerifyingPayment: boolean;
-  onReserveToken: () => void;
-  onProceedToPayment: () => void;
-  onCancelReservation: () => void;
-  primaryColor?: string;
-}
 
 export const AppointmentSummaryCard = ({
   doctor,
@@ -129,9 +100,7 @@ export const AppointmentSummaryCard = ({
         </div>
       )}
 
-      {/* Summary Parameters */}
       <div className="mt-4 space-y-3 rounded-2xl border border-gray-100 p-4 text-xs">
-        {/* Clinic */}
         <div className="flex items-center justify-between">
           <span className="text-gray-500">Clinic:</span>
 
@@ -150,7 +119,6 @@ export const AppointmentSummaryCard = ({
           </span>
         </div>
 
-        {/* Consultation Mode */}
         <div className="flex items-center justify-between">
           <span className="text-gray-500">Mode:</span>
 
@@ -171,7 +139,6 @@ export const AppointmentSummaryCard = ({
           </span>
         </div>
 
-        {/* Date */}
         <div className="flex items-center justify-between">
           <span className="text-gray-500">Date:</span>
 
@@ -182,7 +149,6 @@ export const AppointmentSummaryCard = ({
           </span>
         </div>
 
-        {/* Reason */}
         <div className="flex items-center justify-between">
           <span className="text-gray-500">Reason:</span>
 
@@ -192,7 +158,6 @@ export const AppointmentSummaryCard = ({
         </div>
       </div>
 
-      {/* Price Breakdown */}
       <div className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-xs">
         <div className="flex items-center justify-between text-gray-600">
           <span>
@@ -222,10 +187,8 @@ export const AppointmentSummaryCard = ({
         </div>
       </div>
 
-      {/* TOKEN RESERVATION & PAYMENT STATE */}
       <div className="mt-6">
         {reservedToken?.tokenNumber != null && !isTokenExpired ? (
-          /* Active Token Reservation */
           <div className="space-y-4">
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
               <div className="flex items-center justify-between">
@@ -242,7 +205,6 @@ export const AppointmentSummaryCard = ({
                 </span>
               </div>
 
-              {/* Token Number & Countdown */}
               <div className="mt-3 flex items-baseline justify-between">
                 <div className="text-2xl font-black tracking-tight text-emerald-950">
                   #{reservedToken?.tokenNumber ?? "—"}
@@ -260,7 +222,6 @@ export const AppointmentSummaryCard = ({
                 guarantee your token.
               </div>
 
-              {/* Countdown Progress */}
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200">
                 <div
                   className="h-full bg-emerald-600 transition-all duration-1000 ease-linear"
@@ -303,7 +264,6 @@ export const AppointmentSummaryCard = ({
               )}
             </button>
 
-            {/* Cancel Reservation */}
             <div className="flex items-center justify-between text-[11px] text-gray-400">
               <span>Secured via Razorpay</span>
 
@@ -318,7 +278,6 @@ export const AppointmentSummaryCard = ({
             </div>
           </div>
         ) : isTokenExpired ? (
-          /* Expired Reservation */
           <div className="space-y-3">
             <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4 text-xs text-red-800">
               <div className="flex items-center gap-2 font-bold text-red-900">
@@ -354,7 +313,6 @@ export const AppointmentSummaryCard = ({
             </button>
           </div>
         ) : (
-          /* Initial Reservation */
           <div className="space-y-3">
             <button
               type="button"

@@ -60,3 +60,5 @@ export const INITIAL_PALETTES: ColorPalette[] = [
     },
   },
 ];
+
+export const COLOR_THEMES= ["emerald", "blue", "purple", "amber"]

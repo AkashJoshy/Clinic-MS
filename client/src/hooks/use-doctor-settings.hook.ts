@@ -11,7 +11,7 @@ import type {
   DoctorSettingsKey,
   DoctorSettingsSection,
   DoctorSettingsValues,
-} from "../types/doctor-settings";
+} from "../types/doctor/doctor-settings.types";
 import {
   doctorSettingsSchema,
   type DoctorSettingsSchemaType,
@@ -136,7 +136,6 @@ export const useDoctorSettings = () => {
             "doctor",
           );
         }
-
       }
     },
   });

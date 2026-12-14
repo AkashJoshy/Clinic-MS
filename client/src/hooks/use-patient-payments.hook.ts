@@ -1,13 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchPatientPayments } from "@/services/patient.service";
-import type { BaseApiResponse } from "@/types/common";
 import type {
   GetPatientPaymentsQueryParams,
   PatientPaymentFilterStatus,
   PatientPaymentsResponse,
-} from "@/types/patient-payment.types";
-import type { FilterTabOption } from "@/components/shared/filter-tabs.shared";
+} from "@/types/patient/patient-payment.types";
+import type { BaseApiResponse, FilterTabOption } from "@/types/shared/common.types";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -81,23 +80,24 @@ export function usePatientPayments() {
     },
   };
 
-  const PAYMENT_STATUS_FILTERS: FilterTabOption<PatientPaymentFilterStatus>[] = [
-    {
-      label: "All",
-      value: "ALL",
-      count: summary.statusCounts.all,
-    },
-    {
-      label: "Paid",
-      value: "PAID",
-      count: summary.statusCounts.paid,
-    },
-    {
-      label: "Unpaid",
-      value: "UNPAID",
-      count: summary.statusCounts.unpaid,
-    },
-  ];
+  const PAYMENT_STATUS_FILTERS: FilterTabOption<PatientPaymentFilterStatus>[] =
+    [
+      {
+        label: "All",
+        value: "ALL",
+        count: summary.statusCounts.all,
+      },
+      {
+        label: "Paid",
+        value: "PAID",
+        count: summary.statusCounts.paid,
+      },
+      {
+        label: "Unpaid",
+        value: "UNPAID",
+        count: summary.statusCounts.unpaid,
+      },
+    ];
 
   const hasActiveFilters = statusFilter !== "ALL" || searchQuery.trim() !== "";
 

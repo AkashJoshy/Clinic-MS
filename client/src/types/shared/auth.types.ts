@@ -1,8 +1,8 @@
 import type { ClipboardEvent, KeyboardEvent, RefObject } from "react";
-import type { PatientProfile } from "./patient";
-import type { RegisterUser, User, UserWithTheme } from "./user";
-import type { Doctor, DoctorInfo } from "./doctor";
+import type { RegisterUser, User, UserWithTheme } from "./user.types";
+import type { Doctor, DoctorInfo } from "../doctor/doctor.types";
 import type { ROLE_VALUES } from "@/constants/role.constants";
+import type { PatientProfile } from "../patient/profile.types";
 
 export type AuthProvider = "LOCAL" | "GOOGLE";
 export type GoogleAuthMode = "signup" | "login";
@@ -60,14 +60,22 @@ export type ForgotPasswordDto = EmailDto & {
   role: Role;
 };
 
-export interface otpDetails {
+export interface OtpDetails {
   backRoute: string;
   title: string;
   description: string;
   isResend: boolean;
 }
 
-export interface useOtpdetails {
+export interface OtpFormProps {
+  otpDetails: OtpDetails;
+  otpEmail: string;
+  className?: string;
+  role: Role;
+  backRoute: string;
+}
+
+export interface UseOtpdetails {
   otp: string[];
   otpValue: string;
   handleChange: (index: number, value: string) => void;
@@ -89,14 +97,21 @@ export type ResetPasswordDto = OtpDto & {
 };
 
 export type ChangePasswordDto = {
-  userId: string
+  userId: string;
   newPassword: string;
   currentpassword: string;
 };
 
-export type loginFormProps = {
+export type LoginFormProps = {
   portal: "Admin" | "Clinic" | "Doctor";
   role: "ADMIN" | "CLINIC" | "DOCTOR" | "PATIENT";
   fn: (data: LoginDto) => Promise<any>;
   to: string;
 };
+
+
+
+export interface LogoutData {
+  logout: keyof Tokens;
+  path: string;
+}

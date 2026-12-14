@@ -1,11 +1,11 @@
 import type { SubscriptionFormValues } from "@/schemas/admin/subscription.schema";
-import type { ColorPalette } from "./admin/color-palette.types";
-import type { PaginatedData } from "./common";
+import type { ColorPalette } from "./color-palette.types";
 import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
+import type { EntityStatus, PaginatedData } from "../shared/common.types";
 
 export type BillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY" | "LIFETIME";
 
-export type PlanStatus = "ACTIVE" | "INACTIVE";
+export type SubscriptionTab = "PLANS" | "PALETTES";
 
 export interface SubscriptionFeature {
   id: string;
@@ -21,13 +21,13 @@ export interface SubscriptionPlan {
   price: number;
   currency: string;
   billingCycle: BillingCycle;
-  status: PlanStatus;
+  status: EntityStatus;
   isPopular?: boolean;
   badgeText?: string;
   features: SubscriptionFeature[];
   activeSubscribersCount: number;
   colorTheme?: "emerald" | "blue" | "purple" | "amber";
-  paletteIds?: string[];
+  paletteIds: string[];
   createdAt?: string;
   updatedAt?: string;
 }
@@ -48,7 +48,7 @@ export interface SubscriptionStats {
 
 export type UpdateSubscriptionStatusData = {
   id: string;
-  status: PlanStatus;
+  status: EntityStatus;
 };
 
 export interface SubscriptionManagementResponse {
@@ -84,8 +84,8 @@ export interface SubscriptionCardProps {
 export interface SubscriptionHeaderProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
-  statusFilter: "ALL" | PlanStatus;
-  onStatusFilterChange: (status: "ALL" | PlanStatus) => void;
+  statusFilter: "ALL" | EntityStatus;
+  onStatusFilterChange: (status: "ALL" | EntityStatus) => void;
   onOpenCreateModal: () => void;
   counts: {
     all: number;
@@ -113,19 +113,12 @@ export interface SubscriptionStatusModalProps {
   isDark: boolean;
 }
 
-export interface ColorPaletteCardProps {
-  palette: ColorPalette;
+export interface SubscriptionStatsProps {
+  stats: SubscriptionStats;
   isDark: boolean;
-  onEdit: (palette: ColorPalette) => void;
-  onDelete: (palette: ColorPalette) => void;
-  onMakeDefault: (paletteId: ColorPalette["id"]) => void;
-  isMakingDefault?: boolean;
 }
 
-export interface ColorPaletteFormModalProps {
-  isOpen: boolean;
+export interface SubscriptionFeatureItemProps {
+  feature: SubscriptionFeature;
   isDark: boolean;
-  initialData: ColorPalette | null;
-  onClose: () => void;
-  onSubmit: (data: ColorPaletteFormData) => void;
 }

@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import type { DoctorAppointmentListProps } from "@/types/doctor-appointment.types";
 import DoctorAppointmentCard from "./doctor-appointment-card.shared";
 import { DoctorAppointmentSkeletonList } from "./doctor-appointment-card-skeleton.shared";
 import DoctorAppointmentEmptyState from "./doctor-appointment-empty-state.shared";
+import type { DoctorAppointmentListProps } from "@/types/doctor/appointment.types";
 
 const DoctorAppointmentList = ({
   appointments,

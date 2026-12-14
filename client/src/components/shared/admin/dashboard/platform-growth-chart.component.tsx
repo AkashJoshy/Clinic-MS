@@ -1,31 +1,18 @@
 import React, { useState, useMemo } from "react";
 import { TrendingUp, Calendar } from "lucide-react";
-
-import type { DoctorDetailsCardInfo } from "@/types/doctor";
-import type { PatientBasicInfo } from "@/types/patient";
 import { getPlatformGrowthChartTheme } from "@/helpers/admin/dashboard.helper";
-
-interface PlatformGrowthChartProps {
-  doctors: DoctorDetailsCardInfo[];
-  patients: PatientBasicInfo[];
-  isDark: boolean;
-}
-
-type TimeRange = "7D" | "30D" | "6M" | "1Y";
-
-interface DataPoint {
-  label: string;
-  fullDate: string;
-  doctors: number;
-  patients: number;
-}
+import type {
+  PlatformGrowthChartProps,
+  ChartTimeRange,
+  DataPoint,
+} from "@/types/admin/dashboard.types";
 
 export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
   doctors,
   patients,
   isDark,
 }) => {
-  const [timeRange, setTimeRange] = useState<TimeRange>("30D");
+  const [timeRange, setTimeRange] = useState<ChartTimeRange>("30D");
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   const theme = getPlatformGrowthChartTheme(isDark);
@@ -80,7 +67,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
       });
     }
 
-    // 1Y
     const quarters = ["Q1", "Q2", "Q3", "Q4"];
 
     return quarters.map((q, idx) => {
@@ -204,11 +190,10 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
           </p>
         </div>
 
-        {/* Range Buttons */}
         <div
           className={`grid grid-cols-4 w-full sm:w-auto items-center p-1 rounded-xl border shrink-0 ${theme.rangeContainer}`}
         >
-          {(["7D", "30D", "6M", "1Y"] as TimeRange[]).map((range) => (
+          {(["7D", "30D", "6M", "1Y"] as ChartTimeRange[]).map((range) => (
             <button
               key={range}
               onClick={() => {
@@ -225,11 +210,9 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
         </div>
       </div>
 
-      {/* Metrics Row */}
       <div
         className={`grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-4 p-2.5 sm:p-3 rounded-xl border min-w-0 ${theme.metricsContainer}`}
       >
-        {/* Doctors */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <div className="size-2.5 sm:size-3 rounded-full bg-emerald-500 shrink-0" />
 
@@ -246,7 +229,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
           </div>
         </div>
 
-        {/* Patients */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <div className="size-2.5 sm:size-3 rounded-full bg-sky-500 shrink-0" />
 
@@ -263,7 +245,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
           </div>
         </div>
 
-        {/* Selected Date */}
         <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:gap-2.5 min-w-0">
           <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
             <Calendar size={14} className="text-primary" />
@@ -285,7 +266,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
         </div>
       </div>
 
-      {/* Interactive SVG Chart */}
       <div className="relative w-full min-w-0 overflow-hidden">
         <svg
           viewBox={`0 0 ${width} ${height}`}
@@ -303,7 +283,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
             </linearGradient>
           </defs>
 
-          {/* Grid Lines */}
           {[0.25, 0.5, 0.75, 1].map((ratio) => {
             const y = height - paddingY - ratio * (height - paddingY * 2);
 
@@ -320,11 +299,9 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
             );
           })}
 
-          {/* Areas */}
           <path d={patientArea} fill="url(#patientGrad)" />
           <path d={docArea} fill="url(#docGrad)" />
 
-          {/* Lines */}
           <path
             d={patientPath}
             fill="none"
@@ -341,7 +318,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
             strokeLinecap="round"
           />
 
-          {/* Hover Guideline */}
           {hoverIndex !== null && (
             <line
               x1={points[hoverIndex].x}
@@ -354,13 +330,11 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
             />
           )}
 
-          {/* Data Points */}
           {points.map((pt, idx) => {
             const isHovered = hoverIndex === idx;
 
             return (
               <g key={idx}>
-                {/* Doctor Point */}
                 <circle
                   cx={pt.x}
                   cy={pt.yDocs}
@@ -371,7 +345,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
                   className="transition-all duration-150"
                 />
 
-                {/* Patient Point */}
                 <circle
                   cx={pt.x}
                   cy={pt.yPts}
@@ -382,7 +355,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
                   className="transition-all duration-150"
                 />
 
-                {/* X Axis Label */}
                 <text
                   x={pt.x}
                   y={height - 8}
@@ -397,7 +369,6 @@ export const PlatformGrowthChart: React.FC<PlatformGrowthChartProps> = ({
             );
           })}
 
-          {/* Invisible Hover Zones */}
           {points.map((pt, idx) => {
             const stepW =
               points.length > 1

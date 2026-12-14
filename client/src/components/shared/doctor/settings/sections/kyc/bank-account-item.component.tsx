@@ -26,7 +26,7 @@ import {
   ghostButton,
 } from "@/constants/admin-settings.constant";
 
-import type { KycStatus } from "@/types/doctor-settings";
+import type { KycStatus } from "@/types/doctor/doctor-settings.types";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { updateBankDetails } from "@/services/doctor.service";
@@ -150,23 +150,23 @@ export const BankAccountItem: React.FC<BankAccountItemProps> = ({
     mutate(payload);
   };
 
-const handleCancel = () => {
-  reset({
-    section: "KYC_BANK",
-    accountHolderName: bankDetails.accountHolderName,
-    accountNumber: bankDetails.accountNumber || "",
-    confirmAccountNumber: bankDetails.accountNumber || "",
-    bankName: bankDetails.bankName,
-    accountType: bankDetails.accountType,
-    ifscCode: bankDetails.ifscCode,
-  });
+  const handleCancel = () => {
+    reset({
+      section: "KYC_BANK",
+      accountHolderName: bankDetails.accountHolderName,
+      accountNumber: bankDetails.accountNumber || "",
+      confirmAccountNumber: bankDetails.accountNumber || "",
+      bankName: bankDetails.bankName,
+      accountType: bankDetails.accountType,
+      ifscCode: bankDetails.ifscCode,
+    });
 
-  setIsEditing(false);
+    setIsEditing(false);
 
-  toast("Bank changes discarded", {
-    icon: "↩️",
-  });
-};
+    toast("Bank changes discarded", {
+      icon: "↩️",
+    });
+  };
 
   // Status badge.
   const getStatusBadge = () => {

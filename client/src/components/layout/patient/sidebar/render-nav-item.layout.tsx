@@ -1,5 +1,4 @@
 
-import type { NavItem } from "@/types/sideNav";
 import React, { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -8,13 +7,10 @@ import LogoutAlert from "../../logout-alert.layout";
 import { useAuthStore } from "@/store";
 import { logoutUser } from "@/services/auth.service";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
+import type { RenderNavItemProps } from "@/types/shared/navigation.types";
 
-interface Props {
-  item: NavItem;
-  collapsed: boolean;
-}
 
-const PatientRenderNavItem: React.FC<Props> = ({ item, collapsed }) => {
+const PatientRenderNavItem: React.FC<RenderNavItemProps> = ({ item, collapsed }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isActive = location.pathname === item.path;

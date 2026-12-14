@@ -1,7 +1,7 @@
 import type {
   AppointmentPaymentStatus,
   AppointmentStatus,
-} from "@/types/patient";
+} from "@/types/patient/patient.types";
 
 export const STATUS_BADGE_MAP: Record<
   AppointmentStatus,

@@ -2,7 +2,7 @@ import React from "react";
 import { Field, SettingRow, Note } from "./settings-ui.component";
 import { SubscriptionSettings } from "./subscription-settings.component";
 import { inputClass, num } from "../../../../constants/admin-settings.constant";
-import type { BusinessSettingsSectionProps } from "@/types/admin-settings";
+import type { BusinessSettingsSectionProps } from "@/types/admin/admin-settings.types";
 import { getBusinessSettingsSectionTheme } from "@/helpers/admin/settings.helper";
 
 export const BusinessSettingsSection: React.FC<

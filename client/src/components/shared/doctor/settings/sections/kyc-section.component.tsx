@@ -1,7 +1,7 @@
 import React from "react";
 import { useFormContext } from "react-hook-form";
 import { ShieldCheck, Info, Sparkles } from "lucide-react";
-import type { DoctorSettingsValues } from "@/types/doctor-settings";
+import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
 import { PanCardItem } from "./kyc/pan-card-item.component";
 import { BankAccountItem } from "./kyc/bank-account-item.component";
 import { AadhaarItem } from "./kyc/aadhaar-item.component";

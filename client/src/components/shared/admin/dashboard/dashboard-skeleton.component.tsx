@@ -1,10 +1,7 @@
+import type { SkeletonCardProps } from "@/types/shared/common.types";
 import React from "react";
 
-interface DashboardSkeletonProps {
-  isDark: boolean;
-}
-
-export const DashboardSkeleton: React.FC<DashboardSkeletonProps> = ({ isDark }) => {
+export const DashboardSkeleton: React.FC<SkeletonCardProps> = ({ isDark }) => {
   const cardClass = isDark
     ? "bg-[#0d1a27] border-white/8"
     : "bg-white border-gray-200";
@@ -13,7 +10,6 @@ export const DashboardSkeleton: React.FC<DashboardSkeletonProps> = ({ isDark }) 
 
   return (
     <div className="space-y-6 animate-pulse">
-      {/* Stat cards skeleton */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((i) => (
           <div key={i} className={`p-5 rounded-2xl border ${cardClass}`}>
@@ -28,7 +24,6 @@ export const DashboardSkeleton: React.FC<DashboardSkeletonProps> = ({ isDark }) 
         ))}
       </div>
 
-      {/* Charts skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className={`lg:col-span-7 p-6 rounded-2xl border ${cardClass}`}>
           <div className="flex justify-between items-center mb-6">
@@ -56,7 +51,6 @@ export const DashboardSkeleton: React.FC<DashboardSkeletonProps> = ({ isDark }) 
         </div>
       </div>
 
-      {/* Widgets skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className={`p-6 rounded-2xl border ${cardClass} space-y-4`}>
           <div className={`w-44 h-5 rounded ${shimmer}`} />

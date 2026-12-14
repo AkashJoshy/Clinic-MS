@@ -1,15 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { getDocumentVerificationModalTheme } from "@/helpers/admin/doctors.helper";
+import type { DocumentVerificationModalProps } from "@/types/admin/admin.types";
 import { CheckCircle, X, XCircle } from "lucide-react";
-
-export interface DocumentVerificationModalProps {
-  documentName: string;
-  action: "VERIFY" | "REJECT";
-  service: () => void;
-  onClose: () => void;
-  isLoading?: boolean;
-  isDark: boolean;
-}
 
 const DocumentVerificationModal = ({
   documentName,

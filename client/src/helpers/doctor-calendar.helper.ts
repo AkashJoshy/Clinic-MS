@@ -1,7 +1,8 @@
-import type { CalendarSlot } from "@/components/shared/doctor/slot-schedules/weekly-schedule-calendar.shared";
-import type { Clinic } from "@/types/clinic";
-import type { CalendarClinicDetails } from "@/types/doctor-clinic";
-import type { GetDoctorCalendarData } from "@/types/doctor-dashboard";
+import type {
+  CalendarClinicDetails,
+  CalendarSlot,
+  GetDoctorCalendarData,
+} from "@/types/doctor/doctor-dashboard.types";
 
 export const mapCalendarSlots = (
   data: GetDoctorCalendarData | null,
@@ -18,11 +19,10 @@ export const mapCalendarSlots = (
       startTime: slot.startTime,
       endTime: slot.endTime,
       status: slot.status,
-      mode: slot.doctorClinicDetails.type,
+      mode: slot.doctorClinicDetails.mode,
     })),
   );
 };
-
 
 export const mapCalendarClinics = (
   data: GetDoctorCalendarData | null,

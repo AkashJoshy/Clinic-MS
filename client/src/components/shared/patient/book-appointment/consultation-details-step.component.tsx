@@ -1,12 +1,7 @@
-import { COMMON_VISIT_REASONS } from "@/types/booking.types";
-
-interface ConsultationDetailsStepProps {
-  visitReason: string;
-  patientNotes: string;
-  onSelectReason: (reason: string) => void;
-  onChangeNotes: (notes: string) => void;
-  primaryColor?: string;
-}
+import {
+  COMMON_VISIT_REASONS,
+  type ConsultationDetailsStepProps,
+} from "@/types/patient/booking.types";
 
 export const ConsultationDetailsStep = ({
   visitReason,
@@ -16,7 +11,10 @@ export const ConsultationDetailsStep = ({
   primaryColor,
 }: ConsultationDetailsStepProps) => {
   return (
-    <div id="appointment-consulation-details" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div
+      id="appointment-consulation-details"
+      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+    >
       <div className="mb-4 flex items-center gap-2.5">
         <span
           className="flex size-7 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
@@ -49,9 +47,14 @@ export const ConsultationDetailsStep = ({
                     : "border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100"
                 }`}
                 style={{
-                  color: visitReason === reason ? primaryColor || undefined : undefined,
+                  color:
+                    visitReason === reason
+                      ? primaryColor || undefined
+                      : undefined,
                   borderColor:
-                    visitReason === reason ? primaryColor || undefined : undefined,
+                    visitReason === reason
+                      ? primaryColor || undefined
+                      : undefined,
                 }}
               >
                 {reason}

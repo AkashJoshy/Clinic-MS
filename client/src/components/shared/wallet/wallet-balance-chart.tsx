@@ -1,15 +1,12 @@
-
 import React, { useState } from "react";
 import { TrendingUp, Calendar, Info } from "lucide-react";
-
 import { formatCurrency } from "@/helpers/wallet.helper";
 import { CHART_DATA_BY_RANGE } from "./mock-data";
-
-import type { ChartPoint, TimeRange } from "@/types/wallet";
-
-interface WalletBalanceChartProps {
-  isDark?: boolean;
-}
+import type {
+  ChartPoint,
+  TimeRange,
+  WalletBalanceChartProps,
+} from "@/types/shared/wallet.types";
 
 export const WalletBalanceChart: React.FC<WalletBalanceChartProps> = ({
   isDark = false,
@@ -210,12 +207,7 @@ export const WalletBalanceChart: React.FC<WalletBalanceChartProps> = ({
       <div
         className="
           relative mt-4 w-full min-w-0
-          flex-1
-          aspect-[640/220]
-          min-h-[180px]
-          sm:min-h-[210px]
-          lg:min-h-[220px]
-        "
+          flex-1 aspect-640/220 min-h-45 sm:min-h-52.5 lg:min-h-55"
       >
         {hoveredPoint && activePoint && (
           <div

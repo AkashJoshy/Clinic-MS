@@ -3,7 +3,7 @@ import { Settings, ChevronRight, Menu } from "lucide-react";
 import { FormProvider } from "react-hook-form";
 import { useSettings } from "../../hooks/use-settings.hook";
 import { sectionId } from "../../constants/admin-settings.constant";
-import type { NavItem } from "../../types/admin-settings";
+import type { NavItem } from "../../types/admin/admin-settings.types";
 import {
   SettingsCard,
   SettingsNavigation,

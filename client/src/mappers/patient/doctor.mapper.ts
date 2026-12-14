@@ -1,6 +1,10 @@
-import type { BookingDoctor, BookingDoctorClinic, DoctorClinicAvailabilityItem, UpcomingBookingDate } from "@/types/booking.types";
-import type { DoctorBasicBookingInfoResponse } from "@/types/patient";
-
+import type {
+  BookingDoctor,
+  BookingDoctorClinic,
+  DoctorClinicAvailabilityItem,
+  UpcomingBookingDate,
+} from "@/types/patient/booking.types";
+import type { DoctorBasicBookingInfoResponse } from "@/types/patient/doctor.types";
 
 export const mapApiDoctorToBookingDoctor = (
   item: DoctorBasicBookingInfoResponse,
@@ -53,8 +57,7 @@ export const mapApiDoctorToBookingDoctor = (
     location: item.address?.city
       ? [item.address.city, item.address.state].filter(Boolean).join(", ")
       : "Location unavailable",
-    image:
-      item.profilePictureUrl,
+    image: item.profilePictureUrl,
     about:
       item.bio ||
       `Medical practitioner specializing in ${departmentName || "general medicine"}.`,
@@ -65,7 +68,6 @@ export const mapApiDoctorToBookingDoctor = (
     clinics,
   };
 };
-
 
 export const mapAvailabilityToUpcomingDates = (
   availability: DoctorClinicAvailabilityItem[],

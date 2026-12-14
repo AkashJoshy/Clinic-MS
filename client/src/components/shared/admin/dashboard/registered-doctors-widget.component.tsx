@@ -9,14 +9,8 @@ import {
   ExternalLink,
   ShieldCheck,
 } from "lucide-react";
-import type { DoctorDetailsCardInfo } from "@/types/doctor";
 import { getRegisteredDoctorsWidgetTheme } from "@/helpers/admin/dashboard.helper";
-
-interface RegisteredDoctorsWidgetProps {
-  doctors: DoctorDetailsCardInfo[];
-  isDark: boolean;
-}
-
+import type { RegisteredDoctorsWidgetProps } from "@/types/admin/dashboard.types";
 
 export const RegisteredDoctorsWidget: React.FC<
   RegisteredDoctorsWidgetProps
@@ -35,7 +29,6 @@ export const RegisteredDoctorsWidget: React.FC<
     <div
       className={`p-5 lg:p-6 rounded-2xl border transition-all ${theme.container}`}
     >
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
           <div className="flex items-center gap-2">
@@ -56,7 +49,6 @@ export const RegisteredDoctorsWidget: React.FC<
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Quick Filter */}
           <div
             className={`flex items-center p-0.5 rounded-xl border text-xs ${theme.filterContainer}`}
           >
@@ -65,9 +57,7 @@ export const RegisteredDoctorsWidget: React.FC<
                 key={tab}
                 onClick={() => setFilter(tab)}
                 className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                  filter === tab
-                    ? theme.filterActive
-                    : theme.filterInactive
+                  filter === tab ? theme.filterActive : theme.filterInactive
                 }`}
               >
                 {tab === "ALL"
@@ -85,7 +75,6 @@ export const RegisteredDoctorsWidget: React.FC<
         </div>
       </div>
 
-      {/* Doctor List */}
       {filteredDoctors.length === 0 ? (
         <div className="text-center py-10">
           <Stethoscope
@@ -155,7 +144,6 @@ export const RegisteredDoctorsWidget: React.FC<
                   </div>
                 </div>
 
-                {/* Status and Action */}
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <span
                     className={`text-xs px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 ${

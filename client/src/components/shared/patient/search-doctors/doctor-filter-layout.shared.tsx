@@ -1,4 +1,3 @@
-// DoctorFilterLayout.tsx
 import { SlidersHorizontal } from "lucide-react";
 import {
   Sheet,
@@ -10,15 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import DoctorFilters from "./doctor-filters.shared";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { FilterState } from "@/hooks/use-doctor-search.hook";
-
-interface DoctorFilterLayoutProps {
-  filters: FilterState;
-  hasActiveFilters: boolean;
-  onFilterChange: (f: Partial<FilterState>) => void;
-  onClearFilters: () => void;
-  children: React.ReactNode;
-}
+import type { DoctorFilterLayoutProps } from "@/types/patient/search-doctor.types";
 
 const DoctorFilterLayout = ({
   filters,

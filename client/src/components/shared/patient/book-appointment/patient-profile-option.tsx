@@ -1,15 +1,6 @@
-
 import { Check, UserRound } from "lucide-react";
 import { calculateAge } from "@/helpers/patient/profile.helper";
-import type { PatientProfile } from "@/types/patient";
-
-interface PatientProfileOptionProps {
-  profile: PatientProfile;
-  isSelected: boolean;
-  isActiveProfile: boolean;
-  primaryColor?: string;
-  onSelect: (patientId: string) => void;
-}
+import type { PatientProfileOptionProps } from "@/types/patient/patient.types";
 
 export const PatientProfileOption = ({
   profile,
@@ -48,12 +39,12 @@ export const PatientProfileOption = ({
         ) : (
           <div
             className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ${
-              isSelected
-                ? "bg-primary text-white"
-                : "bg-gray-100 text-gray-600"
+              isSelected ? "bg-primary text-white" : "bg-gray-100 text-gray-600"
             }`}
             style={{
-              backgroundColor: isSelected ? primaryColor || undefined : undefined,
+              backgroundColor: isSelected
+                ? primaryColor || undefined
+                : undefined,
             }}
           >
             <UserRound size={16} />
@@ -79,9 +70,7 @@ export const PatientProfileOption = ({
 
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500">
             {patient.gender && (
-              <span className="capitalize">
-                {patient.gender.toLowerCase()}
-              </span>
+              <span className="capitalize">{patient.gender.toLowerCase()}</span>
             )}
 
             {age !== null && (

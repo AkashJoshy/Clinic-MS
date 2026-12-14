@@ -1,4 +1,7 @@
-import type { DoctorManagementTab, PatientDetailsTab } from "@/types/admin";
+import type {
+  DoctorManagementTab,
+  PatientDetailsTab,
+} from "@/types/admin/admin.types";
 import type { DoctorFilterState } from "@/types/admin/doctor.types";
 
 export const PATIENT_TABS = [
@@ -43,7 +46,7 @@ export const DOCUMENT_REJECTION_REASONS = [
   "WRONG_DOCUMENT",
   "MISSING_INFORMATION",
   "OTHER",
-] as const
+] as const;
 
 export const defaultDoctorFilters: DoctorFilterState = {
   gender: "ALL",

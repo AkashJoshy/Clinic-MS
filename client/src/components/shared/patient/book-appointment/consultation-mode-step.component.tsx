@@ -1,4 +1,4 @@
-
+import type { ConsultationModeStepProps } from "@/types/patient/booking.types";
 import {
   Video,
   Building2,
@@ -6,21 +6,6 @@ import {
   MapPin,
   AlertCircle,
 } from "lucide-react";
-
-import type {
-  BookingDoctorClinic,
-  BookingDoctorClinicOptions,
-} from "@/types/booking.types";
-import type { ServiceMode } from "@/types/common";
-
-interface ConsultationModeStepProps {
-  doctorName: string;
-  doctorClinic: BookingDoctorClinicOptions[];
-  selectedClinic?: BookingDoctorClinic | null;
-  mode: ServiceMode | null;
-  onSelectMode: (mode: ServiceMode) => void;
-  primaryColor?: string;
-}
 
 export const ConsultationModeStep = ({
   doctorName,
@@ -31,13 +16,11 @@ export const ConsultationModeStep = ({
   primaryColor,
 }: ConsultationModeStepProps) => {
   const hasOnlineClinic = doctorClinic.some(
-    (clinic) =>
-      clinic.mode === "ONLINE" || clinic.mode === "BOTH",
+    (clinic) => clinic.mode === "ONLINE" || clinic.mode === "BOTH",
   );
 
   const hasOfflineClinic = doctorClinic.some(
-    (clinic) =>
-      clinic.mode === "OFFLINE" || clinic.mode === "BOTH",
+    (clinic) => clinic.mode === "OFFLINE" || clinic.mode === "BOTH",
   );
 
   const isOnlineDisabled = selectedClinic
@@ -55,15 +38,16 @@ export const ConsultationModeStep = ({
   const clinicAddress = selectedClinic?.address;
 
   return (
-    <div id="all-available-clinic-options" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div
+      id="all-available-clinic-options"
+      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+    >
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <span
             className="flex size-7 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
             style={{
-              backgroundColor: primaryColor
-                ? `${primaryColor}1A`
-                : undefined,
+              backgroundColor: primaryColor ? `${primaryColor}1A` : undefined,
               color: primaryColor || undefined,
             }}
           >
@@ -83,7 +67,6 @@ export const ConsultationModeStep = ({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {/* ONLINE Option */}
         <div
           role="button"
           tabIndex={isOnlineDisabled ? -1 : 0}
@@ -93,10 +76,7 @@ export const ConsultationModeStep = ({
             if (!isOnlineDisabled) onSelectMode("ONLINE");
           }}
           onKeyDown={(e) => {
-            if (
-              !isOnlineDisabled &&
-              (e.key === "Enter" || e.key === " ")
-            ) {
+            if (!isOnlineDisabled && (e.key === "Enter" || e.key === " ")) {
               e.preventDefault();
               onSelectMode("ONLINE");
             }
@@ -149,9 +129,7 @@ export const ConsultationModeStep = ({
             {isOnlineDisabled ? (
               <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700">
                 <AlertCircle size={13} className="shrink-0" />
-                <span>
-                  Not offered at selected clinic location
-                </span>
+                <span>Not offered at selected clinic location</span>
               </div>
             ) : (
               <>
@@ -169,7 +147,6 @@ export const ConsultationModeStep = ({
           </div>
         </div>
 
-        {/* OFFLINE Option */}
         <div
           role="button"
           tabIndex={isOfflineDisabled ? -1 : 0}
@@ -179,10 +156,7 @@ export const ConsultationModeStep = ({
             if (!isOfflineDisabled) onSelectMode("OFFLINE");
           }}
           onKeyDown={(e) => {
-            if (
-              !isOfflineDisabled &&
-              (e.key === "Enter" || e.key === " ")
-            ) {
+            if (!isOfflineDisabled && (e.key === "Enter" || e.key === " ")) {
               e.preventDefault();
               onSelectMode("OFFLINE");
             }
@@ -235,9 +209,7 @@ export const ConsultationModeStep = ({
             {isOfflineDisabled ? (
               <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700">
                 <AlertCircle size={13} className="shrink-0" />
-                <span>
-                  Not offered at selected clinic location
-                </span>
+                <span>Not offered at selected clinic location</span>
               </div>
             ) : (
               <>
@@ -249,9 +221,7 @@ export const ConsultationModeStep = ({
 
                 <div className="mt-2.5 flex items-center gap-2 text-[11px] text-gray-400">
                   <MapPin size={12} className="text-teal-600" />
-                  <span>
-                    Physical examination & priority clinic entry
-                  </span>
+                  <span>Physical examination & priority clinic entry</span>
                 </div>
               </>
             )}

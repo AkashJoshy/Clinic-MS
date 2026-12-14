@@ -1,7 +1,7 @@
 import React from "react";
 import { Wallet } from "lucide-react";
 import { formatINR } from "@/helpers/wallet.helper";
-import type { WalletBalanceCardProps } from "@/types/doctor-subscription";
+import type { WalletBalanceCardProps } from "@/types/doctor/doctor-subscription.types";
 
 const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
   balance,

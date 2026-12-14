@@ -30,6 +30,7 @@ const DepartmentPage: React.FC = () => {
     handleDelete,
     closeDeleteBox,
     onUpdate,
+    
     page,
     setPage,
     totalDepartments,

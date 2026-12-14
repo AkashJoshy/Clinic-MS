@@ -1,7 +1,7 @@
 import type {
   AppointmentPaymentStatus,
   AppointmentStatus,
-} from "@/types/patient-appointment.types";
+} from "@/types/patient/patient-appointment.types";
 
 export const DOCTOR_APPOINTMENT_STATUS_STYLES: Record<
   AppointmentStatus,

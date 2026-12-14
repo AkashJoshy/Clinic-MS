@@ -13,10 +13,9 @@ import { Pagination } from "@/components/layout/pagination.layout";
 import { RejectModal } from "@/components/layout/reject-modal.layout";
 import AdminPageHeader from "@/components/shared/page-header.shared";
 import { useAuthStore } from "@/store";
-
-import type { DoctorRejectDto } from "@/types/doctor";
 import { useDoctorManagement } from "@/hooks/use-doctor-management.hook";
 import { getDoctorManagementTheme } from "@/helpers/admin/doctors.helper";
+import type { DoctorManagementTab, DoctorRejectDto } from "@/types/admin/doctor.types";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -150,7 +149,7 @@ export default function DoctorManagementPage() {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => setActiveTab(tab.key as DoctorManagementTab)}
                 className={`${theme.tabBase} ${
                   isActive ? theme.tabActive : theme.tabInactive
                 }`}
@@ -328,7 +327,6 @@ export default function DoctorManagementPage() {
         </>
       )}
 
-      {/* Reject Modal */}
       {rejectTarget && (
         <RejectModal<DoctorRejectDto>
           id={rejectTarget.doctor.id!}
@@ -340,12 +338,12 @@ export default function DoctorManagementPage() {
         />
       )}
 
-      {/* Document Preview */}
       <DocumentPreviewModal
         onClose={() => setPreviewImage(null)}
         previewImage={previewImage}
         isDark={isDark}
       />
+      
     </div>
   );
 }

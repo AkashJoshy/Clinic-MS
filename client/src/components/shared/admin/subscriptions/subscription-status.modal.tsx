@@ -9,7 +9,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import type { SubscriptionStatusModalProps } from "@/types/subscription";
+import type { SubscriptionStatusModalProps } from "@/types/admin/subscription.types";
 import { getSubscriptionStatusModalTheme } from "@/helpers/admin/subscription.helper";
 
 export const SubscriptionStatusModal: React.FC<
@@ -48,7 +48,6 @@ export const SubscriptionStatusModal: React.FC<
         className={`w-full max-w-md overflow-hidden rounded-2xl
           border shadow-2xl animate-in zoom-in-95 duration-200 ${theme.modal}`}
       >
-        {/* Header */}
         <div
           className={`flex items-start justify-between border-b p-5 ${theme.headerBorder}`}
         >
@@ -96,7 +95,6 @@ export const SubscriptionStatusModal: React.FC<
           </button>
         </div>
 
-        {/* Plan Summary */}
         <div className="space-y-5 p-5">
           <div className={`rounded-xl border p-4 ${theme.summary}`}>
             <div className="mb-4 flex items-start justify-between gap-3">
@@ -170,7 +168,6 @@ export const SubscriptionStatusModal: React.FC<
             </div>
           </div>
 
-          {/* Status Change Explanation */}
           <div
             className={`rounded-xl border p-3.5 ${
               isActive
@@ -208,7 +205,6 @@ export const SubscriptionStatusModal: React.FC<
             </div>
           </div>
 
-          {/* Confirmation Text */}
           <p
             id="subscription-status-description"
             className={`text-xs leading-relaxed ${theme.confirmationText}`}
@@ -233,7 +229,6 @@ export const SubscriptionStatusModal: React.FC<
           </p>
         </div>
 
-        {/* Actions */}
         <div
           className={`flex flex-col-reverse gap-2 border-t p-5
             sm:flex-row sm:justify-end ${theme.footer}`}

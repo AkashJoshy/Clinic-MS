@@ -7,8 +7,8 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import type { ThemeProps } from "@/types/common";
 import { getQuickActionsTheme } from "@/helpers/admin/dashboard.helper";
+import type { ThemeProps } from "@/types/shared/common.types";
 
 export const QuickActions: React.FC<ThemeProps> = ({ isDark }) => {
   const theme = getQuickActionsTheme(isDark);

@@ -1,10 +1,6 @@
-import type {
-  DoctorSubscription,
-  SubscriptionHistory,
-  AvailablePlanOption,
-  CancellationReason,
-} from "@/types/doctor-subscription";
-import type { BillingCycle } from "@/types/subscription";
+
+import type { BillingCycle } from "@/types/admin/subscription.types";
+import type { AvailablePlanOption, CancellationReason, DoctorSubscription, SubscriptionHistory } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const INITIAL_DOCTOR_SUBSCRIPTION: DoctorSubscription = {
   id: "sub_doc_9812401",
@@ -143,7 +139,7 @@ export const AVAILABLE_PLANS: AvailablePlanOption[] = [
 export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   {
     id: "inv_10928",
-    invoiceNumber: "INV-2026-0912",
+    // invoiceNumber: "INV-2026-0912",
     planName: "Professional Practice - Monthly",
     billingCycle: "MONTHLY",
     amount: 4999,
@@ -163,7 +159,7 @@ export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   },
   {
     id: "inv_10842",
-    invoiceNumber: "INV-2026-0842",
+    // invoiceNumber: "INV-2026-0842",
     planName: "Professional Practice - Monthly",
     billingCycle: "MONTHLY",
     amount: 4999,
@@ -183,7 +179,7 @@ export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   },
   {
     id: "inv_10761",
-    invoiceNumber: "INV-2026-0761",
+    // invoiceNumber: "INV-2026-0761",
     planName: "Professional Practice - Monthly",
     billingCycle: "MONTHLY",
     amount: 4999,
@@ -203,7 +199,7 @@ export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   },
   {
     id: "inv_10620",
-    invoiceNumber: "INV-2026-0620",
+    // invoiceNumber: "INV-2026-0620",
     planName: "Professional Practice - Monthly",
     billingCycle: "MONTHLY",
     amount: 4999,
@@ -223,7 +219,7 @@ export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   },
   {
     id: "inv_10511",
-    invoiceNumber: "INV-2026-0511",
+    // invoiceNumber: "INV-2026-0511",
     planName: "Starter Clinic - Monthly",
     billingCycle: "MONTHLY",
     amount: 1999,
@@ -243,7 +239,7 @@ export const SUBSCRIPTION_HISTORY: SubscriptionHistory[] = [
   },
   {
     id: "inv_10419",
-    invoiceNumber: "INV-2026-0419",
+    // invoiceNumber: "INV-2026-0419",
     planName: "Starter Clinic - Trial to Paid Upgrade",
     billingCycle: "MONTHLY",
     amount: 1999,
@@ -303,7 +299,12 @@ export const BILLING_SUFFIXES: Record<BillingCycle, string> = {
   LIFETIME: "one-time payment",
 };
 
-export const BILLING_CYCLES = ["MONTHLY", "QUARTERLY", "YEARLY", "LIFETIME"] as const;
+export const BILLING_CYCLES = [
+  "MONTHLY",
+  "QUARTERLY",
+  "YEARLY",
+  "LIFETIME",
+] as const;
 
 export const CANCELLATION_REASONS: {
   value: CancellationReason;

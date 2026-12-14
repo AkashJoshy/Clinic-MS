@@ -1,6 +1,5 @@
-import type { SlotStatus } from "@/types/doctor-clinic";
-import type { AppointmentStatus, CalendarClinicDetails } from "@/types/doctor-dashboard";
-
+import type { AppointmentStatus } from "@/types/doctor/appointment.types";
+import type { SlotStatus } from "@/types/doctor/schedule.types";
 
 export const CALENDAR_STATUS_STYLES: Record<SlotStatus, string> = {
   AVAILABLE:
@@ -28,43 +27,37 @@ export const CALENDAR_STATUS_PARTS: Record<
 > = {
   AVAILABLE: {
     card: CALENDAR_STATUS_STYLES.AVAILABLE,
-    badge:
-      "bg-[#38A8FF]/10 text-[#B9E2FF] ring-1 ring-inset ring-[#38A8FF]/30",
+    badge: "bg-[#38A8FF]/10 text-[#B9E2FF] ring-1 ring-inset ring-[#38A8FF]/30",
     dot: "bg-[#38A8FF] shadow-[0_0_8px_1px] shadow-[#38A8FF]/50",
   },
 
   REPLACEABLE: {
     card: CALENDAR_STATUS_STYLES.REPLACEABLE,
-    badge:
-      "bg-[#C084FC]/10 text-[#E6C8FF] ring-1 ring-inset ring-[#C084FC]/30",
+    badge: "bg-[#C084FC]/10 text-[#E6C8FF] ring-1 ring-inset ring-[#C084FC]/30",
     dot: "bg-[#C084FC] shadow-[0_0_8px_1px] shadow-[#C084FC]/50",
   },
 
   BOOKED: {
     card: CALENDAR_STATUS_STYLES.BOOKED,
-    badge:
-      "bg-[#F59E0B]/10 text-[#FFE0A3] ring-1 ring-inset ring-[#F59E0B]/30",
+    badge: "bg-[#F59E0B]/10 text-[#FFE0A3] ring-1 ring-inset ring-[#F59E0B]/30",
     dot: "bg-[#F59E0B] shadow-[0_0_8px_1px] shadow-[#F59E0B]/50",
   },
 
   APPROVED: {
     card: CALENDAR_STATUS_STYLES.APPROVED,
-    badge:
-      "bg-[#10B981]/10 text-[#A7F3D0] ring-1 ring-inset ring-[#10B981]/30",
+    badge: "bg-[#10B981]/10 text-[#A7F3D0] ring-1 ring-inset ring-[#10B981]/30",
     dot: "bg-[#10B981] shadow-[0_0_8px_1px] shadow-[#10B981]/50",
   },
 
   CANCELLED: {
     card: CALENDAR_STATUS_STYLES.CANCELLED,
-    badge:
-      "bg-[#F87171]/10 text-[#FFC1C1] ring-1 ring-inset ring-[#F87171]/30",
+    badge: "bg-[#F87171]/10 text-[#FFC1C1] ring-1 ring-inset ring-[#F87171]/30",
     dot: "bg-[#F87171]",
   },
 
   EXPIRED: {
     card: CALENDAR_STATUS_STYLES.EXPIRED,
-    badge:
-      "bg-[#94A3B8]/10 text-[#C0CAD7] ring-1 ring-inset ring-[#94A3B8]/20",
+    badge: "bg-[#94A3B8]/10 text-[#C0CAD7] ring-1 ring-inset ring-[#94A3B8]/20",
     dot: "bg-[#94A3B8]",
   },
 };
@@ -95,5 +88,9 @@ export const statusStyles: Record<AppointmentStatus, string> = {
   CONFIRMED: "bg-emerald-500/10 text-emerald-400",
   COMPLETED: "bg-blue-500/10 text-blue-400",
   PENDING: "bg-amber-500/10 text-amber-400",
+  PENDING_PAYMENT: "bg-orange-500/10 text-orange-400",
+  PENDING_CONFIRMATION: "bg-yellow-500/10 text-yellow-400",
   CANCELLED: "bg-red-500/10 text-red-400",
+  NO_SHOW: "bg-rose-500/10 text-rose-400",
+  EXPIRED: "bg-gray-500/10 text-gray-400",
 };

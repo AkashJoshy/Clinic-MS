@@ -1,7 +1,6 @@
-
 import React from "react";
 import { CalendarClock, X, RefreshCw } from "lucide-react";
-import type { DoctorSubscription } from "@/types/doctor-subscription";
+import type { DoctorSubscription } from "@/types/doctor/doctor-subscription.types";
 
 interface SubscriptionCancelledSwitchModalProps {
   subscription: DoctorSubscription;
@@ -44,10 +43,7 @@ const SubscriptionCancelledSwitchModal: React.FC<
           </button>
         </div>
 
-        <h2
-          id="cancelled-subscription-title"
-          className="text-lg font-semibold"
-        >
+        <h2 id="cancelled-subscription-title" className="text-lg font-semibold">
           Subscription Cancellation Scheduled
         </h2>
 
@@ -59,9 +55,9 @@ const SubscriptionCancelledSwitchModal: React.FC<
                 month: "short",
                 year: "numeric",
               })}`
-            : " at the end of your current billing period"}.
-          You can continue using your current plan until then,
-          according to your subscription terms.
+            : " at the end of your current billing period"}
+          . You can continue using your current plan until then, according to
+          your subscription terms.
         </p>
 
         <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
@@ -69,9 +65,8 @@ const SubscriptionCancelledSwitchModal: React.FC<
             Want to switch plans?
           </p>
           <p className="mt-1 text-xs leading-5 text-gray-400">
-            Reactivate your subscription first. You can then
-            choose another plan without conflicting with your
-            pending cancellation.
+            Reactivate your subscription first. You can then choose another plan
+            without conflicting with your pending cancellation.
           </p>
         </div>
 

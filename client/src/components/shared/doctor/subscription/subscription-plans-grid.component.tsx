@@ -5,7 +5,7 @@ import {
   BILLING_CYCLE_LABELS,
   BILLING_CYCLES,
 } from "@/constants/doctor-subscription.constant";
-import type { SubscriptionPlansGridProps } from "@/types/doctor-subscription";
+import type { SubscriptionPlansGridProps } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionPlansGrid: React.FC<SubscriptionPlansGridProps> = ({
   plans,
