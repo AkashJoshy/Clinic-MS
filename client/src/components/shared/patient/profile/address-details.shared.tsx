@@ -20,7 +20,7 @@ import { emptyAddress } from "@/constants/patient.constant";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";
 import { useAuthStore } from "@/store";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
-import type { AddressDetailsProps } from "@/types/patient/profile.types";
+import type { AddressDetailsProps } from "@/types/patient/profile/profile.types";
 
 const AddressDetails: React.FC<AddressDetailsProps> = ({
   address,

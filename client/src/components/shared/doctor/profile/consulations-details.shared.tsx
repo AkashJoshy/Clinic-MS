@@ -3,7 +3,7 @@ import { Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ConsulationDetailsSchema } from "@/schemas/doctor/doctor.schema";
 import { LABEL_CLASSES, SETTING_FIELDS } from "./clinic-details.shared";
-import type { ConsultationDetailsProps } from "@/types/doctor/profile.types";
+import type { ConsultationDetailsProps } from "@/types/doctor/profile/profile.types";
 
 const ConsultationDetails: React.FC<ConsultationDetailsProps> = ({
   details,

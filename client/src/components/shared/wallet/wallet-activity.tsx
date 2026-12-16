@@ -7,7 +7,7 @@ import {
   ArrowUpDown,
   ReceiptText,
 } from "lucide-react";
-import type { WalletActivityProps } from "@/types/shared/wallet.types";
+import type { WalletActivityProps } from "@/types/shared/wallet/wallet.types";
 import {
   formatCurrency,
   formatDate,

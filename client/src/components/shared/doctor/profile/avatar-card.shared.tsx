@@ -18,10 +18,10 @@ import type { UpdatePersonalProfilePictureForm } from "@/schemas/patient/patient
 import { updatePersonalProfilePictureSchema } from "@/schemas/patient/personal-details.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updateDoctorProfilePicture } from "@/services/doctor.service";
 import toast from "react-hot-toast";
 import DoctorAvatarCardSkeleton from "../../skeletons/doctor-avatar-card.skeleton";
-import type { ThemeProps } from "@/types/shared/common.types";
+import type { ThemeProps } from "@/types/shared/common/common.types";
+import { updateDoctorProfilePicture } from "@/services/doctor";
 
 const statusStyles: Record<
   Doctor["status"],

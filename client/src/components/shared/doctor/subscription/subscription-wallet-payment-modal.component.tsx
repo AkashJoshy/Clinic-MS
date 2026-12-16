@@ -15,7 +15,7 @@ import toast from "react-hot-toast";
 import WalletBalanceCard from "./wallet-balance-card.component";
 import { useDoctorSubscription } from "@/hooks/use-doctor-subscription.hook";
 import { formatINR } from "@/helpers/wallet.helper";
-import type { SubscriptionWalletPaymentModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionWalletPaymentModalProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 
 const amountOf = (value: unknown) => Math.max(0, Number(value) || 0);
 

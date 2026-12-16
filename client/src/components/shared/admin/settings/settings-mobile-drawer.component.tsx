@@ -4,7 +4,7 @@ import { SettingsNavigation } from "./settings-navigation.component";
 import type {
   SettingsSection,
   SettingsKey,
-} from "../../../../types/admin/admin-settings.types";
+} from "../../../../types/admin/platform-settings/platform-settings.types";
 import { createPortal } from "react-dom";
 
 export interface SettingsMobileDrawerProps {

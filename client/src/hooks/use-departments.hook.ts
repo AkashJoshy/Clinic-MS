@@ -1,5 +1,5 @@
-import { getAllDepartments } from "@/services/shared.service";
-import type { DepartmentData } from "@/types/admin/admin.types";
+import { getAllDepartments } from "@/services/shared";
+import type { DepartmentData } from "@/types/admin/department/department.types";
 import { useEffect, useState } from "react";
 
 export const useDepartments = () => {

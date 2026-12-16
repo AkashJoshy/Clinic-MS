@@ -7,8 +7,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { formatCurrency } from "@/helpers/wallet.helper";
-import type { WalletSummaryCardWithTheme } from "@/types/shared/wallet.types";
-
+import type { WalletSummaryCardWithTheme } from "@/types/shared/wallet/wallet.types";
 
 export const WalletSummaryCards: React.FC<WalletSummaryCardWithTheme> = ({
   stats,

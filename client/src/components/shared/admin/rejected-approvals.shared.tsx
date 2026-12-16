@@ -1,4 +1,4 @@
-import type { ThemeProps } from "@/types/shared/common.types";
+import type { ThemeProps } from "@/types/shared/common/common.types";
 import { XCircle } from "lucide-react";
 
 export function RejectedApprovals({ isDark }: ThemeProps) {

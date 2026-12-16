@@ -16,16 +16,11 @@ import { formatCurrency } from "@/helpers/wallet.helper";
 import type { AddMoneyFormData } from "@/schemas/shared/shared.schema";
 import { addMoneySchema } from "@/schemas/shared/add-money.schema";
 import type {
-  AddMoneyModalProps,
   AddMoneyProps,
-} from "@/types/shared/wallet.types";
+} from "@/types/shared/wallet/wallet.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import {
-  createWalletTopUpOrder,
-  openRazorpayCheckout,
-  verifyPaymentMutation,
-} from "@/services/shared.service";
 import toast from "react-hot-toast";
+import { createWalletTopUpOrder, openRazorpayCheckout, verifyPaymentMutation } from "@/services/shared";
 
 export const AddMoneyModal: React.FC<AddMoneyProps> = ({
   isOpen,

@@ -15,13 +15,8 @@ import BookAppointmentPage from "./pages/patient/book-appointment.page";
 import BillsPaymentsPage from "./pages/patient/bills-payments.page";
 import PatientDashboardLayout from "./components/layout/patient/dashboard.layout";
 import ToastLayout from "./components/layout/toast.layout";
-
-// Admin layout + pages
 import AdminDashboardLayout from "./components/layout/admin/dashboard.layout";
 import AdminDashboardPage from "./pages/admin/dashboard.page";
-import { loginAdmin, loginDoctor } from "./services/auth.service";
-
-// Doctor layout + pages
 import { ProtectedRoute } from "./components/shared/ProtectedRoute";
 import { AuthRoute } from "./components/shared/auth-route.shared";
 import NotFoundPage from "./pages/not-found.page";
@@ -55,6 +50,7 @@ import DoctorSettingsPage from "./pages/doctor/settings.page";
 import AdminSettingsPage from "./pages/admin/settings.page";
 import PlatformConfigInitializer from "./components/layout/platform-config-initializer.layout";
 import AdminProfilePage from "./pages/admin/profile.page";
+import { loginAdmin, loginDoctor } from "./services/auth";
 
 const router = createBrowserRouter([
   {

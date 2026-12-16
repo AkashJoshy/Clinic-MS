@@ -60,8 +60,8 @@ export const AppointmentSummaryCard = ({
   };
 
   return (
-    <div className="sticky top-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-lg">
-      {/* Header */}
+    <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-lg">
+
       <div className="flex items-center justify-between border-b border-gray-100 pb-4">
         <h3 className="text-base font-bold text-gray-900">
           Appointment Summary

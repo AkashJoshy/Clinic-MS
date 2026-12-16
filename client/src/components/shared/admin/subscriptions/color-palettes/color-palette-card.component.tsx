@@ -4,7 +4,7 @@ import { Pencil, Star, Trash2 } from "lucide-react";
 
 import ColorPalettePreview from "./color-palette-preview.component";
 import { getColorPaletteCardTheme } from "@/helpers/admin/subscription.helper";
-import type { ColorPaletteCardProps } from "@/types/admin/color-palette.types";
+import type { ColorPaletteCardProps } from "@/types/admin/color-palette/color-palette.types";
 
 const humanize = (key: string) => {
   const spaced = key

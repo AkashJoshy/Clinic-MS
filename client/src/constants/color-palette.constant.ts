@@ -2,7 +2,7 @@ import type {
   CalendarStatus,
   ColorPalette,
   PaletteColors,
-} from "@/types/admin/color-palette.types";
+} from "@/types/admin/color-palette/color-palette.types";
 
 export const DEFAULT_COLORS: PaletteColors = {
   AVAILABLE: "#38A8FF",
@@ -30,7 +30,6 @@ export const CALENDAR_STATUSES = [
   "CANCELLED",
   "EXPIRED",
 ] as const;
-
 
 export const INITIAL_PALETTES: ColorPalette[] = [
   {
@@ -61,4 +60,4 @@ export const INITIAL_PALETTES: ColorPalette[] = [
   },
 ];
 
-export const COLOR_THEMES= ["emerald", "blue", "purple", "amber"]
+export const COLOR_THEMES = ["emerald", "blue", "purple", "amber"] as const 

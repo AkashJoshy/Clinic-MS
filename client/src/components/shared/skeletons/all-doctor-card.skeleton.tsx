@@ -1,9 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import type { SkeletonCardProps } from "@/types/shared/common.types";
+import type { SkeletonCardProps } from "@/types/shared/common/common.types";
 
-export const AllDoctorCardSkeleton = ({
-  isDark,
-}: SkeletonCardProps) => {
+export const AllDoctorCardSkeleton = ({ isDark }: SkeletonCardProps) => {
   const skeletonColor = isDark ? "bg-white/10" : "bg-gray-200";
   const cardTheme = isDark
     ? "bg-[#0d1a27] border-white/8"
@@ -12,9 +10,7 @@ export const AllDoctorCardSkeleton = ({
   const footerTheme = isDark ? "bg-black/10" : "bg-gray-50";
 
   return (
-    <div
-      className={`group ${cardTheme} border rounded-2xl overflow-hidden`}
-    >
+    <div className={`group ${cardTheme} border rounded-2xl overflow-hidden`}>
       <div className="p-5 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -28,15 +24,11 @@ export const AllDoctorCardSkeleton = ({
             </div>
           </div>
 
-          <Skeleton
-            className={`h-6 w-16 rounded-full ${skeletonColor}`}
-          />
+          <Skeleton className={`h-6 w-16 rounded-full ${skeletonColor}`} />
         </div>
 
         <div className="mt-4">
-          <Skeleton
-            className={`h-6 w-20 rounded-full ${skeletonColor}`}
-          />
+          <Skeleton className={`h-6 w-20 rounded-full ${skeletonColor}`} />
         </div>
       </div>
 
@@ -79,9 +71,7 @@ export const AllDoctorCardSkeleton = ({
         </div>
       </div>
 
-      <div
-        className={`px-5 py-3.5 border-t ${dividerTheme} ${footerTheme}`}
-      >
+      <div className={`px-5 py-3.5 border-t ${dividerTheme} ${footerTheme}`}>
         <div className="flex items-center justify-between gap-3">
           <div className="space-y-1.5">
             <Skeleton className={`h-2.5 w-24 ${skeletonColor}`} />
@@ -89,12 +79,8 @@ export const AllDoctorCardSkeleton = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <Skeleton
-              className={`h-9 w-16 rounded-lg ${skeletonColor}`}
-            />
-            <Skeleton
-              className={`h-9 w-24 rounded-lg ${skeletonColor}`}
-            />
+            <Skeleton className={`h-9 w-16 rounded-lg ${skeletonColor}`} />
+            <Skeleton className={`h-9 w-24 rounded-lg ${skeletonColor}`} />
           </div>
         </div>
       </div>

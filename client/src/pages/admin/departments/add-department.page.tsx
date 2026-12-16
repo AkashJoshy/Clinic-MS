@@ -6,12 +6,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { DepartmentFormData } from "@/schemas/admin/admin.schema";
 import { DEPARTMENT_FORM_INPUTS } from "@/data/admin.data";
-import { addDepartment } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { departmentSchema } from "@/schemas/admin/department.schema";
 import AdminPageHeader from "@/components/shared/page-header.shared";
 import { useAuthStore } from "@/store";
 import { getAddDepartmentTheme } from "@/helpers/admin/departments.helper";
+import { addDepartment } from "@/services/admin";
 
 const AddDepartmentPage: React.FC = () => {
   const navigate = useNavigate();

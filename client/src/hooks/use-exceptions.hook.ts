@@ -1,4 +1,11 @@
-import type { ActiveTab, BreakForm, DateForm, ExceptionsData, ExceptionsProps, OverrideForm } from "@/types/doctor/schedule.types";
+import type {
+  ActiveTab,
+  BreakForm,
+  DateForm,
+  ExceptionsData,
+  ExceptionsProps,
+  OverrideForm,
+} from "@/types/doctor/schedule/schedule.types";
 import { useState } from "react";
 import toast from "react-hot-toast";
 

@@ -15,7 +15,10 @@ import AdminPageHeader from "@/components/shared/page-header.shared";
 import { useAuthStore } from "@/store";
 import { useDoctorManagement } from "@/hooks/use-doctor-management.hook";
 import { getDoctorManagementTheme } from "@/helpers/admin/doctors.helper";
-import type { DoctorManagementTab, DoctorRejectDto } from "@/types/admin/doctor.types";
+import type {
+  DoctorManagementTab,
+  DoctorRejectData,
+} from "@/types/admin/doctor/doctor.types";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -328,7 +331,7 @@ export default function DoctorManagementPage() {
       )}
 
       {rejectTarget && (
-        <RejectModal<DoctorRejectDto>
+        <RejectModal<DoctorRejectData>
           id={rejectTarget.doctor.id!}
           name={rejectTarget.doctor.displayName}
           onConfirm={() => rejectHandler}
@@ -343,7 +346,6 @@ export default function DoctorManagementPage() {
         previewImage={previewImage}
         isDark={isDark}
       />
-      
     </div>
   );
 }

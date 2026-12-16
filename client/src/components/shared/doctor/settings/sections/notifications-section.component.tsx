@@ -13,7 +13,7 @@ import {
 } from "@/constants/admin-settings.constant";
 import { initialDoctorSettings } from "@/constants/doctor-settings.constant";
 import { notificationsSettingsSchema } from "@/schemas/doctor/settings/notifications-settings.schema";
-import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
+import type { DoctorSettingsValues } from "@/types/doctor/settings/doctor-settings.types";
 import FeatureUnderConstruction from "@/components/shared/feature-under-construction.shared";
 
 export interface NotificationsSectionProps {

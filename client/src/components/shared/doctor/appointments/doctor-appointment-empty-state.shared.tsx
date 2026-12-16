@@ -1,7 +1,7 @@
 import { AlertTriangle, CalendarX2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { DoctorAppointmentEmptyStateProps } from "@/types/doctor/appointment.types";
+import type { DoctorAppointmentEmptyStateProps } from "@/types/doctor/appointment/appointment.types";
 
 const DoctorAppointmentEmptyState = ({
   hasActiveFilters,

@@ -28,7 +28,7 @@ import {
 import type {
   DoctorSettingsValues,
   UpdateDoctorSettingsData,
-} from "@/types/doctor/doctor-settings.types";
+} from "@/types/doctor/settings/doctor-settings.types";
 
 import { walletCardDesigns } from "@/components/shared/wallet/wallet-card-designs.shared";
 

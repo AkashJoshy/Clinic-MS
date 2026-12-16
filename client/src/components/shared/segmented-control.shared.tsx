@@ -1,4 +1,4 @@
-import type { SegmentedControlProps } from "@/types/shared/common.types";
+import type { SegmentedControlProps } from "@/types/shared/common/common.types";
 
 export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   options,

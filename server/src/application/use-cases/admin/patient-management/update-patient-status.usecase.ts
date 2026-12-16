@@ -25,10 +25,10 @@ export class UpdatePatientStatusUseCase implements IUpdateStatusUseCase {
     }
 
     let message = "";
-    if (data.method === "BLOCK") {
+    if (data.action === "BLOCK") {
       user.block();
       message = "Patient has been blocked successfully.";
-    } else if (data.method === "RESTORE") {
+    } else if (data.action === "RESTORE") {
       user.unblock();
       message = "Patient has been restored successfully.";
     } else {

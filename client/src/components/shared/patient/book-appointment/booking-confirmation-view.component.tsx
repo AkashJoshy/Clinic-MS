@@ -40,7 +40,7 @@ export const BookingConfirmationView = ({
     <div
       id="confirmation-appt-section"
       ref={confirmationRef}
-      className="relative z-[100] mx-auto max-w-3xl overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-xl"
+      className="relative z-100 mx-auto max-w-3xl overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-xl"
     >
       <div
         className={`p-8 text-white ${

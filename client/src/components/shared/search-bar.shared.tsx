@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Search, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import type { SearchBarProps } from "@/types/shared/common.types";
+import type { SearchBarProps } from "@/types/shared/common/common.types";
 
 const SearchBar = ({
   value,

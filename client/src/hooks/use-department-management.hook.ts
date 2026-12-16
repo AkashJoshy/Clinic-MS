@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { getAllDepartments, updateDepartment } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import type {
   DepartmentData,
-  GetAllDepartmentsQueryParams,
   SelectedDept,
-} from "@/types/admin/department.types";
-import type { PaginatedData, UpdateMethods } from "@/types/shared/common.types";
+} from "@/types/admin/department/department.types";
+import type {
+  PaginatedData,
+  UpdateMethods,
+} from "@/types/shared/common/common.types";
+import type { GetDepartmentsQueryParams } from "@/types/admin/department/department.requests";
+import { getAllDepartments, updateDepartment } from "@/services/admin";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -43,7 +46,7 @@ export const useDepartmentManagement = () => {
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  const queryParams = useMemo<GetAllDepartmentsQueryParams>(
+  const queryParams = useMemo<GetDepartmentsQueryParams>(
     () => ({
       search: debouncedSearch || undefined,
       limit: ITEMS_PER_PAGE,

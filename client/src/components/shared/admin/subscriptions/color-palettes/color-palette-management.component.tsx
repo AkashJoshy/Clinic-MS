@@ -4,20 +4,20 @@ import { Plus, Palette, Layers, Trash2, AlertTriangle, X } from "lucide-react";
 import ColorPaletteCard from "./color-palette-card.component";
 import ColorPaletteFormModal from "./color-palette-form-modal.component";
 import ColorPaletteCardSkeleton from "@/components/shared/skeletons/color-palette-card.skeleton";
-import type { ColorPalette } from "@/types/admin/color-palette.types";
+import type { ColorPalette } from "@/types/admin/color-palette/color-palette.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
+import toast from "react-hot-toast";
+import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
+import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
+import { getColorPaletteManagementTheme } from "@/helpers/admin/subscription.helper";
+import type { ThemeProps } from "@/types/shared/common/common.types";
 import {
   createColorPalette,
   editColorPalette,
   getAllColorPalettes,
   makeDefaultColorPalette,
   toggleColorPaletteStatus,
-} from "@/services/admin.service";
-import toast from "react-hot-toast";
-import type { ColorPaletteFormData } from "@/schemas/admin/admin.schema";
-import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
-import { getColorPaletteManagementTheme } from "@/helpers/admin/subscription.helper";
-import type { ThemeProps } from "@/types/shared/common.types";
+} from "@/services/admin";
 
 const ColorPaletteManagement: React.FC<ThemeProps> = ({ isDark }) => {
   const [palettes, setPalettes] = useState<ColorPalette[]>([]);
@@ -135,6 +135,8 @@ const ColorPaletteManagement: React.FC<ThemeProps> = ({ isDark }) => {
 
   const handleSubmit = (data: ColorPaletteFormData) => {
     if (editingPalette) {
+      console.log(`Color Palette is editing: `);
+      console.log(data);
       editMutate(data);
     } else {
       const { id, ...rest } = data;

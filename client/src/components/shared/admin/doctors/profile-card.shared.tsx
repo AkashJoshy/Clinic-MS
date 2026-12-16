@@ -1,7 +1,7 @@
 import { Stethoscope, Star } from "lucide-react";
 import { useAuthStore } from "@/store";
 import { getDoctorProfileCardTheme } from "@/helpers/admin/doctors.helper";
-import type { DoctorProfileCardProps } from "@/types/admin/doctor.types";
+import type { DoctorProfileCardProps } from "@/types/admin/doctor/doctor.types";
 
 export const DoctorProfileCard = ({
   doctor,

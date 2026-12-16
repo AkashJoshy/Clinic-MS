@@ -11,7 +11,7 @@ import type {
   ColorPalette,
   ColorPaletteFormModalProps,
   PaletteColors,
-} from "@/types/admin/color-palette.types";
+} from "@/types/admin/color-palette/color-palette.types";
 import ColorPalettePreview from "./color-palette-preview.component";
 import { ColorRow } from "./color-row.shared";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,7 +36,6 @@ const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
   } = useForm<ColorPaletteFormData>({
     resolver: zodResolver(colorPaletteSchema),
     defaultValues: {
-      id: null,
       name: "",
       colors: DEFAULT_COLORS,
       isActive: true,
@@ -53,7 +52,7 @@ const ColorPaletteFormModal: React.FC<ColorPaletteFormModalProps> = ({
     if (!isOpen) return;
 
     reset({
-      id: initialData?.id ?? null,
+      id: initialData?.id!,
       name: initialData?.name ?? "",
       colors: initialData?.colors ?? DEFAULT_COLORS,
       isActive: initialData?.isActive ?? true,

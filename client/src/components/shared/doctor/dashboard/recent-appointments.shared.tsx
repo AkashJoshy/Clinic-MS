@@ -1,6 +1,6 @@
 import React from "react";
 import { Building2, CalendarDays, Video } from "lucide-react";
-import type { RecentAppointmentsProps } from "@/types/doctor/doctor-dashboard.types";
+import type { RecentAppointmentsProps } from "@/types/doctor/dashboard/doctor-dashboard.types";
 import { statusStyles } from "@/constants/doctor-dashboard.constant";
 
 const RecentAppointments: React.FC<RecentAppointmentsProps> = ({

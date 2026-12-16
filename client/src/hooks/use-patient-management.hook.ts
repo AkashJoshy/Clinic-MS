@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { getAllPatients } from "@/services/admin.service";
-import type {
-  GetAllPatientsQueryParams,
-  PatientBasicInfo,
-} from "@/types/patient/patient.types";
-import {
-  defaultPatientFilters,
-  type PatientFilterState,
-} from "@/components/shared/admin/patients/patient-filter-modal";
-import type { PaginatedData } from "@/types/common";
+import { defaultPatientFilters } from "@/components/shared/admin/patients/patient-filter-modal";
 import type { Gender } from "@/types/patient/patient.types";
+import type { PaginatedData } from "@/types/shared/common/common.types";
+import type {
+  PatientBasicInfo,
+  PatientFilterState,
+} from "@/types/admin/patient/patient.types";
+import type { GetPatientsQueryParams } from "@/types/admin/patient/patient.requests";
+import { getAllPatients } from "@/services/admin";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -39,7 +37,6 @@ export const usePatientManagement = () => {
   );
   const [page, setPage] = useState(1);
 
-  // Debounce search query so API is not spammed on keystrokes
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(searchQuery.trim());
@@ -47,7 +44,7 @@ export const usePatientManagement = () => {
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  const queryParams = useMemo<GetAllPatientsQueryParams>(
+  const queryParams = useMemo<GetPatientsQueryParams>(
     () => ({
       search: debouncedSearch || undefined,
       gender:

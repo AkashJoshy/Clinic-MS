@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   X,
@@ -10,7 +9,10 @@ import {
 } from "lucide-react";
 import { formatCurrency } from "@/helpers/wallet.helper";
 import toast from "react-hot-toast";
-import type { WalletTransaction, WithdrawModalProps } from "@/types/shared/wallet.types";
+import type {
+  WalletTransaction,
+  WithdrawModalProps,
+} from "@/types/shared/wallet/wallet.types";
 
 export const WithdrawModal: React.FC<WithdrawModalProps> = ({
   isOpen,
@@ -83,9 +85,7 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div
         className={`relative w-full max-w-lg rounded-2xl p-6 shadow-2xl border space-y-5 ${
-          isDark
-            ? "bg-[#0D1A27] border-white/10"
-            : "bg-white border-slate-200"
+          isDark ? "bg-[#0D1A27] border-white/10" : "bg-white border-slate-200"
         }`}
       >
         <button
@@ -213,8 +213,8 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
               <span>Direct Bank Settlement</span>
             </div>
             <p>
-              Withdrawals are settled automatically via IMPS/NEFT batches
-              within 2-4 banking hours. No processing charges apply.
+              Withdrawals are settled automatically via IMPS/NEFT batches within
+              2-4 banking hours. No processing charges apply.
             </p>
           </div>
 

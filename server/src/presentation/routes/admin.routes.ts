@@ -52,7 +52,7 @@ router.post(
 );
 
 router.put(
-  ADMIN_ENDPOINTS["DEPARTMENTS"]["BASE"],
+  ADMIN_ENDPOINTS["DEPARTMENTS"]["UPDATE_ONE"],
   authenticateUser,
   authorizeUser,
   validate(createDepartmentSchema),

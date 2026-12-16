@@ -1,5 +1,5 @@
 import { AlertCircle, ReceiptText, RefreshCw } from "lucide-react";
-import type { PaymentListProps } from "@/types/patient/patient-payment.types";
+import type { PaymentListProps } from "@/types/patient/payment/patient-payment.types";
 import PaymentListItem from "./payment-list-item.shared";
 
 const PaymentList = ({

@@ -1,4 +1,4 @@
-import type { UnderConstructionProps } from "@/types/shared/common.types";
+import type { UnderConstructionProps } from "@/types/shared/common/common.types";
 import { Construction, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -12,7 +12,11 @@ const UnderConstruction = ({
       <div className="relative mb-6">
         <div className="absolute inset-0 rounded-full bg-yellow-200 animate-ping opacity-40" />
         <div className="relative flex items-center justify-center w-20 h-20 rounded-full bg-yellow-50 border border-yellow-200">
-          <Construction size={32} className="text-yellow-500" strokeWidth={1.75} />
+          <Construction
+            size={32}
+            className="text-yellow-500"
+            strokeWidth={1.75}
+          />
         </div>
       </div>
 
@@ -25,7 +29,8 @@ const UnderConstruction = ({
       </h2>
 
       <p className="text-gray-500 max-w-md mb-8">
-        We're building this feature to make your workflow even smoother. Check back soon.
+        We're building this feature to make your workflow even smoother. Check
+        back soon.
       </p>
 
       <Link

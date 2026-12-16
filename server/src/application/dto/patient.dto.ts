@@ -81,7 +81,7 @@ export interface PatientUpdateFields {
 
 export interface DeletePatientDto {
   id: string;
-  method: DeleteMethods;
+  action: DeleteMethods;
 }
 
 export interface UpdateProfilePictureDto {

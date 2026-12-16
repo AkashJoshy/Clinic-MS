@@ -9,7 +9,7 @@ import { useAuthStore } from "@/store";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useState } from "react";
 import ConfirmDialog from "../../confirm-dialog.shared";
-import type { ExceptionsProps } from "@/types/doctor/schedule.types";
+import type { ExceptionsProps } from "@/types/doctor/schedule/schedule.types";
 
 export const Exceptions: React.FC<ExceptionsProps> = ({
   exceptions,

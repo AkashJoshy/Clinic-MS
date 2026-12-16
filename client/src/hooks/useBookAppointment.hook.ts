@@ -4,17 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/store";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import {
-  fetchDoctors,
-  fetchDoctorById,
-  reserveAppointmentToken,
-  createAppointmentPaymentOrder,
-  verifyAppointmentPayment,
-  fetchDoctorClinicBookingOptions,
-  fetchDoctorClinicAvailability,
-  fetchDoctorClinicAvailabilityByDate,
-} from "@/services/patient.service";
-import { openRazorpayCheckout } from "@/services/shared.service";
+
 import {
   mapApiDoctorToBookingDoctor,
   mapAvailabilityToUpcomingDates,
@@ -26,9 +16,14 @@ import {
   type BookingDoctorClinicOptions,
   type DoctorClinicAvailabilityItem,
 } from "@/types/patient/booking.types";
-import type { ServiceMode } from "@/types/shared/common.types";
-import type { Shift } from "@/types/doctor/schedule.types";
-import type { AppointmentConfirmationData, ReservedTokenData } from "@/types/patient/patient-appointment.types";
+import type { ServiceMode } from "@/types/shared/common/common.types";
+import type { Shift } from "@/types/doctor/schedule/schedule.types";
+import type {
+  AppointmentConfirmationData,
+  ReservedTokenData,
+} from "@/types/patient/appointment/patient-appointment.types";
+import { openRazorpayCheckout } from "@/services/shared";
+import { createAppointmentPaymentOrder, fetchDoctorById, fetchDoctorClinicAvailability, fetchDoctorClinicAvailabilityByDate, fetchDoctorClinicBookingOptions, fetchDoctors, reserveAppointmentToken, verifyAppointmentPayment } from "@/services/patient";
 
 export const useBookAppointment = () => {
   const navigate = useNavigate();

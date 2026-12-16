@@ -10,7 +10,7 @@ import {
   Phone,
   UserRound,
 } from "lucide-react";
-import type { AllDoctorCardProps } from "@/types/admin/doctor.types";
+import type { AllDoctorCardProps } from "@/types/admin/doctor/doctor.types";
 
 export const AllDoctorCard = ({ doctorInfo, isDark }: AllDoctorCardProps) => {
   const navigate = useNavigate();

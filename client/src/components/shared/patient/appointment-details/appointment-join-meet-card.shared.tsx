@@ -4,7 +4,7 @@ import { Copy, ShieldCheck, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pad, splitDuration } from "@/helpers/appointment.helper";
 import { TimeUnit } from "../../time-unit.shared";
-import type { AppointmentJoinMeetCardComponentProps } from "@/types/patient/patient-appointment.types";
+import type { AppointmentJoinMeetCardComponentProps } from "@/types/patient/appointment/patient-appointment.types";
 
 const JOIN_EARLY_MINUTES = 10;
 const JOIN_WINDOW_MS = JOIN_EARLY_MINUTES * 60 * 1000;

@@ -1,6 +1,6 @@
 import React from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { SkeletonCardProps } from "@/types/shared/common.types";
+import type { SkeletonCardProps } from "@/types/shared/common/common.types";
 
 const CurrentPlanCardSkeleton: React.FC<SkeletonCardProps> = ({
   isDark = false,
@@ -17,7 +17,9 @@ const CurrentPlanCardSkeleton: React.FC<SkeletonCardProps> = ({
   const pulseBg = isDark ? "bg-white/10" : "bg-slate-200/80";
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl p-5 lg:p-7 ${containerClass}`}>
+    <div
+      className={`relative overflow-hidden rounded-2xl p-5 lg:p-7 ${containerClass}`}
+    >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">

@@ -1,5 +1,5 @@
-import type { AuthProvider, Role } from "./auth.types";
-import type { ThemeMode } from "./common.types";
+import type { AuthProvider, Role } from "../auth/auth.types";
+import type { ThemeMode } from "./common/common.types";
 
 export type ModeRoleRef = "Patient" | "Admin" | "Clinic" | "Doctor";
 
@@ -67,7 +67,7 @@ export interface LogoutAlertProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface PublicHeaderProps {

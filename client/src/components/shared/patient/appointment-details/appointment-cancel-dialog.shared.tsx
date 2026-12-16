@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import type { AppointmentCancelDialogProps } from "@/types/patient/patient-appointment.types";
+import type { AppointmentCancelDialogProps } from "@/types/patient/appointment/patient-appointment.types";
 
 const AppointmentCancelDialog = ({
   open,

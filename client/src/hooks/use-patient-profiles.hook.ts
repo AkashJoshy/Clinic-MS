@@ -1,4 +1,4 @@
-import { fetchPatientProfiles } from "@/services/patient.service";
+import { fetchPatientProfiles } from "@/services/patient";
 import { useAuthStore } from "@/store";
 import { useEffect } from "react";
 

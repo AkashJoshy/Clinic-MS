@@ -1,17 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Bell, ClipboardList, LayoutDashboard } from "lucide-react";
-import { Link } from "react-router-dom";
+import { LayoutDashboard } from "lucide-react";
 import toast from "react-hot-toast";
-
 import DoctorPageHeader from "@/components/shared/page-header.shared";
 import type {
   DashboardOverview,
   GetDoctorCalendarData,
-} from "@/types/doctor/doctor-dashboard.types";
-import {
-  getCalendarSlotsByDate,
-  getDashboardOverview,
-} from "@/services/doctor.service";
+} from "@/types/doctor/dashboard/doctor-dashboard.types";
 import DoctorDashboardStats from "@/components/shared/doctor/dashboard/doctor-dashboard-stats.shared";
 import RecentAppointments from "@/components/shared/doctor/dashboard/recent-appointments.shared";
 import { useMutate } from "@/hooks/use-mutate.hook";
@@ -22,6 +16,10 @@ import {
 import WeeklyScheduleCalendar from "@/components/shared/doctor/slot-schedules/weekly-schedule-calendar.shared";
 import { useAuthStore } from "@/store";
 import { QuickActions } from "@/components/shared/doctor/dashboard/quick-actions.shared";
+import {
+  getCalendarSlotsByDate,
+  getDashboardOverview,
+} from "@/services/doctor";
 
 const DoctorDashboardPage: React.FC = () => {
   const [dashboard, setDashboard] = useState<DashboardOverview | null>(null);
@@ -94,20 +92,10 @@ const DoctorDashboardPage: React.FC = () => {
 
   const descriptionClass = isDark ? "text-slate-400" : "text-slate-500";
 
-  const cardClass = isDark
-    ? "border-white/10 bg-white/[0.03] hover:border-primary/30 hover:bg-primary/[0.04]"
-    : "border-slate-200 bg-white hover:border-primary/40 hover:bg-primary/[0.03]";
-
-  const iconWrapperClass = isDark ? "bg-primary/10" : "bg-primary/10";
-
-  const arrowClass = isDark ? "text-slate-500" : "text-slate-400";
-
   return (
     <div
       className={`relative min-h-full space-y-6 border p-4 shadow-2xs sm:p-6 lg:p-8 ${
-        isDark
-          ? "border-white/10 bg-white/[0.02]"
-          : "border-slate-200 bg-slate-50"
+        isDark ? "border-white/10 bg-white/2" : "border-slate-200 bg-slate-50"
       }`}
     >
       <DoctorPageHeader

@@ -3,21 +3,18 @@ import { useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/store";
-import {
-  fetchWallet,
-  fetchWalletTransactions,
-} from "@/services/shared.service";
 import { INITIAL_STATS } from "@/components/shared/wallet/mock-data";
 import type {
-  GetWalletTransactionsParams,
   Wallet,
   WalletStats,
   WalletTransaction,
   WalletTransactionsPaginatedResponse,
   WalletTransactionStatus,
   WalletTransactionType,
-} from "@/types/shared/wallet.types";
-import type { BaseApiResponse } from "@/types/shared/common.types";
+} from "@/types/shared/wallet/wallet.types";
+import type { BaseApiResponse } from "@/types/shared/common/common.types";
+import { fetchWallet, fetchWalletTransactions } from "@/services/shared";
+import type { GetWalletTransactionsParams } from "@/types/shared/wallet/wallet.requests";
 
 const TRANSACTIONS_PER_PAGE = 10;
 const SEARCH_DEBOUNCE_MS = 400;

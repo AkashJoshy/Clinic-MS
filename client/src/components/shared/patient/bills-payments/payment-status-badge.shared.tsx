@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type {
   PaymentStatus,
   PaymentStatusBadgeProps,
-} from "@/types/patient/patient-payment.types";
+} from "@/types/patient/payment/patient-payment.types";
 import { getStatusLabel } from "./payment-formatters";
 
 const STATUS_STYLES: Record<PaymentStatus, string> = {

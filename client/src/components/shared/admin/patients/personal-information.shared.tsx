@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/utils";
 import { getPatientPersonalInformationTheme } from "@/helpers/admin/patients.helper";
 import { formatDate } from "@/helpers/wallet.helper";
-import type { PatientPersonalInformation } from "@/types/admin/patient.types";
+import type { PatientPersonalInformation } from "@/types/admin/patient/patient.types";
 
 export const PersonalInformation = ({
   patient,

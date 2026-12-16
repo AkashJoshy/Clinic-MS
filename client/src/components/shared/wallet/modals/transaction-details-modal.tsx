@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { formatCurrency, copyToClipboard } from "@/helpers/wallet.helper";
 import toast from "react-hot-toast";
-import type { TransactionDetailsModalProps } from "@/types/shared/wallet.types";
+import type { TransactionDetailsModalProps } from "@/types/shared/wallet/wallet.types";
 
 export const TransactionDetailsModal: React.FC<
   TransactionDetailsModalProps
@@ -166,7 +166,9 @@ export const TransactionDetailsModal: React.FC<
               <span className="truncate">{transaction.referenceId}</span>
               <button
                 type="button"
-                onClick={() => handleCopy(transaction.referenceId!, "Reference")}
+                onClick={() =>
+                  handleCopy(transaction.referenceId!, "Reference")
+                }
                 className="p-1 shrink-0 text-slate-400 hover:text-primary"
               >
                 {copiedField === "Reference" ? (

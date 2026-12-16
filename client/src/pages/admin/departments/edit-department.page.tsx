@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { updateDepartmentSchema } from "@/schemas/admin/department.schema";
 import type { DepartmentUpdateFormData } from "@/schemas/admin/admin.schema";
 import { EDIT_DEPARTMENT_FORM_INPUTS } from "@/data/admin.data";
-import { editDepartment, getDepartment } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
 import NotFound from "@/components/shared/not-found.shared";
@@ -15,7 +14,11 @@ import EditDepartmentSkeleton from "@/components/shared/skeletons/edit-departmen
 import AdminPageHeader from "@/components/shared/page-header.shared";
 import { useAuthStore } from "@/store";
 import { getEditDepartmentTheme } from "@/helpers/admin/departments.helper";
-import type { DepartmentData } from "@/types/admin/department.types";
+import type { DepartmentData } from "@/types/admin/department/department.types";
+import { 
+  editDepartment, 
+  getDepartment 
+} from "@/services/admin";
 
 const EditDepartmentPage: React.FC = () => {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import { Mail, Phone, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getPatientContactCardTheme } from "@/helpers/admin/patients.helper";
-import type { PatientContactCardProps } from "@/types/admin/patient.types";
+import type { PatientContactCardProps } from "@/types/admin/patient/patient.types";
 
 export const PatientContactCard = ({
   email,

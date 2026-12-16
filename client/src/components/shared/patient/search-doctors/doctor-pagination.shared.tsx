@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { DoctorPaginationProps } from "@/types/patient/search-doctor.types";
+import type { DoctorPaginationProps } from "@/types/patient/doctor/search-doctor.types";
 
 const DoctorPagination = ({
   currentPage,

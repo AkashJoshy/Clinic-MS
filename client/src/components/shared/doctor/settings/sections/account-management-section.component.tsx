@@ -18,7 +18,7 @@ import {
 } from "@/constants/admin-settings.constant";
 import { initialDoctorSettings } from "@/constants/doctor-settings.constant";
 import { accountManagementSchema } from "@/schemas/doctor/settings/account-management.schema";
-import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
+import type { DoctorSettingsValues } from "@/types/doctor/settings/doctor-settings.types";
 
 export interface AccountManagementSectionProps {
   isDark: boolean;

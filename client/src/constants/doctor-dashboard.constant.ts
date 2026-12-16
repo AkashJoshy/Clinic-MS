@@ -1,5 +1,5 @@
-import type { AppointmentStatus } from "@/types/doctor/appointment.types";
-import type { SlotStatus } from "@/types/doctor/schedule.types";
+import type { AppointmentStatus } from "@/types/doctor/appointment/appointment.types";
+import type { SlotStatus } from "@/types/doctor/schedule/schedule.types";
 
 export const CALENDAR_STATUS_STYLES: Record<SlotStatus, string> = {
   AVAILABLE:

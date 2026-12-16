@@ -13,7 +13,7 @@ import SubscriptionStatusModal from "@/components/shared/admin/subscriptions/sub
 import { useSubscriptions } from "@/hooks/use-subscriptions.hook";
 import { getSubscriptionsPageTheme } from "@/helpers/admin/subscription.helper";
 import { Pagination } from "@/components/layout/pagination.layout";
-import type { SubscriptionTab } from "@/types/admin/subscription.types";
+import type { SubscriptionTab } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 const SubscriptionsPage = () => {
   const admin = useAuthStore((state) => state.users.admin);

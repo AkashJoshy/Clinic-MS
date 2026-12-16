@@ -1,25 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import type {
   ApprovalStatus,
-  EntityStatus,
   FileUpdateMethods,
-  ServiceMode,
-  UpdateMethods,
-} from "../shared/common.types";
-import type {
-  BusinessSettings,
-  GeneralSettings,
-  GeneralSettingsData,
-  SystemSettings,
-} from "./admin-settings.types";
-
+} from "../shared/common/common.types";
 
 export type AllApprovalsProps = {
   icon?: React.ElementType;
   name: string;
   isDark: boolean;
 };
-
 
 export type SelectedDocument = {
   id: string;
@@ -36,7 +25,7 @@ export type NotFoundProps = {
 
 export interface PendingApprovalProps {
   name: string;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface PageHeaderProps {
@@ -51,20 +40,6 @@ export interface DocumentPreviewModalProps {
   onClose: () => void;
   isDark: boolean;
 }
-
-export type UpdatePlatformSettingsData =
-  | {
-      selection: "GENERAL";
-      data: GeneralSettingsData;
-    }
-  | {
-      selection: "BUSINESS";
-      data: BusinessSettings;
-    }
-  | {
-      selection: "SYSTEM";
-      data: SystemSettings;
-    };
 
 export type BaseStatsResponse = {
   total: number;

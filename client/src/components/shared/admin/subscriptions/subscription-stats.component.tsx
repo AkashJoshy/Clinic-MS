@@ -1,6 +1,6 @@
 import React from "react";
 import { Layers, Users, IndianRupee, ShieldCheck } from "lucide-react";
-import type { SubscriptionStatsProps } from "@/types/admin/subscription.types";
+import type { SubscriptionStatsProps } from "@/types/admin/subscription-plan/subscription-plan.types";
 import { getSubscriptionStatsSectionTheme } from "@/helpers/admin/subscription.helper";
 
 export const SubscriptionStatsSection: React.FC<SubscriptionStatsProps> = ({

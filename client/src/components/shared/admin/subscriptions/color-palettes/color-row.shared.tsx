@@ -1,7 +1,7 @@
 import type {
   ColorPalette,
   PaletteColors,
-} from "@/types/admin/color-palette.types";
+} from "@/types/admin/color-palette/color-palette.types";
 import { memo, useEffect, useRef, useState } from "react";
 
 type RowProps = {

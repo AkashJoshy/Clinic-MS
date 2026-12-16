@@ -9,7 +9,7 @@ import {
   Toggle,
 } from "./settings-ui.component";
 import { inputClass } from "../../../../constants/admin-settings.constant";
-import type { SystemSettingsSectionProps } from "@/types/admin/admin-settings.types";
+import type { SystemSettingsSectionProps } from "@/types/admin/platform-settings/platform-settings.types";
 import { getSystemSettingsSectionTheme } from "@/helpers/admin/settings.helper";
 
 export const SystemSettingsSection: React.FC<SystemSettingsSectionProps> = ({

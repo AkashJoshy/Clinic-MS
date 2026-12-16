@@ -3,9 +3,9 @@ import { addDays, getMonday } from "@/helpers/session-slot.helper";
 import WeeklyScheduleCalendarControls from "./weekly-schedule-calendar-controls";
 import WeeklyScheduleCalendarGrid from "./weekly-schedule-calendar-grid";
 import { getLocalDateString } from "@/helpers/doctor-calendar.helper";
-import type { WeeklyScheduleCalendarProps } from "@/types/doctor/doctor-dashboard.types";
+import type { WeeklyScheduleCalendarProps } from "@/types/doctor/dashboard/doctor-dashboard.types";
 import { STATUS_ORDER } from "@/constants/doctor-dashboard.constant";
-import type { SlotStatus } from "@/types/doctor/schedule.types";
+import type { SlotStatus } from "@/types/doctor/schedule/schedule.types";
 
 const WeeklyScheduleCalendar = ({
   slots,

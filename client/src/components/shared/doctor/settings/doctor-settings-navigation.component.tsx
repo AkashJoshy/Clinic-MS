@@ -3,7 +3,7 @@ import { doctorNavigation } from "@/constants/doctor-settings.constant";
 import type {
   DoctorSettingsSection,
   DoctorSettingsKey,
-} from "@/types/doctor/doctor-settings.types";
+} from "@/types/doctor/settings/doctor-settings.types";
 
 export interface DoctorSettingsNavigationProps {
   activeSection: DoctorSettingsSection;

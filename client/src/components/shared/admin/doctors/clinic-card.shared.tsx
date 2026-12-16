@@ -10,8 +10,8 @@ import { getDoctorClinicCardTheme } from "@/helpers/admin/doctors.helper";
 import type {
   DocField,
   DoctorClinicCardProps,
-} from "@/types/admin/doctor.types";
-import type { VerifyPlainUrl } from "@/types/shared/common.types";
+} from "@/types/admin/doctor/doctor.types";
+import type { VerifyPlainUrl } from "@/types/shared/common/common.types";
 
 export const statusStyle = (status?: DoctorStatus) =>
   STATUS_STYLES[status ?? "PENDING"];
@@ -268,7 +268,6 @@ export const DoctorClinicCard = ({
               schedule={entry?.weeklySchedule}
               isDark={isDark}
             />
-            
           </div>
         );
       })}

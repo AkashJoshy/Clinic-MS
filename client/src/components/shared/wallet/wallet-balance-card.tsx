@@ -3,7 +3,7 @@ import { Eye, EyeOff, TrendingUp, ShieldCheck, Wifi } from "lucide-react";
 import { formatCurrency } from "@/helpers/wallet.helper";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
-import type { WalletBalanceCardProps } from "@/types/shared/wallet.types";
+import type { WalletBalanceCardProps } from "@/types/shared/wallet/wallet.types";
 
 export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
   totalBalance,

@@ -1,6 +1,6 @@
 import type { FieldValues, Path } from "react-hook-form";
 import type { FormInputs, Type, OptionItem } from "@/types/common";
-import type { Role } from "@/types/shared/auth.types";
+import type { Role } from "@/types/auth/auth.types";
 import { GENDER } from "@/constants/form-fields.constants";
 
 export const fieldGenerator = <T extends FieldValues>(

@@ -2,7 +2,7 @@ import React from "react";
 import { Pencil, Users, Power, Flame } from "lucide-react";
 import SubscriptionFeatureItem from "./subscription-feature-item.component";
 import { getSubscriptionCardTheme } from "@/helpers/admin/subscription.helper";
-import type { SubscriptionCardProps } from "@/types/admin/subscription.types";
+import type { SubscriptionCardProps } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 const DEFAULT_COLOR = "#10B981";
 

@@ -1,4 +1,4 @@
-import type { RejectedDoctorCardProps } from "@/types/admin/doctor.types";
+import type { RejectedDoctorCardProps } from "@/types/admin/doctor/doctor.types";
 import type { RejectedDoctor } from "@/types/doctor/doctor.types";
 import {
   Activity,

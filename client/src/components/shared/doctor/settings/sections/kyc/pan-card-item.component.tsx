@@ -27,13 +27,13 @@ import {
   ghostButton,
 } from "@/constants/admin-settings.constant";
 
-import type { KycStatus } from "@/types/doctor/doctor-settings.types";
+import type { KycStatus } from "@/types/doctor/settings/doctor-settings.types";
 
 import ImagePreviewZoom from "@/components/shared/image-preview-zoom.shared";
 import DocumentPreviewThumbnail from "@/components/shared/document-preview-thumbnail.shared";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updatePanDetails } from "@/services/doctor.service";
+import { updatePanDetails } from "@/services/doctor";
 
 export interface PanDetailsResponse {
   section: "KYC_PAN";

@@ -1,6 +1,6 @@
 import type { BaseStatsResponse } from "./admin.types";
-import type { DoctorDetailsCardInfo } from "./doctor.types";
-import type { PatientBasicInfo } from "./patient.types";
+import type { DoctorDetailsCardInfo } from "./doctor/doctor.types";
+import type { PatientBasicInfo } from "./patient/patient.types";
 
 export interface DashboardStatsData {
   doctors: DoctorStatsResponse;
@@ -57,7 +57,6 @@ export type DoctorStatsResponse = {
   rejected: number;
 };
 
-
 export interface StatItemProps {
   title: string;
   value: string | number;
@@ -98,6 +97,3 @@ export interface RegisteredPatientsWidgetProps {
   patients: PatientBasicInfo[];
   isDark: boolean;
 }
-
-
-

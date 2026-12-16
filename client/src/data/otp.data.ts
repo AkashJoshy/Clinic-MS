@@ -1,4 +1,4 @@
-import type { otpDetails } from "@/types/shared/auth.types";
+import type { otpDetails } from "@/types/auth/auth.types";
 
 export const OTP_VERIFICATION_DETAILS: otpDetails = {
   backRoute: "",

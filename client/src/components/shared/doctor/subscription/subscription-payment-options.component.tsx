@@ -6,7 +6,7 @@ import {
   AlertCircle,
   Plus,
 } from "lucide-react";
-import type { SubscriptionPaymentOptionsProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionPaymentOptionsProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 
 const formatPrice = (price: number, currency: string) =>
   new Intl.NumberFormat("en-IN", {

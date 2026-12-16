@@ -8,22 +8,17 @@ import {
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
-
-import {
-  fetchDoctorReapplication,
-  UpdateDoctorReapplication,
-} from "@/services/doctor.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";
 
 import { DOCTOR_STEP1_INPUTS, DOCTOR_STEP2_INPUTS } from "@/data/doctor.data";
 import { doctorReapplicationSchema } from "@/schemas/doctor/register.schema";
-
 import type {
   DoctorReapplicationSchemaFormData,
   DoctorRegisterStep3FormData,
 } from "@/schemas/doctor/doctor.schema";
-import type { GetReapplicationDetails } from "@/types/doctor/reapplication.types";
+import type { GetReapplicationDetails } from "@/types/doctor/reapplication/reapplication.types";
+import { fetchDoctorReapplication, UpdateDoctorReapplication } from "@/services/doctor";
 
 export type ReapplicationStatus = "idle" | "submitting" | "submitted" | "error";
 

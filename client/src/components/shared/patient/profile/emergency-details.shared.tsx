@@ -9,7 +9,7 @@ import { Info, Pencil, Phone, ShieldAlert, User } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import type { EmergencyDetailsProps } from "@/types/patient/profile.types";
+import type { EmergencyDetailsProps } from "@/types/patient/profile/profile.types";
 
 const EmergencyDetails: React.FC<EmergencyDetailsProps> = ({
   displayClasses,

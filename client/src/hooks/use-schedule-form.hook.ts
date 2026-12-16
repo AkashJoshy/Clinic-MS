@@ -4,9 +4,9 @@ import { useAuthStore } from "@/store";
 import type {
   UseScheduleFormReturn,
   WeeklySchedule,
-} from "@/types/doctor/schedule.types";
+} from "@/types/doctor/schedule/schedule.types";
 
-import type { MutateFn } from "@/types/shared/common.types";
+import type { MutateFn } from "@/types/shared/common/common.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";

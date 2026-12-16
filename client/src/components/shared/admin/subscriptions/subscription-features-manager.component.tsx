@@ -9,7 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import type { SubscriptionFeature } from "@/types/admin/subscription.types";
+import type { SubscriptionFeature } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 interface SubscriptionFeaturesManagerProps {
   features: SubscriptionFeature[];

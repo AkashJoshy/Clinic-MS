@@ -6,7 +6,7 @@ import { Info, Lock, Mail, Pencil, Phone, User, UserRound } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import PersonalDetailsSkeleton from "../../skeletons/personal-details.skeleton";
-import type { PersonalDetailsProps } from "@/types/patient/profile.types";
+import type { PersonalDetailsProps } from "@/types/patient/profile/profile.types";
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
   handleSave,

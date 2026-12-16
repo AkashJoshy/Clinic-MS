@@ -17,8 +17,8 @@ import type {
   ServiceMode,
   SessionStatus,
   VerifyPlainUrl,
-} from "../shared/common.types";
-import type { AdminDoctorInfo } from "../admin/doctor.types";
+} from "../shared/common/common.types";
+import type { AdminDoctorInfo } from "../admin/doctor/doctor.types";
 import type { ClinicCard } from "./clinic.types";
 import type {
   ExceptionsData,
@@ -26,7 +26,7 @@ import type {
   SlotRules,
   SlotsWithDate,
   WeeklySchedule,
-} from "./schedule.types";
+} from "./schedule/schedule.types";
 
 export interface DoctorClinic {
   id: string | null;

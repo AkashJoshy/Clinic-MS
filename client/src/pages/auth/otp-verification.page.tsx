@@ -1,6 +1,6 @@
 import OTPForm from "@/components/shared/auth/otp-form.shared";
 import { OTP_VERIFICATION_DETAILS } from "@/data/otp.data";
-import type { Role } from "@/types/shared/auth.types";
+import type { Role } from "@/types/auth/auth.types";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const OTPVerification = ({ role }: { role: Role }) => {

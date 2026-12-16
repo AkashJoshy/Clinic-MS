@@ -1,24 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import {
-  approveDoctor,
-  getAllDoctors,
-  rejectDoctor,
-} from "@/services/admin.service";
-import { getAllDepartments } from "@/services/shared.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import type { DoctorStatusUpdateDto } from "@/types/doctor/doctor.types";
 import { defaultDoctorFilters, DOCTOR_TABS } from "@/constants/admin.constant";
 import type {
   DoctorDetailsCardInfo,
   DoctorFilterState,
   DoctorManagementTab,
-  DoctorRejectDto,
-  GetAllDoctorsQueryParams,
-} from "@/types/admin/doctor.types";
+  DoctorRejectData,
+  DoctorStatusUpdateData,
+} from "@/types/admin/doctor/doctor.types";
 import type { Gender } from "@/types/patient/patient.types";
-import type { PaginatedData } from "@/types/shared/common.types";
-import type { DepartmentData } from "@/types/admin/department.types";
+import type { PaginatedData } from "@/types/shared/common/common.types";
+import type { DepartmentData } from "@/types/admin/department/department.types";
+import type { GetDoctorsQueryParams } from "@/types/admin/doctor/doctor.requests";
+import { approveDoctor, getAllDepartments, getAllDoctors, rejectDoctor } from "@/services/admin";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -65,7 +60,7 @@ export const useDoctorManagement = () => {
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  const queryParams = useMemo<GetAllDoctorsQueryParams>(
+  const queryParams = useMemo<GetDoctorsQueryParams>(
     () => ({
       search: debouncedSearch || undefined,
       gender:
@@ -137,11 +132,11 @@ export const useDoctorManagement = () => {
     },
   });
 
-  const handleApprove = (data: DoctorStatusUpdateDto) => {
+  const handleApprove = (data: DoctorStatusUpdateData) => {
     mutate(data);
   };
 
-  const handleRejectConfirm = (data: DoctorRejectDto) => {
+  const handleRejectConfirm = (data: DoctorRejectData) => {
     if (!rejectTarget) return;
 
     rejectHandler(data);

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { FilterTabsProps } from "@/types/shared/common.types";
+import type { FilterTabsProps } from "@/types/shared/common/common.types";
 
 function FilterTabs<T extends string>({
   options,

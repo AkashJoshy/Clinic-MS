@@ -18,7 +18,7 @@ import type {
   DoctorMetaProps,
   DoctorRatingProps,
   PatientDoctorDetailsCard,
-} from "@/types/patient/search-doctor.types";
+} from "@/types/patient/doctor/search-doctor.types";
 
 function DoctorAvatar({ src, name }: { src: string; name: string }) {
   return (

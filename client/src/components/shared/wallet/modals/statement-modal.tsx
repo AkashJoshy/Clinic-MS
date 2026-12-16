@@ -1,8 +1,7 @@
-
 import React, { useState } from "react";
 import { X, FileText, Download, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
-import type { StatementModalProps } from "@/types/shared/wallet.types";
+import type { StatementModalProps } from "@/types/shared/wallet/wallet.types";
 
 export const StatementModal: React.FC<StatementModalProps> = ({
   isOpen,
@@ -20,7 +19,7 @@ export const StatementModal: React.FC<StatementModalProps> = ({
     setTimeout(() => {
       setIsExporting(false);
       toast.success(
-        `Wallet statement (${format.toUpperCase()}) downloaded successfully!`
+        `Wallet statement (${format.toUpperCase()}) downloaded successfully!`,
       );
       onClose();
     }, 1200);
@@ -30,9 +29,7 @@ export const StatementModal: React.FC<StatementModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div
         className={`relative w-full max-w-md rounded-2xl p-6 shadow-2xl border space-y-5 ${
-          isDark
-            ? "bg-[#0D1A27] border-white/10"
-            : "bg-white border-slate-200"
+          isDark ? "bg-[#0D1A27] border-white/10" : "bg-white border-slate-200"
         }`}
       >
         <button

@@ -1,4 +1,4 @@
-import type { UseMedicalConditionsProps } from "@/types/patient/profile.types";
+import type { UseMedicalConditionsProps } from "@/types/patient/profile/profile.types";
 import { useState } from "react";
 import type { FieldValues, Path, PathValue } from "react-hook-form";
 

@@ -6,7 +6,7 @@ import {
   updateEmergencyContact,
   updatePatientProfile,
   updatePatientProfilePicture,
-} from "@/services/patient.service";
+} from "@/services/patient";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
@@ -28,10 +28,16 @@ import {
   inputClasses,
   labelClasses,
 } from "@/data/shared.data";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import PatientPageHeader from "@/components/shared/page-header.shared";
-import type { EmergencyContactDetails, PatientProfile, PersonalProfile, ProfileAddress, ProfileEmergency } from "@/types/patient/profile.types";
+import type {
+  EmergencyContactDetails,
+  PatientProfile,
+  PersonalProfile,
+  ProfileEmergency,
+} from "@/types/patient/profile/profile.types";
+import type { ProfileAddressPayload } from "@/types/shared/common";
 
 const toDateInputValue = (value?: string) => {
   if (!value) return "";
@@ -43,13 +49,13 @@ const toDateInputValue = (value?: string) => {
 const MyProfilePage: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState<PersonalProfile>(emptyProfile);
-  const [address, setAddress] = useState<ProfileAddress>(emptyAddress);
+  const [address, setAddress] = useState<ProfileAddressPayload>(emptyAddress);
   const [emergencyContact, setEmergencyContact] =
     useState<ProfileEmergency>(emptyEmergency);
   const [originalProfile, setOriginalProfile] =
     useState<PersonalProfile>(emptyProfile);
   const [originalAddress, setOriginalAddress] =
-    useState<ProfileAddress>(emptyAddress);
+    useState<ProfileAddressPayload>(emptyAddress);
   const [originalEmergencyContact, setOriginalEmergencyContact] =
     useState<ProfileEmergency>(emptyEmergency);
 
@@ -185,7 +191,7 @@ const MyProfilePage: React.FC = () => {
         activePatient?.patient?.medicalInformation?.chronicConditions ?? [],
     };
 
-    const addr: ProfileAddress = {
+    const addr: ProfileAddressPayload = {
       ownerId: activePatient?.patient?.id ?? "",
       addressLine: activePatient?.address?.addressLine ?? "",
       country: activePatient?.address?.country ?? "",
@@ -247,7 +253,7 @@ const MyProfilePage: React.FC = () => {
     return true;
   };
 
-  const handleAddressSave = (addr: ProfileAddress): boolean => {
+  const handleAddressSave = (addr: ProfileAddressPayload): boolean => {
     if (JSON.stringify(addr) === JSON.stringify(originalAddress)) {
       return false;
     }

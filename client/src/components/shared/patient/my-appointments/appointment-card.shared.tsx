@@ -17,7 +17,7 @@ import { formatCurrency } from "../appointment-details/appointment-details.utils
 import type {
   AppointmentPaymentStatus,
   AppointmentStatus,
-} from "@/types/doctor/appointment.types";
+} from "@/types/doctor/appointment/appointment.types";
 import type { AppointmentCardProps } from "@/types/shared/appointment-details.types";
 
 const STATUS_STYLES: Record<

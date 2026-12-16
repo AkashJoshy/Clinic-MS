@@ -14,7 +14,7 @@ import {
   BILLING_SUFFIXES,
   modalContentClass,
 } from "@/constants/doctor-subscription.constant";
-import type { SubscriptionPaymentModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionPaymentModalProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 
 const formatPrice = (price: number, currency: string) =>
   new Intl.NumberFormat("en-IN", {

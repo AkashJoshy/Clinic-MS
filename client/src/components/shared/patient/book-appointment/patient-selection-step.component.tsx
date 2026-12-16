@@ -13,7 +13,7 @@ import {
 import { calculateAge } from "@/helpers/patient/profile.helper";
 import { PatientProfileOption } from "./patient-profile-option";
 import type { PatientSelectionStepProps } from "@/types/patient/booking.types";
-import type { PatientProfile } from "@/types/patient/profile.types";
+import type { PatientProfile } from "@/types/patient/profile/profile.types";
 
 export const PatientSelectionStep = ({
   patients,

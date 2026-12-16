@@ -22,7 +22,7 @@ import { useDoctorAppointmentActions } from "@/hooks/use-doctor-appointment-acti
 import type {
   ActiveDialog,
   DoctorAppointmentActionsProps,
-} from "@/types/doctor/appointment.types";
+} from "@/types/doctor/appointment/appointment.types";
 
 const DoctorAppointmentActions = ({
   appointmentId,

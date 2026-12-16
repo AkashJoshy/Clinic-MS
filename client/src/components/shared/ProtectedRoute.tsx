@@ -1,6 +1,6 @@
 import { useAuthToken, useAuthStore } from "@/store";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { useEffect, useMemo, useState } from "react";
 
 export const isAccessTokenExpired = (token: string): boolean => {

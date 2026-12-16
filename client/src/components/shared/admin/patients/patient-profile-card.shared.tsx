@@ -1,7 +1,7 @@
 import { User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getPatientProfileCardTheme } from "@/helpers/admin/patients.helper";
-import type { PatientProfileCardProps } from "@/types/admin/patient.types";
+import type { PatientProfileCardProps } from "@/types/admin/patient/patient.types";
 
 export const PatientProfileCard = ({
   patient,

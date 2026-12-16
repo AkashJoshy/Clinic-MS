@@ -13,17 +13,17 @@ import {
 } from "@/components/shared/doctor/subscription";
 import SubscriptionWalletPaymentModal from "@/components/shared/doctor/subscription/subscription-wallet-payment-modal.component";
 import SubscriptionUpgradeModal from "@/components/shared/doctor/subscription/subscription-upgrade.modal";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import {
-  buySubscriptionWithWallet,
-  buySubscriptionWithRazorpay,
-  verifySubscriptionRazorpay,
-} from "@/services/doctor.service";
-import { openRazorpayCheckout } from "@/services/shared.service";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/store";
 import type { AvailablePlanOption } from "@/types/doctor/subscription/doctor-subscription.types";
+import {
+  buySubscriptionWithRazorpay,
+  buySubscriptionWithWallet,
+  verifySubscriptionRazorpay,
+} from "@/services/doctor";
+import { openRazorpayCheckout } from "@/services/shared";
 
 const DoctorSubscriptionPage = (roleOverride: {
   roleOverride: RouteRoleProps;

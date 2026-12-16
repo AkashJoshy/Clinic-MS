@@ -1,4 +1,7 @@
-import type { SlotRules, SlotRulesPreferencesProps } from "@/types/doctor/schedule.types";
+import type {
+  SlotRules,
+  SlotRulesPreferencesProps,
+} from "@/types/doctor/schedule/schedule.types";
 import { NumberBadge } from "../../number-badge.shared";
 import { LockedOverlay } from "./locked-overlay.shared";
 

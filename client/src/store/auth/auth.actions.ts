@@ -4,7 +4,7 @@ import type {
   RouteRoleProps,
   TokenPair,
   Tokens,
-} from "@/types/shared/auth.types";
+} from "@/types/auth/auth.types";
 import type { PatientProfile } from "@/types/patient/patient.types";
 import type { DoctorInfo } from "@/types/doctor/doctor.types";
 

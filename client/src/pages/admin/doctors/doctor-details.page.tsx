@@ -8,17 +8,8 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
-import {
-  getDoctor,
-  approveDoctor,
-  rejectDoctor,
-  updateDoctorStatus,
-  verifyDoctorDocument,
-  verifyClinicDocument,
-} from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
-import type { DocumentDto } from "@/types/doctor/doctor.types";
 import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
 import { RejectModal } from "@/components/layout/reject-modal.layout";
 import { DoctorProfileCard } from "@/components/shared/admin/doctors/profile-card.shared";
@@ -31,11 +22,20 @@ import StatusTicker from "@/components/shared/status-ticker.shared";
 import { useAuthStore } from "@/store";
 import { getDoctorDetailsTheme } from "@/helpers/admin/doctors.helper";
 import DoctorNotFound from "@/components/shared/admin/doctors/doctor-not-found.shared";
-import type { UpdateMethods } from "@/types/shared/common.types";
+import type { UpdateMethods } from "@/types/shared/common/common.types";
 import type {
   AdminDoctorInfo,
-  DoctorRejectDto,
-} from "@/types/admin/doctor.types";
+  DoctorRejectData,
+} from "@/types/admin/doctor/doctor.types";
+import {
+  approveDoctor,
+  getDoctor,
+  rejectDoctor,
+  updateDoctorStatus,
+  verifyClinicDocument,
+  verifyDoctorDocument,
+} from "@/services/admin";
+import type { VerifyDocumentPayload } from "@/types/admin/doctor/doctor.requests";
 
 export default function DoctorDetailsPage() {
   const { doctorId } = useParams<{ doctorId: string }>();
@@ -50,9 +50,8 @@ export default function DoctorDetailsPage() {
   const [actionType, setActionType] = useState<UpdateMethods | null>(null);
   const [isRejectOpen, setIsRejectOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [selectedDocument, setSelectedDocument] = useState<DocumentDto | null>(
-    null,
-  );
+  const [selectedDocument, setSelectedDocument] =
+    useState<VerifyDocumentPayload | null>(null);
 
   const theme = getDoctorDetailsTheme(isDark);
 
@@ -122,7 +121,7 @@ export default function DoctorDetailsPage() {
   const handleDocumentAction = () => {
     if (!selectedDocument) return;
 
-    const dto: DocumentDto = {
+    const dto: VerifyDocumentPayload = {
       id: selectedDocument.id,
       name: selectedDocument.name,
       action: selectedDocument.action,
@@ -143,7 +142,7 @@ export default function DoctorDetailsPage() {
 
     mutateStatus({
       id: doctorData.doctor.id,
-      method: actionType,
+      action: actionType,
     });
   };
 
@@ -370,7 +369,7 @@ export default function DoctorDetailsPage() {
       )}
 
       {isRejectOpen && (
-        <RejectModal<DoctorRejectDto>
+        <RejectModal<DoctorRejectData>
           id={doctorId || ""}
           name={doctor.displayName}
           onConfirm={handleRejectConfirm}

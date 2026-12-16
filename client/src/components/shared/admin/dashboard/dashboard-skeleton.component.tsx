@@ -1,4 +1,4 @@
-import type { SkeletonCardProps } from "@/types/shared/common.types";
+import type { SkeletonCardProps } from "@/types/shared/common/common.types";
 import React from "react";
 
 export const DashboardSkeleton: React.FC<SkeletonCardProps> = ({ isDark }) => {

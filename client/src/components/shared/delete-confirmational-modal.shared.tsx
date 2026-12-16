@@ -3,7 +3,7 @@ import { Trash, XCircle } from "lucide-react";
 import { MdRestoreFromTrash } from "react-icons/md";
 import { createPortal } from "react-dom";
 import { getDeleteConfirmationalModalTheme } from "@/helpers/common.helper";
-import type { UpdateMethods } from "@/types/shared/common.types";
+import type { UpdateMethods } from "@/types/shared/common/common.types";
 
 export interface DeleteModelProps {
   id: string;

@@ -1,6 +1,6 @@
 import { ExternalLink, FileText } from "lucide-react";
 import { statusLabel, statusStyle } from "./clinic-card.shared";
-import type { VerifyPlainUrl } from "@/types/shared/common.types";
+import type { VerifyPlainUrl } from "@/types/shared/common/common.types";
 
 interface DocumentRowProps {
   title: string;

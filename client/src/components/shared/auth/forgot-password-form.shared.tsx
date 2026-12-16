@@ -10,13 +10,9 @@ import {
   forgotPasswordSchema,
 } from "@/schemas/auth.schema";
 import { FORGOT_PASSWORD_INPUTS } from "@/data/auth-form-inputs.data";
-import {
-  forgotAdminPassword,
-  forgotDoctorPassword,
-  forgotPassword,
-} from "@/services/auth.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import type { Role } from "@/types/shared/auth.types";
+import type { Role } from "@/types/auth/auth.types";
+import { forgotAdminPassword, forgotDoctorPassword, forgotPassword } from "@/services/auth";
 
 const ForgotPasswordForm = ({ role }: { role: Role }) => {
   const navigate = useNavigate();

@@ -11,10 +11,13 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import DeleteConfirmationalModal from "./delete-confirmational-modal.shared";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updatePatient } from "@/services/admin.service";
 import { getPatientListItemTheme } from "@/helpers/admin/patients.helper";
-import type { EntityStatus, UpdateMethods } from "@/types/shared/common.types";
-import type { PatientListItemProps } from "@/types/admin/patient.types";
+import type {
+  EntityStatus,
+  UpdateMethods,
+} from "@/types/shared/common/common.types";
+import type { PatientListItemProps } from "@/types/admin/patient/patient.types";
+import { updatePatient } from "@/services/admin";
 
 export const PatientListItem = ({
   patientInfo,
@@ -66,7 +69,7 @@ export const PatientListItem = ({
     if (selectedPatient?.id) {
       mutate({
         id: selectedPatient.id,
-        method: selectedPatient.action,
+        action: selectedPatient.action,
       });
     }
   }

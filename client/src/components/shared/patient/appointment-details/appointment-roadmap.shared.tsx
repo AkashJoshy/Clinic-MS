@@ -18,7 +18,7 @@ import type {
   PatientAppointmentDetails,
   RoadmapStep,
   StepState,
-} from "@/types/patient/patient-appointment.types";
+} from "@/types/patient/appointment/patient-appointment.types";
 import type { AppointmentRoadmapComponentProps } from "@/types/shared/appointment-details.types";
 
 function buildRoadmapSteps(

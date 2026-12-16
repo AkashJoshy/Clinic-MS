@@ -1,6 +1,6 @@
 import React from "react";
 import { Check, X } from "lucide-react";
-import type { SubscriptionFeatureItemProps } from "@/types/admin/subscription.types";
+import type { SubscriptionFeatureItemProps } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 export const SubscriptionFeatureItem: React.FC<
   SubscriptionFeatureItemProps

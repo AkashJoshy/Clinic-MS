@@ -1,7 +1,7 @@
 import DoctorCard from "./doctor-card.shared";
 import DoctorEmptyState from "./doctor-empty-state";
 import { DoctorSkeletonList } from "./doctor-card-skeleton.shared";
-import type { DoctorListProps } from "@/types/patient/search-doctor.types";
+import type { DoctorListProps } from "@/types/patient/doctor/search-doctor.types";
 
 const DoctorList = ({
   doctors,

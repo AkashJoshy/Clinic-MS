@@ -12,7 +12,7 @@ import {
 import type {
   DoctorDashboardStatsProps,
   StatCardProps,
-} from "@/types/doctor/doctor-dashboard.types";
+} from "@/types/doctor/dashboard/doctor-dashboard.types";
 import { formatINR } from "@/helpers/wallet.helper";
 import { StatCard } from "./stat-card.shared";
 

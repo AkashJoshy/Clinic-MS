@@ -16,17 +16,14 @@ import type {
   GeneralSettings,
   BusinessSettings,
   SystemSettings,
-} from "../types/admin/admin-settings.types";
-import {
-  getPlatformSettings,
-  updatePlatformSettings,
-} from "@/services/admin.service";
+} from "../types/admin/platform-settings/platform-settings.types";
 import type { PlatformSettings } from "@/schemas/admin/admin.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { platformSettingsSchema } from "@/schemas/admin/settings/platform-settings.schema";
 import { useForm } from "react-hook-form";
 import { useMutate } from "./use-mutate.hook";
 import { useAuthStore } from "@/store";
+import { getPlatformSettings, updatePlatformSettings } from "@/services/admin";
 
 export const useAdminSettings = () => {
   const [activeSection, setActiveSection] =

@@ -1,5 +1,5 @@
 import { useAuthToken, useAuthStore } from "@/store";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { Navigate, Outlet } from "react-router-dom";
 import { useEffect, useMemo } from "react";
 import { isAccessTokenExpired } from "./ProtectedRoute";

@@ -154,8 +154,8 @@ export const BookAppointmentPage = () => {
                 )}
             </section>
 
-            <aside className="min-w-0 lg:col-span-5 xl:col-span-4">
-              <div className="lg:sticky lg:top-6">
+            <aside className="min-w-0 self-start lg:sticky lg:top-6 lg:col-span-5 xl:col-span-4">
+              <div className="">
                 {selectedDoctor &&
                 selectedClinic &&
                 consultationMode &&
@@ -203,6 +203,7 @@ export const BookAppointmentPage = () => {
                 )}
               </div>
             </aside>
+
           </div>
         )}
       </div>

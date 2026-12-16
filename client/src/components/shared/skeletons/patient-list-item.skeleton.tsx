@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import type { SkeletonCardProps } from "@/types/shared/common.types";
+import type { SkeletonCardProps } from "@/types/shared/common/common.types";
 
 export const PatientListItemSkeleton = ({ isDark }: SkeletonCardProps) => {
   const skeletonColor = isDark ? "bg-white/10" : "bg-gray-200";

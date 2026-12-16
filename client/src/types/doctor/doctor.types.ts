@@ -5,14 +5,12 @@ import type {
   AccountStatus,
   PlainUrl,
   VerifyPlainUrl,
-} from "../shared/common.types";
-import type {
-  DoctorClinic,
-} from "./doctor-clinic.types";
+} from "../shared/common/common.types";
+import type { DoctorClinic } from "./doctor-clinic.types";
 import type { Clinic } from "./clinic.types";
-import type { AdminDoctorInfo } from "../admin/doctor.types";
+import type { AdminDoctorInfo } from "../admin/doctor/doctor.types";
 import type { Subscription } from "./subscription/doctor-subscription.types";
-import type { DepartmentData } from "../admin/department.types";
+import type { DepartmentData } from "../admin/department/department.types";
 
 export interface Doctor {
   id: string | null;
@@ -126,57 +124,12 @@ export type DoctorInfo = Omit<BasicDoctorInfo, "doctorClinic"> & {
   })[];
 };
 
-
-
 export type DoctorCompleteInfo = AdminDoctorInfo;
-
-export interface DoctorStatusUpdateDto {
-  id: string;
-  reviewMessage: string;
-}
-
-
-
 
 type DoctorClinicCard = Pick<
   DoctorClinic,
   "consultationFee" | "mode" | "isActive"
 >;
-
-export interface DocumentDto {
-  id: string;
-  name: string;
-  action: "VERIFY" | "REJECT";
-  documentRelatedTo: "CLINIC" | "DOCTOR";
-  documentField:
-    | "registrationDoc"
-    | "medicalLicenceDoc"
-    | "establishmentLicenceDoc";
-  url: string;
-}
-
-export type DoctorProffesionalDetails = Pick<
-  Doctor,
-  | "id"
-  | "bio"
-  | "gender"
-  | "experienceYears"
-  | "languages"
-  | "qualification"
-  | "specialization"
-  | "licenceNumber"
-> & { userId: string };
-
-export type DoctorConsultationDetails = Pick<
-  DoctorClinic,
-  | "consultationFee"
-  | "isActive"
-  | "clinicId"
-  | "id"
-  | "doctorId"
-  | "mode"
-  | "timeZone"
-> & { userId: string };
 
 export interface FieldConfig {
   name: string;
@@ -196,14 +149,6 @@ export interface FormState {
   email?: string;
   phone?: string;
   reason?: string;
-}
-
-export interface DoctorPersonalDetails {
-  displayName: string;
-  acceptNewPatients: boolean;
-  emergencyContactPhone: string;
-  publicProfileVisible: boolean;
-  section: "PROFILE_INFO";
 }
 
 export interface DoctorPublicHeaderProps {

@@ -4,7 +4,7 @@ import {
   getDoctorQualificationsCardTheme,
   getDocumentStatusStyles,
 } from "@/helpers/admin/doctors.helper";
-import type { DoctorQualificationsCardProps } from "@/types/admin/doctor.types";
+import type { DoctorQualificationsCardProps } from "@/types/admin/doctor/doctor.types";
 
 export const DoctorQualificationsCard = ({
   doctor,

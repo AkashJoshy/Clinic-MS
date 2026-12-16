@@ -9,7 +9,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import type { SubscriptionStatusModalProps } from "@/types/admin/subscription.types";
+import type { SubscriptionStatusModalProps } from "@/types/admin/subscription-plan/subscription-plan.types";
 import { getSubscriptionStatusModalTheme } from "@/helpers/admin/subscription.helper";
 
 export const SubscriptionStatusModal: React.FC<

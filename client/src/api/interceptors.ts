@@ -1,8 +1,8 @@
 import { type AxiosResponse, type InternalAxiosRequestConfig } from "axios";
 import api from "./axios";
 import { useAuthStore } from "../../src/store/auth";
-import type { Tokens } from "@/types/shared/auth.types";
-import { logoutUser, refreshAccessToken } from "@/services/auth.service";
+import type { Tokens } from "@/types/auth/auth.types";
+import { logoutUser, refreshAccessToken } from "@/services/auth";
 
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig<any>) => {

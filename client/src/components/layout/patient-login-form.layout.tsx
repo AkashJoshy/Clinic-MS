@@ -8,13 +8,13 @@ import { LOGIN_FORM_INPUTS } from "@/data/auth-form-inputs.data";
 import { FcGoogle } from "react-icons/fc";
 import FormFields from "../shared/form-fields.shared";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { initiateGoogleAuth, loginUser } from "@/services/auth.service";
 import { toast } from "react-hot-toast";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
 import { useAuthStore } from "@/store";
-import type { GoogleAuthMode } from "@/types/shared/auth.types";
+import type { GoogleAuthMode } from "@/types/auth/auth.types";
 import { DEFAULT_PLATFORM_NAME } from "@/constants/role.constants";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
+import { initiateGoogleAuth, loginUser } from "@/services/auth";
 
 const PatientLoginForm = () => {
   const {

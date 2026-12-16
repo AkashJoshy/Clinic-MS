@@ -6,23 +6,23 @@ import {
   fetchSubscriptionHistory,
   fetchSubscriptionOverview,
   getSubscriptionUpgardeOptions,
-} from "@/services/doctor.service";
-import type { BillingCycle } from "@/types/admin/subscription.types";
-import { getWalletBalance } from "@/services/shared.service";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+} from "@/services/doctor";
+import type { BillingCycle } from "@/types/admin/subscription-plan/subscription-plan.types";
+import { getWalletBalance } from "@/services/shared";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { useAuthStore } from "@/store";
 import { useMutate } from "./use-mutate.hook";
-import type { BaseApiResponse } from "@/types/shared/common.types";
+import type { BaseApiResponse } from "@/types/shared/common/common.types";
 import type {
   AvailablePlanOption,
   DoctorSubscription,
-  GetSubscriptionHistoryQueryParams,
   HistoryItemStatus,
   SubscriptionChangeOption,
   SubscriptionHistory,
   SubscriptionHistoryPaginatedResponse,
 } from "@/types/doctor/subscription/doctor-subscription.types";
-import type { WalletBalance } from "@/types/shared/wallet.types";
+import type { WalletBalance } from "@/types/shared/wallet/wallet.types";
+import type { GetSubscriptionHistoryQueryParams } from "@/types/doctor/subscription/doctor-subscription.requests";
 
 const HISTORY_ITEMS_PER_PAGE = 5;
 const HISTORY_SEARCH_DEBOUNCE_MS = 400;

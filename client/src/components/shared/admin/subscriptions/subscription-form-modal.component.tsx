@@ -13,7 +13,7 @@ import type {
   SubscriptionPlan,
   SubscriptionFeature,
   SubscriptionFormModalProps,
-} from "@/types/admin/subscription.types";
+} from "@/types/admin/subscription-plan/subscription-plan.types";
 import SubscriptionFeaturesManager from "./subscription-features-manager.component";
 import { SubscriptionPaletteSelector } from "./subscription-palette-selector.component";
 import { getSubscriptionFormModalTheme } from "@/helpers/admin/subscription.helper";

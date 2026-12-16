@@ -7,14 +7,14 @@ import { registerSchema } from "@/schemas/auth.schema";
 import { REGISTER_FORM_INPUTS } from "@/data/auth-form-inputs.data";
 import FormFields from "../shared/form-fields.shared";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { initiateGoogleAuth, registerUser } from "@/services/auth.service";
-import type { RegisterUserDto } from "@/types/shared/auth.types";
 import { FcGoogle } from "react-icons/fc";
-import type { GoogleAuthMode } from "@/types/shared/auth.types";
+import type { GoogleAuthMode } from "@/types/auth/auth.types";
 import toast from "react-hot-toast";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
+import { initiateGoogleAuth, registerUser } from "@/services/auth";
+import type { RegisterUserPayload } from "@/types/auth/auth.requests";
 
 const RegistrationForm = () => {
   const navigate = useNavigate();
@@ -81,7 +81,7 @@ const RegistrationForm = () => {
           onSubmit={handleSubmit(async (data) => {
             try {
               const { email, fullName, password, phone, role } =
-                data as RegisterUserDto;
+                data as RegisterUserPayload
               mutate({
                 email,
                 fullName,

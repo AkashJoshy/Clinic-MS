@@ -1,6 +1,6 @@
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { useAuthStore } from "@/store";
-import type { LockedOverlayProps } from "@/types/doctor/schedule.types";
+import type { LockedOverlayProps } from "@/types/doctor/schedule/schedule.types";
 import { Lock } from "lucide-react";
 
 export function LockedOverlay({

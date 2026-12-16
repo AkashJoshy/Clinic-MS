@@ -1,5 +1,5 @@
-import type { BillingCycle } from "@/types/admin/admin-settings.types";
-import type { PaymentMethod } from "@/types/shared/wallet.types";
+import type { BillingCycle } from "@/types/admin/platform-settings/platform-settings.types";
+import type { PaymentMethod } from "@/types/shared/wallet/wallet.types";
 import type { BILLING_CYCLES } from "@/constants/doctor-subscription.constant";
 
 export interface DoctorSubscription {
@@ -78,13 +78,6 @@ export interface SubscriptionHistory {
   customerEmail?: string;
   clinicName?: string;
   clinicGstin?: string;
-}
-
-export interface GetSubscriptionHistoryQueryParams {
-  page: number;
-  limit?: number;
-  search?: string;
-  status?: "ALL" | HistoryItemStatus;
 }
 
 export interface SubscriptionHistoryPaginatedResponse {

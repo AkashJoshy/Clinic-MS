@@ -1,7 +1,7 @@
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
 import { useAuthStore } from "@/store";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { Activity, User } from "lucide-react";
 
 export function DashboardHeader({ role }: { role: RouteRoleProps }) {

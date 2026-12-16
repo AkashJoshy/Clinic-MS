@@ -22,11 +22,11 @@ import {
 } from "@/constants/admin-settings.constant";
 import { initialDoctorSettings } from "@/constants/doctor-settings.constant";
 import { profileInfoSchema } from "@/schemas/doctor/settings/profile-info.schema";
-import type { DoctorSettingsValues } from "@/types/doctor/doctor-settings.types";
+import type { DoctorSettingsValues } from "@/types/doctor/settings/doctor-settings.types";
 import { useAuthStore } from "@/store";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updateDoctorPersonalDetails } from "@/services/doctor.service";
-import type { DoctorPersonalDetails } from "@/types/doctor/doctor.types";
+import { updateDoctorPersonalDetails } from "@/services/doctor";
+import type { DoctorPersonalPayload } from "@/types/doctor/profile/profile.requests";
 
 export interface ProfileInfoSectionProps {
   isDark: boolean;
@@ -103,7 +103,7 @@ export const ProfileInfoSection: React.FC<ProfileInfoSectionProps> = ({
       return;
     }
 
-    mutate(result.data as DoctorPersonalDetails);
+    mutate(result.data as DoctorPersonalPayload);
   };
 
   const handleResetProfile = () => {

@@ -7,7 +7,7 @@ import { initialData } from "@/constants/doctor.constant";
 import DoctorClinicDetails from "@/components/shared/doctor/profile/clinic-details.shared";
 import { useAuthStore } from "@/store";
 import DoctorPageHeader from "@/components/shared/page-header.shared";
-import type { DoctorProfileData } from "@/types/doctor/profile.types";
+import type { DoctorProfileData } from "@/types/doctor/profile/profile.types";
 
 const DoctorProfilePage: React.FC = () => {
   const [data, setData] = useState<DoctorProfileData>(initialData);

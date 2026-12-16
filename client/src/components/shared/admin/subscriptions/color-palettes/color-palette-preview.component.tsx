@@ -3,7 +3,7 @@ import {
   CALENDAR_STATUSES,
 } from "@/constants/color-palette.constant";
 import { getColorPalettePreviewTheme } from "@/helpers/admin/subscription.helper";
-import type { ColorPalettePreviewProps } from "@/types/admin/color-palette.types";
+import type { ColorPalettePreviewProps } from "@/types/admin/color-palette/color-palette.types";
 import React from "react";
 
 const ColorPalettePreview: React.FC<ColorPalettePreviewProps> = ({

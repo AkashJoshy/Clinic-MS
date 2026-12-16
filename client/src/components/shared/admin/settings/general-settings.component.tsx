@@ -5,7 +5,7 @@ import { AppearanceSettings } from "./appearance-settings.component";
 import { Field, SettingRow } from "./settings-ui.component";
 import { inputClass } from "../../../../constants/admin-settings.constant";
 import type { PlatformSettings } from "@/schemas/admin/admin.schema";
-import type { GeneralSettingsSectionProps } from "@/types/admin/admin-settings.types";
+import type { GeneralSettingsSectionProps } from "@/types/admin/platform-settings/platform-settings.types";
 import { getGeneralSettingsSectionTheme } from "@/helpers/admin/settings.helper";
 
 export const GeneralSettingsSection: React.FC<GeneralSettingsSectionProps> = ({

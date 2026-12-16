@@ -4,7 +4,7 @@ import { personalDetailsSchema } from "@/schemas/patient/personal-details.schema
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMedicalConditions } from "./use-medical-conditions.hook";
 import { useForm } from "react-hook-form";
-import type { UsePatientProfileReturn } from "@/types/patient/profile.types";
+import type { UsePatientProfileReturn } from "@/types/patient/profile/profile.types";
 
 export const usePatientProfile = (): UsePatientProfileReturn => {
   const {

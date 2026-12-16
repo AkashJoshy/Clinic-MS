@@ -23,7 +23,7 @@ import {
 import AdminAddressForm from "./admin-address-form.shared";
 import { showNoChangesToast } from "./admin-profile.shared";
 import type { AdminAddressCardProps } from "@/types/admin/profile.types";
-import { updateAdminAddress } from "@/services/admin.service";
+import { updateAdminAddress } from "@/services/admin";
 
 const addressDisplayFields = [
   { key: "country", label: "Country", icon: Globe },

@@ -9,7 +9,7 @@ import {
   type DepartmentDoctorFilterDetails,
   type DoctorFilterModalProps,
   type DoctorFilterState,
-} from "@/types/admin/doctor.types";
+} from "@/types/admin/doctor/doctor.types";
 import { defaultDoctorFilters } from "@/constants/admin.constant";
 
 export const DoctorFilterModal: React.FC<DoctorFilterModalProps> = ({

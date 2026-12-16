@@ -4,12 +4,20 @@ import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store";
 import toast from "react-hot-toast";
 import LogoutAlert from "../../logout-alert.layout";
-import type { LogoutData, RouteRoleProps, Tokens } from "@/types/shared/auth.types";
-import { logoutUser } from "@/services/auth.service";
+import type {
+  LogoutData,
+  RouteRoleProps,
+  Tokens,
+} from "@/types/auth/auth.types";
+import { logoutUser } from "@/services/auth";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
 import type { RenderNavItemProps } from "@/types/shared/navigation.types";
 
-const RenderNavItem: React.FC<RenderNavItemProps> = ({ item, collapsed, role }) => {
+const RenderNavItem: React.FC<RenderNavItemProps> = ({
+  item,
+  collapsed,
+  role,
+}) => {
   const location = useLocation();
   const isActive = location.pathname === item.path;
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { X, CreditCard, ShieldCheck, Lock, AlertCircle } from "lucide-react";
-import type { ManagePaymentMethodModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { ManagePaymentMethodModalProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 
 export const ManagePaymentMethodModal: React.FC<
   ManagePaymentMethodModalProps

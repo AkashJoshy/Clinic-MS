@@ -3,7 +3,7 @@ import { Building2, Calendar, Clock, ShieldCheck } from "lucide-react";
 import { useAuthStore } from "@/store";
 import DoctorAccountInfoSkeleton from "../../skeletons/doctor-account-info.skeleton";
 import { formatDate } from "@/helpers/wallet.helper";
-import type { DoctorAccountInfoProps } from "@/types/shared/common.types";
+import type { DoctorAccountInfoProps } from "@/types/shared/common/common.types";
 
 const daysAgo = (value?: string) => {
   if (!value) return null;

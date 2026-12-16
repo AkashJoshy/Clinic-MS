@@ -26,10 +26,10 @@ import {
   ghostButton,
 } from "@/constants/admin-settings.constant";
 
-import type { KycStatus } from "@/types/doctor/doctor-settings.types";
+import type { KycStatus } from "@/types/doctor/settings/doctor-settings.types";
 
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updateBankDetails } from "@/services/doctor.service";
+import { updateBankDetails } from "@/services/doctor";
 
 export interface BankDetailsResponse {
   section: "KYC_BANK";

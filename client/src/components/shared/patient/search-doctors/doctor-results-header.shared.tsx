@@ -1,9 +1,8 @@
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import type { DoctorResultsHeaderProps, SortState } from "@/types/patient/search-doctor.types";
+import { Select, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type {
+  DoctorResultsHeaderProps,
+  SortState,
+} from "@/types/patient/doctor/search-doctor.types";
 
 const DoctorResultsHeader = ({
   count,
@@ -12,7 +11,6 @@ const DoctorResultsHeader = ({
 }: DoctorResultsHeaderProps) => {
   return (
     <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
-
       <p className="text-sm font-medium text-gray-700">
         <span className="font-semibold text-gray-900">{count}</span>{" "}
         {count === 1 ? "doctor" : "doctors"} found

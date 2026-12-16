@@ -2,7 +2,7 @@ import type {
   DoctorManagementTab,
   PatientDetailsTab,
 } from "@/types/admin/admin.types";
-import type { DoctorFilterState } from "@/types/admin/doctor.types";
+import type { DoctorFilterState } from "@/types/admin/doctor/doctor.types";
 
 export const PATIENT_TABS = [
   {

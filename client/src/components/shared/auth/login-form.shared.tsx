@@ -10,7 +10,7 @@ import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
-import type { LoginFormProps } from "@/types/shared/auth.types";
+import type { LoginFormProps } from "@/types/auth/auth.types";
 
 const LoginForm = ({ portal, role, fn, to }: LoginFormProps) => {
   const navigate = useNavigate();

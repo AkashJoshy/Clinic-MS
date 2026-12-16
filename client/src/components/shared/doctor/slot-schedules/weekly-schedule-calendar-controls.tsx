@@ -2,8 +2,8 @@ import { Building2, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/helpers/session-slot.helper";
 import { STATUS_LABELS } from "@/constants/doctor-dashboard.constant";
-import type { WeeklyScheduleCalendarControlsProps } from "@/types/doctor/doctor-dashboard.types";
-import type { SlotStatus } from "@/types/doctor/schedule.types";
+import type { WeeklyScheduleCalendarControlsProps } from "@/types/doctor/dashboard/doctor-dashboard.types";
+import type { SlotStatus } from "@/types/doctor/schedule/schedule.types";
 
 const WeeklyScheduleCalendarControls = ({
   clinics,

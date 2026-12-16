@@ -2,8 +2,11 @@ import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { NumberBadge } from "../../number-badge.shared";
 import { useWeeklySchedule } from "@/hooks/use-weekly-schedule.hook";
-import type { WeeklyScheduleProps } from "@/types/doctor/schedule.types";
-import type { DayOfWeek, ServiceMode } from "@/types/shared/common.types";
+import type { WeeklyScheduleProps } from "@/types/doctor/schedule/schedule.types";
+import type {
+  DayOfWeek,
+  ServiceMode,
+} from "@/types/shared/common/common.types";
 
 export const WeeklySchedule: React.FC<WeeklyScheduleProps> = ({
   schedule,

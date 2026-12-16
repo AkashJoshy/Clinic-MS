@@ -4,7 +4,7 @@ import type {
   DoctorClinicAvailabilityItem,
   UpcomingBookingDate,
 } from "@/types/patient/booking.types";
-import type { DoctorBasicBookingInfoResponse } from "@/types/patient/doctor.types";
+import type { DoctorBasicBookingInfoResponse } from "@/types/patient/doctor/doctor.types";
 
 export const mapApiDoctorToBookingDoctor = (
   item: DoctorBasicBookingInfoResponse,

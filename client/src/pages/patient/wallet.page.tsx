@@ -13,7 +13,7 @@ import {
   WithdrawModal,
 } from "@/components/shared/wallet";
 import WalletActivity from "@/components/shared/wallet/wallet-activity";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import useWallet from "@/hooks/use-wallet.hook";
 
 export const PatientWalletPage = ({

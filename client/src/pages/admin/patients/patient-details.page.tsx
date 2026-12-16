@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   ShieldAlert as BlockIcon,
 } from "lucide-react";
-import { getPatient, updatePatient } from "@/services/admin.service";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import toast from "react-hot-toast";
 import DeleteConfirmationalModal from "@/components/shared/delete-confirmational-modal.shared";
@@ -15,14 +14,15 @@ import { PatientContactCard } from "@/components/shared/admin/patients/patient-c
 import { PersonalInformation } from "@/components/shared/admin/patients/personal-information.shared";
 import { PATIENT_TABS } from "@/constants/admin.constant";
 import { cn } from "@/lib/utils";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { useAuthStore } from "@/store";
 import { getPatientDetailsTheme } from "@/helpers/admin/patients.helper";
 import type {
   PatientDetailsTab,
   PatientInfo,
-} from "@/types/admin/patient.types";
-import type { UpdateMethods } from "@/types/shared/common.types";
+} from "@/types/admin/patient/patient.types";
+import type { UpdateMethods } from "@/types/shared/common/common.types";
+import { getPatient, updatePatient } from "@/services/admin";
 
 export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
   const { patientId } = useParams<{ patientId: string }>();
@@ -76,7 +76,7 @@ export default function PatientDetailsPage({ role }: { role: RouteRoleProps }) {
 
     mutateStatus({
       id: patientId,
-      method: actionType,
+      action: actionType,
     });
   };
 

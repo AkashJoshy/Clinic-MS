@@ -1,12 +1,15 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchPatientPayments } from "@/services/patient.service";
+import { fetchPatientPayments } from "@/services/patient";
 import type {
-  GetPatientPaymentsQueryParams,
   PatientPaymentFilterStatus,
   PatientPaymentsResponse,
-} from "@/types/patient/patient-payment.types";
-import type { BaseApiResponse, FilterTabOption } from "@/types/shared/common.types";
+} from "@/types/patient/payment/patient-payment.types";
+import type {
+  BaseApiResponse,
+  FilterTabOption,
+} from "@/types/shared/common/common.types";
+import type { GetPatientPaymentsQueryParams } from "@/types/patient/payment/patient-payment.requests";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;

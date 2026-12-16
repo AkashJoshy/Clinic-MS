@@ -1,5 +1,5 @@
 import ForgotPasswordForm from "@/components/shared/auth/forgot-password-form.shared";
-import type { Role, RouteRoleProps } from "@/types/shared/auth.types";
+import type { Role, RouteRoleProps } from "@/types/auth/auth.types";
 
 const ForgotPasswordPage = ({ role }: { role: Role }) => {
   return (

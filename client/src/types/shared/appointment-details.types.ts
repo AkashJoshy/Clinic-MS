@@ -1,7 +1,7 @@
 import type {
   AppointmentActivityLogProps,
   PatientAppointmentDetails,
-} from "@/types/patient/patient-appointment.types";
+} from "@/types/patient/appointment/patient-appointment.types";
 
 export interface AppointmentRoadmapProps {
   appointment: PatientAppointmentDetails;

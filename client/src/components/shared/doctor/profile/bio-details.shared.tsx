@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Pencil, X, Check, Plus, Info, Stethoscope } from "lucide-react";
-import type {
-  DoctorInfo,
-  DoctorProffesionalDetails,
-} from "@/types/doctor/doctor.types";
+import type { DoctorInfo } from "@/types/doctor/doctor.types";
 import { useAuthStore } from "@/store";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,9 +9,10 @@ import { professionalDetailsSchema } from "@/schemas/doctor/professional-details
 import type { ProffessionalDetailsSchema } from "@/schemas/doctor/doctor.schema";
 import toast from "react-hot-toast";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { updateDoctorProfessionalDetails } from "@/services/doctor.service";
 import DoctorBioDetailsSkeleton from "../../skeletons/doctor-bio-details.skeleton";
-import type { ThemeProps } from "@/types/shared/common.types";
+import type { ThemeProps } from "@/types/shared/common/common.types";
+import type { DoctorProffesionalPayload } from "@/types/doctor/profile/profile.requests";
+import { updateDoctorProfessionalDetails } from "@/services/doctor";
 
 const DoctorBioDetails: React.FC<ThemeProps> = ({ isDark }) => {
   const doctorProfile = useAuthStore((state) => state.doctor);
@@ -262,7 +260,7 @@ const DoctorBioDetails: React.FC<ThemeProps> = ({ isDark }) => {
                       },
                     );
                   } else {
-                    mutate(data as DoctorProffesionalDetails);
+                    mutate(data as DoctorProffesionalPayload);
                     setIsEditing(false);
                   }
                 },

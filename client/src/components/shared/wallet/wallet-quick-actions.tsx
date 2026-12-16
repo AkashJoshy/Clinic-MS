@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import UnderConstructionOverlay from "../under-construction-overlay.shared";
-import type { WalletQuickActionsProps } from "@/types/shared/wallet.types";
+import type { WalletQuickActionsProps } from "@/types/shared/wallet/wallet.types";
 
 export const WalletQuickActions: React.FC<WalletQuickActionsProps> = ({
   onAddMoney,

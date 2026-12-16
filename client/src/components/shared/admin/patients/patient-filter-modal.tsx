@@ -5,7 +5,10 @@ import { Button } from "../../../ui/button";
 import { RadioCard } from "../../radio-card.tsx";
 import { SegmentedControl } from "../../segmented-control.shared.tsx";
 import { getPatientFilterModalTheme } from "@/helpers/admin/patients.helper.ts";
-import type { PatientFilterModalProps, PatientFilterState } from "@/types/admin/patient.types.ts";
+import type {
+  PatientFilterModalProps,
+  PatientFilterState,
+} from "@/types/admin/patient/patient.types.ts";
 
 export const defaultPatientFilters: PatientFilterState = {
   status: "ALL",
@@ -34,7 +37,7 @@ export const PatientFilterModal: React.FC<PatientFilterModalProps> = ({
 
   const handleReset = () => setLocalFilters(defaultPatientFilters);
 
-  const theme = getPatientFilterModalTheme(isDark)
+  const theme = getPatientFilterModalTheme(isDark);
 
   return (
     <AnimatePresence>

@@ -1,6 +1,6 @@
 import { X, Receipt, Copy, Check } from "lucide-react";
 import { useState } from "react";
-import type { PaymentDetailsModalProps } from "@/types/patient/patient-payment.types";
+import type { PaymentDetailsModalProps } from "@/types/patient/payment/patient-payment.types";
 import PaymentStatusBadge from "./payment-status-badge.shared";
 import {
   formatCurrency,

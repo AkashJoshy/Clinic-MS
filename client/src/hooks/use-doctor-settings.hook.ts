@@ -11,18 +11,15 @@ import type {
   DoctorSettingsKey,
   DoctorSettingsSection,
   DoctorSettingsValues,
-} from "../types/doctor/doctor-settings.types";
+} from "../types/doctor/settings/doctor-settings.types";
 import {
   doctorSettingsSchema,
   type DoctorSettingsSchemaType,
 } from "../schemas/doctor/settings";
 import { useMutate } from "./use-mutate.hook";
-import {
-  getDoctorSettingsDetails,
-  updateDoctorSettingsDetails,
-} from "@/services/doctor.service";
 import { mapDoctorSettingsResponse } from "@/helpers/doctor-settings.helper";
 import { useAuthStore } from "@/store";
+import { getDoctorSettingsDetails, updateDoctorSettingsDetails } from "@/services/doctor";
 
 export const useDoctorSettings = () => {
   const [activeSection, setActiveSection] = useState<DoctorSettingsSection>(

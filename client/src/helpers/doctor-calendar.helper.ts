@@ -2,7 +2,7 @@ import type {
   CalendarClinicDetails,
   CalendarSlot,
   GetDoctorCalendarData,
-} from "@/types/doctor/doctor-dashboard.types";
+} from "@/types/doctor/dashboard/doctor-dashboard.types";
 
 export const mapCalendarSlots = (
   data: GetDoctorCalendarData | null,

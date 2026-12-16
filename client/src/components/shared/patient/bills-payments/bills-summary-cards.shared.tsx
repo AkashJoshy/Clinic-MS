@@ -1,7 +1,5 @@
 import { CheckCircle2, Clock, Receipt, RotateCcw } from "lucide-react";
-import type {
-  BillsSummaryCardsProps,
-} from "@/types/patient/patient-payment.types";
+import type { BillsSummaryCardsProps } from "@/types/patient/payment/patient-payment.types";
 import { formatCurrency } from "./payment-formatters";
 
 const BillsSummaryCards = ({ summary, isLoading }: BillsSummaryCardsProps) => {

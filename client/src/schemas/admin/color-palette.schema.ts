@@ -3,7 +3,7 @@ import { paletteColorsSchema } from "../base.schema";
 
 export const colorPaletteSchema = z
   .object({
-    id: z.string().optional().nullable(),
+    id: z.string(),
     name: z
       .string()
       .trim()

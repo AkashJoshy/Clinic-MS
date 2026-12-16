@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PaginationProps } from "@/types/shared/common.types";
+import type { PaginationProps } from "@/types/shared/common/common.types";
 
 const Pagination = ({
   currentPage,

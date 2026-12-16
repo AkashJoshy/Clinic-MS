@@ -4,10 +4,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, Lock, Pencil, UserRound, X } from "lucide-react";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { showNoChangesToast } from "./admin-profile.shared";
-import { updateAdminUserDetails } from "@/services/admin.service";
 import { adminUserDetailsSchema } from "@/schemas/admin/profile.schema";
 import type { AdminUserDetailsForm } from "@/schemas/admin/admin.schema";
 import type { AdminUserDetailsCardProps } from "@/types/admin/profile.types";
+import { updateAdminUserDetails } from "@/services/admin";
 
 const AdminUserDetailsCard: React.FC<AdminUserDetailsCardProps> = ({
   admin,

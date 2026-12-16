@@ -8,7 +8,7 @@ import BillsSummaryCards from "@/components/shared/patient/bills-payments/bills-
 import PaymentList from "@/components/shared/patient/bills-payments/payment-list.shared";
 import PaymentDetailsModal from "@/components/shared/patient/bills-payments/payment-details-modal.shared";
 import { usePatientPayments } from "@/hooks/use-patient-payments.hook";
-import type { PatientPaymentItem } from "@/types/patient/patient-payment.types";
+import type { PatientPaymentItem } from "@/types/patient/payment/patient-payment.types";
 
 const BillsPaymentsPage = () => {
   const [selectedPayment, setSelectedPayment] =

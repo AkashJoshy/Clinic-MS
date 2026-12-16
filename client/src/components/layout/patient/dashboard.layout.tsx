@@ -15,12 +15,12 @@ const PatientDashboardLayout: React.FC = () => {
 
       <div className="flex flex-1 min-h-0">
         <div className="relative h-full transition-transform duration-300 ease-in-out">
-          <PatientSideNav collapsed={collapsed} setCollapsed={setCollapsed} />
+          <PatientSideNav collapsed={collapsed} setCollapsed={setCollapsed} isDark />
         </div>
 
         <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
           <div className="flex-1 overflow-y-auto no-scrollbar">
-            <div className="container mx-auto p-2 h-full">
+            <div className="container mx-auto p-2 min-h-full">
               <Outlet />
             </div>
           </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, X, ShieldAlert, Calendar } from "lucide-react";
 import { CANCELLATION_REASONS } from "@/constants/doctor-subscription.constant";
-import type { SubscriptionCancelModalProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionCancelModalProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 import type { CancellationReason } from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const SubscriptionCancelModal: React.FC<

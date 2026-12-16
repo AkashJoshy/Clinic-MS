@@ -9,11 +9,11 @@ import ClinicInfo from "./clinic-info.shared";
 import ClinicAddress from "./clinic-address.shared";
 import ConsultationInfo from "./consultation-info.shared";
 import VerificationDocs from "./verification-docs.shared";
-import { registerDoctor } from "@/services/doctor.service";
 import { useDepartments } from "@/hooks/use-departments.hook";
 import { useEffect } from "react";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
 import toast from "react-hot-toast";
+import { registerDoctor } from "@/services/auth";
 
 export default function DoctorRegistration() {
   const { step, goNext, goBack, onSubmit } = useDoctorRegistrationContext();

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
-import { fetchPlatformData } from "@/services/shared.service";
 import { useAuthStore } from "@/store";
+import { fetchPlatformData } from "@/services/shared";
 
 export const usePlatformData = () => {
   const setPlatformData = useAuthStore((state) => state.updatePlatform);

@@ -8,13 +8,11 @@ import { newPasswordSchema, type NewPasswordData } from "@/schemas/auth.schema";
 import FormFields from "../form-fields.shared";
 import { NEW_PASSWORD_INPUTS } from "@/data/auth-form-inputs.data";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import {
-  resetAdminPassword,
-  resetClinicPassword,
-  resetPassword,
-} from "@/services/auth.service";
+
 import { useNavigate, useSearchParams } from "react-router-dom";
-import type { ResetPasswordDto, Role } from "@/types/shared/auth.types";
+import type { Role } from "@/types/auth/auth.types";
+import { resetAdminPassword, resetClinicPassword, resetPassword } from "@/services/auth";
+import type { ResetPasswordPayload } from "@/types/auth/auth.requests";
 
 const NewPasswordForm = ({ role }: { role: Role }) => {
   const [searchParams] = useSearchParams();
@@ -66,7 +64,7 @@ const NewPasswordForm = ({ role }: { role: Role }) => {
               ...data,
               token,
               role,
-            } as ResetPasswordDto);
+            } as ResetPasswordPayload);
           })}
           className="space-y-4"
         >

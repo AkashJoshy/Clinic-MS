@@ -1,4 +1,4 @@
-import type { SubscriptionPlan } from "@/types/admin/subscription.types";
+import type { SubscriptionPlan } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 export const INITIAL_SUBSCRIPTIONS: SubscriptionPlan[] = [
   {

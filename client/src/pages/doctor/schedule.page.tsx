@@ -7,11 +7,11 @@ import { Exceptions } from "@/components/shared/doctor/slot-schedules/exceptions
 import { useScheduleForm } from "@/hooks/use-schedule-form.hook";
 import { useMutate } from "@/hooks/use-mutate.hook";
 import { useAuthStore } from "@/store";
-import { updateDoctorSchedule } from "@/services/doctor.service";
 import type {
   GenerateSlotsData,
   SlotsWithDate,
-} from "@/types/doctor/schedule.types";
+} from "@/types/doctor/schedule/schedule.types";
+import { updateDoctorSchedule } from "@/services/doctor";
 
 const SchedulePage = () => {
   const [previewSlots, setPreviewSlots] = useState<SlotsWithDate[]>([]);

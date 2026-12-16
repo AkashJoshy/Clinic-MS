@@ -1,15 +1,8 @@
+import { cancelDoctorAppointment, confirmDoctorAppointment, rejectDoctorAppointment } from "@/services/doctor";
+import type { AppointmentActionPayload } from "@/types/doctor/appointment/appointment.requests";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import {
-  cancelDoctorAppointment,
-  confirmDoctorAppointment,
-  rejectDoctorAppointment,
-} from "@/services/doctor.service";
 
-interface AppointmentReasonPayload {
-  appointmentId: string;
-  reason?: string;
-}
 
 interface UseDoctorAppointmentActionsOptions {
   onSuccess?: () => void;
@@ -38,15 +31,15 @@ export function useDoctorAppointmentActions(
   });
 
   const rejectMutation = useMutation({
-    mutationFn: ({ appointmentId, reason }: AppointmentReasonPayload) =>
-      rejectDoctorAppointment(appointmentId, reason),
+    mutationFn: ({ appointmentId, reason }: AppointmentActionPayload) =>
+      rejectDoctorAppointment({appointmentId, reason}),
     onSuccess: (res) => handleSuccess("Appointment rejected", res),
     onError: (err) => handleError("Failed to reject appointment", err),
   });
 
   const cancelMutation = useMutation({
-    mutationFn: ({ appointmentId, reason }: AppointmentReasonPayload) =>
-      cancelDoctorAppointment(appointmentId, reason),
+    mutationFn: ({ appointmentId, reason }: AppointmentActionPayload) =>
+      cancelDoctorAppointment({appointmentId, reason}),
     onSuccess: (res) => handleSuccess("Appointment cancelled", res),
     onError: (err) => handleError("Failed to cancel appointment", err),
   });

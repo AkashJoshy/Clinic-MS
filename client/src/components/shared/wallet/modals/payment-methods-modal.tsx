@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { SAVED_PAYMENT_METHODS } from "../mock-data";
-import type { PaymentMethodsModalProps } from "@/types/shared/wallet.types";
+import type { PaymentMethodsModalProps } from "@/types/shared/wallet/wallet.types";
 
 export const PaymentMethodsModal: React.FC<PaymentMethodsModalProps> = ({
   isOpen,

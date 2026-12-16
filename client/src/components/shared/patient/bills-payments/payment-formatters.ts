@@ -2,7 +2,7 @@ import type {
   PaymentPurpose,
   PaymentSource,
   PaymentStatus,
-} from "@/types/patient/patient-payment.types";
+} from "@/types/patient/payment/patient-payment.types";
 
 export function formatCurrency(amount: number, currency = "INR"): string {
   try {

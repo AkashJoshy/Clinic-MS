@@ -5,4 +5,4 @@ export {
   useAuthToken,
   useIsAuthenticated,
 } from "./auth.selectors";
-export type { AuthStateDTO } from "../../types/shared/auth.types";
+export type { AuthStateDTO } from "../../types/auth/auth.types";

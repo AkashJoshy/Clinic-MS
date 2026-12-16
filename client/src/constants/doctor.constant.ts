@@ -1,9 +1,6 @@
-
-import type {
-  FieldConfig,
-} from "@/types/doctor/doctor.types";
-import type { DoctorProfileData } from "@/types/doctor/profile.types";
-import type { SessionStatus } from "@/types/shared/common.types";
+import type { FieldConfig } from "@/types/doctor/doctor.types";
+import type { DoctorProfileData } from "@/types/doctor/profile/profile.types";
+import type { SessionStatus } from "@/types/shared/common/common.types";
 import {
   Briefcase,
   Building2,
@@ -304,7 +301,10 @@ export const AVAILABILITY_OPTIONS = [
   { label: "Available this week", value: "this-week" },
 ];
 
-export const CONSULTATION_TYPES: { label: string; value: "online" | "offline" }[] = [
+export const CONSULTATION_TYPES: {
+  label: string;
+  value: "online" | "offline";
+}[] = [
   { label: "Online", value: "online" },
   { label: "In-clinic", value: "offline" },
 ];

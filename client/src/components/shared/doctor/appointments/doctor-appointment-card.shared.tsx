@@ -19,7 +19,7 @@ import {
   DOCTOR_PAYMENT_STATUS_STYLES,
 } from "./appointment-status.constants";
 import DoctorAppointmentActions from "./doctor-appointment-actions.shared";
-import type { DoctorAppointmentCardProps } from "@/types/doctor/appointment.types";
+import type { DoctorAppointmentCardProps } from "@/types/doctor/appointment/appointment.types";
 
 function getInitials(name?: string) {
   if (!name) return "PT";

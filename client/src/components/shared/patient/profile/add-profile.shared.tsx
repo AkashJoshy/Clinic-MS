@@ -9,11 +9,11 @@ import {
 import toast from "react-hot-toast";
 import type {
   AddProfileProps,
-  PatientProfile,
 } from "@/types/patient/patient.types";
 import { usePatientForm } from "@/hooks/use-patient-form.hook";
-import { createPatientProfile } from "@/services/patient.service";
+import { createPatientProfile } from "@/services/patient";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";
+import type { PatientProfile } from "@/types/patient/profile/profile.types";
 
 const AddProfile: React.FC<AddProfileProps> = ({
   isSubmit,

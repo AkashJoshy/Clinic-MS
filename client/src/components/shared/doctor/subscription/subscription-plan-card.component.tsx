@@ -11,7 +11,7 @@ import {
   BILLING_DESCRIPTIONS,
   BILLING_LABELS,
 } from "@/constants/doctor-subscription.constant";
-import type { SubscriptionPlanCardProps } from "@/types/doctor/subscription/subscription-upgrade.types";
+import type { SubscriptionPlanCardProps } from "@/types/doctor/subscription/doctor-subscription-upgrade.types";
 
 export const SubscriptionPlanCard: React.FC<SubscriptionPlanCardProps> = ({
   plan,

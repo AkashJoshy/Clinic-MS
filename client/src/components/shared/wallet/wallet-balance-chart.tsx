@@ -6,7 +6,7 @@ import type {
   ChartPoint,
   TimeRange,
   WalletBalanceChartProps,
-} from "@/types/shared/wallet.types";
+} from "@/types/shared/wallet/wallet.types";
 
 export const WalletBalanceChart: React.FC<WalletBalanceChartProps> = ({
   isDark = false,

@@ -1,9 +1,13 @@
-import { fetchDoctors } from "@/services/patient.service";
-import type { GetPatientDoctorsQueryParams, PatientDoctorDetailsCard, PatientFilterState, SortState } from "@/types/patient/search-doctor.types";
-import type { PaginatedData } from "@/types/shared/common.types";
+import { fetchDoctors } from "@/services/patient";
+import type { GetPatientDoctorsQueryParams } from "@/types/patient/doctor/doctor.requests";
+import type {
+  PatientDoctorDetailsCard,
+  PatientFilterState,
+  SortState,
+} from "@/types/patient/doctor/search-doctor.types";
+import type { PaginatedData } from "@/types/shared/common/common.types";
 import { useState, useMemo, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
-
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;

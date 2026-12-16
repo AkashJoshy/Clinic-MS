@@ -13,7 +13,7 @@ import { emptyAddress } from "@/constants/patient.constant";
 import { useLocationOptions } from "@/hooks/use-location-options.hook";
 import { useAuthStore } from "@/store";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
-import { updateDoctorAddress } from "@/services/doctor.service";
+import { updateDoctorAddress } from "@/services/doctor";
 
 type DoctorProfile = NonNullable<
   ReturnType<typeof useAuthStore.getState>["doctor"]

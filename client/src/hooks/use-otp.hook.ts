@@ -1,4 +1,4 @@
-import type { Role, UseOtpdetails } from "@/types/shared/auth.types";
+import type { Role, UseOtpdetails } from "@/types/auth/auth.types";
 import {
   useEffect,
   useRef,

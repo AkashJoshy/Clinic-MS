@@ -1,4 +1,4 @@
-import type { Role, RouteRoleProps, Tokens } from "./auth.types";
+import type { Role, RouteRoleProps, Tokens } from "../auth/auth.types";
 
 export interface NavItem {
   label: string;
@@ -10,7 +10,7 @@ export interface NavItem {
 export interface SideBarContentProps {
   collapsed: boolean;
   setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  isDark: boolean
+  isDark: boolean;
 }
 
 export interface NavSectionProps {
@@ -29,5 +29,5 @@ export interface RenderNavItemProps {
 
 export interface AuthBackButtonProps {
   role: Role;
-  className?: string; 
+  className?: string;
 }

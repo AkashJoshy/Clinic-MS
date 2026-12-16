@@ -3,19 +3,21 @@ import toast from "react-hot-toast";
 import type {
   SubscriptionPlan,
   SubscriptionStats,
-} from "@/types/admin/subscription.types";
+} from "@/types/admin/subscription-plan/subscription-plan.types";
 import type { SubscriptionFormValues } from "@/schemas/admin/subscription.schema";
-import type { ColorPalette } from "@/types/admin/color-palette.types";
-
+import type { ColorPalette } from "@/types/admin/color-palette/color-palette.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
+import type {
+  EntityStatus,
+  PaginatedData,
+} from "@/types/shared/common/common.types";
 import {
   createNewSubscriptionPlan,
   editSubscriptionPlan,
-  getAllColorPalettes,
   getAllSubscriptionPlans,
   updateSubscriptionPlanStatus,
-} from "@/services/admin.service";
-import type { EntityStatus, PaginatedData } from "@/types/shared/common.types";
+} from "@/services/admin";
+import { getAllColorPalettes } from "@/services/admin";
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -115,8 +117,7 @@ export const useSubscriptions = () => {
       if (response?.data) {
         setPalettes(response.data);
       }
-    } catch {
-    }
+    } catch {}
   }, []);
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import type {
   AadhaarDetails,
   BankAccountDetails,
   PanDetails,
-} from "./doctor-settings.types";
+} from "./settings/doctor-settings.types";
 
 export type KycStatus = "VERIFIED" | "PENDING" | "REJECTED" | "NOT_SUBMITTED";
 export type BankAccountType = "SAVINGS" | "CURRENT";

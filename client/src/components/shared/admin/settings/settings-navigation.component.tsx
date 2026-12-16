@@ -3,7 +3,7 @@ import { navigation } from "../../../../constants/admin-settings.constant";
 import type {
   SettingsSection,
   SettingsKey,
-} from "../../../../types/admin/admin-settings.types";
+} from "../../../../types/admin/platform-settings/platform-settings.types";
 
 export interface SettingsNavigationProps {
   activeSection: SettingsSection;

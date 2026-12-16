@@ -9,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import DoctorFilters from "./doctor-filters.shared";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { DoctorFilterLayoutProps } from "@/types/patient/search-doctor.types";
+import type { DoctorFilterLayoutProps } from "@/types/patient/doctor/search-doctor.types";
 
 const DoctorFilterLayout = ({
   filters,

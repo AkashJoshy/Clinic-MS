@@ -1,4 +1,4 @@
-import type { StatCardProps } from "@/types/doctor/doctor-dashboard.types";
+import type { StatCardProps } from "@/types/doctor/dashboard/doctor-dashboard.types";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const StatCard: React.FC<StatCardProps> = ({

@@ -1,5 +1,5 @@
 import NewPasswordForm from "@/components/shared/auth/new-password-form.shared";
-import type { Role } from "@/types/shared/auth.types";
+import type { Role } from "@/types/auth/auth.types";
 
 const ChangePasswordPage = ({ role }: { role: Role }) => {
   return (

@@ -1,7 +1,7 @@
 import { Mail, Phone, Languages, MapPin } from "lucide-react";
 import { useAuthStore } from "@/store";
 import { getDoctorContactCardTheme } from "@/helpers/admin/doctors.helper";
-import type { DoctorContactCardProps } from "@/types/admin/doctor.types";
+import type { DoctorContactCardProps } from "@/types/admin/doctor/doctor.types";
 
 export const DoctorContactCard = ({
   email,

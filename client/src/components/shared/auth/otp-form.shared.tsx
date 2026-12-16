@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import AuthBackButton from "./auth-back-button.shared";
-import type { OtpDetails, OtpFormProps, Role } from "@/types/shared/auth.types";
+import type {OtpFormProps } from "@/types/auth/auth.types";
 import AuthLockLogo from "./auth-lock-logo.shared";
 import useOtp from "@/hooks/use-otp.hook";
 import { otpSchema, type OTPFormData } from "@/schemas/auth.schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { resendOtp, verifyEmail } from "@/services/auth.service";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuthMutate } from "@/hooks/use-auth-mutate.hook";
+import { resendOtp, verifyEmail } from "@/services/auth";
 
 const OTPForm = ({
   otpDetails,

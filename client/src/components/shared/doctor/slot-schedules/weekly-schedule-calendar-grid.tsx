@@ -14,7 +14,7 @@ import {
 import type {
   CalendarSlot,
   WeeklyScheduleCalendarGridProps,
-} from "@/types/doctor/doctor-dashboard.types";
+} from "@/types/doctor/dashboard/doctor-dashboard.types";
 const DEFAULT_PATIENT_NAME = "No-Name";
 const getPatientName = (slot: CalendarSlot) =>
   slot.patientName?.trim() || DEFAULT_PATIENT_NAME;

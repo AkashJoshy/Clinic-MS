@@ -1,4 +1,4 @@
-import type { RadioCardProps } from "@/types/shared/common.types";
+import type { RadioCardProps } from "@/types/shared/common/common.types";
 
 export const RadioCard: React.FC<RadioCardProps> = ({
   label,

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Patient } from "@/types/patient/patient.types";
 import AddProfileModal from "./add-profile-modal.shared";
 import { usePlatformConfig } from "@/hooks/use-platform-config.hook";
-import type { PatientProfile } from "@/types/patient/profile.types";
+import type { PatientProfile } from "@/types/patient/profile/profile.types";
 
 export function Header() {
   const patients = useAuthStore((state) => state.patients);

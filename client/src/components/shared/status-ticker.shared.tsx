@@ -1,6 +1,6 @@
 import { defaultIcons, variantStyles } from "@/data/shared.data";
 import { useAuthStore } from "@/store";
-import type { StatusTickerProps } from "@/types/shared/common.types";
+import type { StatusTickerProps } from "@/types/shared/common/common.types";
 import { motion } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 

@@ -4,7 +4,7 @@ import { DoctorSettingsNavigation } from "./doctor-settings-navigation.component
 import type {
   DoctorSettingsSection,
   DoctorSettingsKey,
-} from "@/types/doctor/doctor-settings.types";
+} from "@/types/doctor/settings/doctor-settings.types";
 
 export interface DoctorSettingsMobileDrawerProps {
   isOpen: boolean;

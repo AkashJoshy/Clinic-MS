@@ -1,7 +1,10 @@
-import type { Shift } from "../doctor/schedule.types";
-import type { ServiceMode } from "../shared/common.types";
-import type { AppointmentConfirmationData, ReservedTokenData } from "./patient-appointment.types";
-import type { PatientProfile } from "./profile.types";
+import type { Shift } from "../doctor/schedule/schedule.types";
+import type { ServiceMode } from "../shared/common/common.types";
+import type {
+  AppointmentConfirmationData,
+  ReservedTokenData,
+} from "./appointment/patient-appointment.types";
+import type { PatientProfile } from "./profile/profile.types";
 
 export interface BookingDoctorClinic {
   id: string;

@@ -7,9 +7,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatDateTime } from "./appointment-details.utils";
-import type {
-  ActivityItem,
-} from "@/types/patient/patient-appointment.types";
+import type { ActivityItem } from "@/types/patient/appointment/patient-appointment.types";
 import type { AppointmentActivityLogComponentProps } from "@/types/shared/appointment-details.types";
 
 const TONE_CLASSES: Record<

@@ -8,19 +8,12 @@ import {
 import toast from "react-hot-toast";
 
 import PageHeader from "@/components/shared/page-header.shared";
-import {
-  dashboardStats,
-  departmentDistribution,
-  getAllDoctors,
-  getAllPatients,
-  getAllSubscriptionPlans,
-} from "@/services/admin.service";
 import { useAuthStore } from "@/store";
 import type {
   DepartmentDistributtonData,
   DashboardStatsData,
 } from "@/types/admin/dashboard.types";
-import type { SubscriptionPlan } from "@/types/admin/subscription.types";
+import type { SubscriptionPlan } from "@/types/admin/subscription-plan/subscription-plan.types";
 
 import {
   DashboardStats,
@@ -34,8 +27,13 @@ import {
 } from "@/components/shared/admin/dashboard";
 import FeatureUnderConstruction from "@/components/shared/feature-under-construction.shared";
 import { getAdminDashboardTheme } from "@/helpers/admin/dashboard.helper";
-import type { PatientBasicInfo } from "@/types/admin/patient.types";
-import type { DoctorDetailsCardInfo } from "@/types/admin/doctor.types";
+import type { PatientBasicInfo } from "@/types/admin/patient/patient.types";
+import type { DoctorDetailsCardInfo } from "@/types/admin/doctor/doctor.types";
+import {
+  dashboardStats,
+  departmentDistribution,
+  getAllSubscriptionPlans,
+} from "@/services/admin";
 
 const AdminDashboardPage: React.FC = () => {
   const { admin } = useAuthStore((state) => state.users);

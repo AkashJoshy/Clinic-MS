@@ -217,6 +217,7 @@ export default function DoctorReapplication() {
                 errors={errors}
                 control={control}
                 setValue={setValue}
+                isDark={false}
               />
             </section>
           )}

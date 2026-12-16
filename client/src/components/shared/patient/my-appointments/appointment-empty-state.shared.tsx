@@ -1,6 +1,6 @@
 import { CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { AppointmentEmptyStateProps } from "@/types/patient/patient-appointment.types";
+import type { AppointmentEmptyStateProps } from "@/types/patient/appointment/patient-appointment.types";
 
 const AppointmentEmptyState = ({
   hasActiveFilters,

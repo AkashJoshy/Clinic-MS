@@ -31,14 +31,6 @@ export interface RazorpayPaymentResponse {
   razorpay_signature: string;
 }
 
-export interface OpenRazorpayCheckoutOptions {
-  order: RazorpayOrder;
-  description?: string;
-  onSuccess: (response: RazorpayPaymentResponse) => void;
-  onFailure?: (error: unknown) => void;
-  onDismiss?: () => void;
-}
-
 export interface RazorpayOptions {
   key: string;
   amount: number;

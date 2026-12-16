@@ -1,7 +1,10 @@
 import type { Session } from "react-router-dom";
-import type { ApprovalStatus, VerifyPlainUrl } from "../shared/common.types";
+import type {
+  ApprovalStatus,
+  VerifyPlainUrl,
+} from "../shared/common/common.types";
 import type { BaseAddress } from "../patient/patient.types";
-import type { WeeklySchedule } from "./schedule.types";
+import type { WeeklySchedule } from "./schedule/schedule.types";
 
 export interface LocationType {
   type: "Point";

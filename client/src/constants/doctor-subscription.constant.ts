@@ -1,6 +1,10 @@
-
-import type { BillingCycle } from "@/types/admin/subscription.types";
-import type { AvailablePlanOption, CancellationReason, DoctorSubscription, SubscriptionHistory } from "@/types/doctor/subscription/doctor-subscription.types";
+import type { BillingCycle } from "@/types/admin/subscription-plan/subscription-plan.types";
+import type {
+  AvailablePlanOption,
+  CancellationReason,
+  DoctorSubscription,
+  SubscriptionHistory,
+} from "@/types/doctor/subscription/doctor-subscription.types";
 
 export const INITIAL_DOCTOR_SUBSCRIPTION: DoctorSubscription = {
   id: "sub_doc_9812401",

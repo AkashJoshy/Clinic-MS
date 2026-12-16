@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { STATUS_BADGE_MAP } from "./appointment-details.utils";
-import type { AppointmentHeaderBannerProps } from "@/types/patient/patient-appointment.types";
+import type { AppointmentHeaderBannerProps } from "@/types/patient/appointment/patient-appointment.types";
 
 const AppointmentHeaderBanner = ({
   appointment,

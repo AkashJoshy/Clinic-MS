@@ -10,7 +10,7 @@ import type {
   FilterSectionProps,
   FilterState,
   PatientFilterState,
-} from "@/types/patient/search-doctor.types";
+} from "@/types/patient/doctor/search-doctor.types";
 import {
   AVAILABILITY_OPTIONS,
   CONSULTATION_TYPES,

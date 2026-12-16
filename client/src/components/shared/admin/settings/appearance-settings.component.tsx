@@ -4,7 +4,7 @@ import { BrandColorPicker } from "../../brand-color-picker.shared";
 import type { PlatformSettings } from "@/schemas/admin/admin.schema";
 import { getContrastTextColor } from "@/helpers/color-palette.helper";
 import { getAppearanceSettingsTheme } from "@/helpers/admin/settings.helper";
-import type { ThemeProps } from "@/types/shared/common.types";
+import type { ThemeProps } from "@/types/shared/common/common.types";
 
 const appearanceModes = [
   {

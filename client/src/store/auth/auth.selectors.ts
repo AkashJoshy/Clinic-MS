@@ -1,5 +1,5 @@
 import { useAuthStore } from "./auth.store";
-import type { Tokens } from "@/types/shared/auth.types";
+import type { Tokens } from "@/types/auth/auth.types";
 
 export const useIsAuthenticated = () =>
   useAuthStore((state) => state.isAuthenticated);

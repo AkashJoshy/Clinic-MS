@@ -1,5 +1,4 @@
-
-import type { ThemeProps } from "@/types/shared/common.types";
+import type { ThemeProps } from "@/types/shared/common/common.types";
 import { HelpCircle, ShieldAlert } from "lucide-react";
 
 const AppointmentSupportCard = ({ isDark }: ThemeProps) => {

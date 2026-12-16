@@ -12,7 +12,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store";
 import DocumentVerificationModal from "../../document-verification-modal.shared";
-import type { PendingDoctorCardProps } from "@/types/admin/doctor.types";
+import type { PendingDoctorCardProps } from "@/types/admin/doctor/doctor.types";
 
 export const PendingDoctorCard = ({
   doctorInfo,

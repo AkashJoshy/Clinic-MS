@@ -28,23 +28,21 @@ import {
   primaryButton,
   ghostButton,
 } from "@/constants/admin-settings.constant";
-
 import type {
   DoctorSettingsValues,
-  UpdateDoctorSettingsData,
-} from "@/types/doctor/doctor-settings.types";
-
+} from "@/types/doctor/settings/doctor-settings.types";
 import { useMutate } from "@/hooks/use-mutate.hook";
-import { changeDoctorPassword } from "@/services/auth.service";
-import type { RouteRoleProps } from "@/types/shared/auth.types";
+import { changeDoctorPassword } from "@/services/auth";
+import type { RouteRoleProps } from "@/types/auth/auth.types";
 import { useAuthStore } from "@/store";
 import ActiveSessions from "./active-sessions.shared";
 import FeatureUnderConstruction from "@/components/shared/feature-under-construction.shared";
+import type { UpdateDoctorSettingsPayload } from "@/types/doctor/settings/doctor-settings.requests";
 
 export interface SecuritySectionProps {
   isDark: boolean;
   role: RouteRoleProps;
-  mutateFn: (data: UpdateDoctorSettingsData) => void;
+  mutateFn: (data: UpdateDoctorSettingsPayload) => void;
   isMutateFn: boolean;
 }
 
@@ -302,7 +300,7 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({
         </form>
       </div>
 
-      <FeatureUnderConstruction>
+      <FeatureUnderConstruction isDark={isDark} >
         <div
           className={`p-5 sm:p-6 rounded-2xl border space-y-4 transition-colors ${
             isDark

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-
-import { getDoctorKycDetails } from "@/services/doctor.service";
+import { getDoctorKycDetails } from "@/services/doctor";
 import type {
   AadhaarDetailsData,
   BankDetailsData,
